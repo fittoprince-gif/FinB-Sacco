@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FinB SACCO - Save Together. Grow Together.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+body{margin:0;font-family:Arial;background:#f4f4f4}
+.header{background:#0A2E1F;color:white;padding:18px;text-align:center}
+.header h1{margin:0}.header h1 span{color:#FFC700}
+.nav{background:#0A2E1F;padding:10px;text-align:center;border-top:1px solid #FFC700}
+.nav button{background:none;border:none;color:white;padding:8px 12px;font-weight:bold}
+.box{background:white;margin:15px;padding:18px;border-radius:15px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ddd;border-radius:10px;box-sizing:border-box}
+.btn{width:100%;background:#FFC700;color:#0A2E1F;padding:14px;border:none;border-radius:30px;font-weight:bold;margin-top:8px;display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn2{width:100%;background:#0A2E1F;color:white;padding:14px;border:none;border-radius:30px;font-weight:bold;margin-top:8px}
+.card{background:#0A2E1F;color:white;padding:18px;border-radius:15px;text-align:center}
+.card h1{color:#FFC700;margin:5px 0}
+.small{font-size:12px;color:#666;text-align:center}
+table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:8px;text-align:left}
+.approve{background:#0A2E1F;color:white;border:none;padding:7px 12px;border-radius:20px}
+</style>
+</head>
+<body>
+<div class="header"><h1>Fin<span>B</span> SACCO</h1><p style="color:#FFC700;letter-spacing:3px;font-size:11px;margin:0">SAVE TOGETHER • GROW TOGETHER</p><p style="margin:5px 0 0;font-size:13px">📞 WhatsApp: +265 990 061 603</p></div>
+<div class="nav">
+<button onclick="show('home')">Home</button>
+<button onclick="show('signup')">Join</button>
+<button onclick="show('login')">Login</button>
+<button onclick="show('member')">My Account</button>
+<button onclick="show('admin')">Admin</button>
+</div>
+
+<div id="home" class="box">
+<h2>Save Together. Grow Together.</h2>
+<p>FinB SACCO is owned by its members. No big bank fees. Just us, saving and growing together in Malawi.</p>
+<a class="btn" href="https://wa.me/265990061603">Join on WhatsApp - +265 990 061 603</a>
+<button class="btn" onclick="show('signup')">Create Account Online</button>
+<div style="margin-top:15px">💰 <b>Savings</b> - From <b>K100,000 to K10,000,000</b><br><br>🌳 <b>Shares</b> - 1 Share = K10,000 - Own FinB<br><br>🤝 <b>Loans</b> - Up to 3x your savings for Business, School Fees, Farming, Emergency</div>
+<p class="small">Deposit via Airtel Money / TNM Mpamba / National Bank / NBS Bank / Standard Bank / EcoBank<br>Use your FINB Account Number as Reference<br>Official WhatsApp: +265 990 061 603</p>
+</div>
+
+<div id="signup" class="box" style="display:none">
+<h2>Create Account</h2>
+<input id="s_name" placeholder="Full Name - e.g. John Banda">
+<input id="s_phone" placeholder="Phone / WhatsApp - e.g. 0990061603">
+<input id="s_id" placeholder="National ID Number">
+<input id="s_pic" placeholder="Profile Picture Link (optional)">
+<input id="s_pin" type="password" placeholder="Create 4-digit PIN" maxlength="4">
+<button class="btn" onclick="doSignup()">Create My Account</button>
+<p class="small">Minimum Savings: K100,000 | Maximum: K10,000,000</p>
+</div>
+
+<div id="login" class="box" style="display:none">
+<h2>Login</h2>
+<input id="l_phone" placeholder="Phone Number">
+<input id="l_pin" type="password" placeholder="4-digit PIN" maxlength="4">
+<button class="btn2" onclick="doLogin()">Login</button>
+<p class="small">Questions? WhatsApp us: +265 990 061 603</p>
+</div>
+
+<div id="member" class="box" style="display:none">
+<h2 id="m_name">My Account</h2>
+<p>Account: <b id="m_acc"></b> | Phone: <span id="m_phone"></span></p>
+<p>Profile: <span id="m_pic"></span></p>
+<div class="card"><p style="margin:0">Savings Balance</p><h1 id="m_bal">K 0</h1><p>Shares: <span id="m_shares">K 0</span> | Loan: <span id="m_loan">K 0</span></p></div>
+<h3>Deposit Request (K100,000 - K10,000,000)</h3>
+<input id="dep_amt" type="number" placeholder="Amount - Min 100000 Max 10000000">
+<select id="dep_method"><option>Airtel Money</option><option>TNM Mpamba</option><option>National Bank</option><option>NBS Bank</option><option>Standard Bank</option><option>EcoBank</option></select>
+<input id="dep_ref" placeholder="Transaction ID from SMS">
+<button class="btn" onclick="requestDeposit()">I Have Sent Money - Request Approval</button>
+<p class="small">Send money first to FinB via Airtel Money / Mpamba / Bank, then click above. WhatsApp proof to +265 990 061 603</p>
+<h3>My Transactions</h3><div id="m_trans"></div>
+<button class="btn2" onclick="logout()">Logout</button>
+</div>
+
+<div id="admin" class="box" style="display:none">
+<h2>👑 Admin Dashboard - FinB Owner</h2>
+<p>Official: +265 990 061 603</p>
+<div class="card"><p>Total Members: <b id="a_members">0</b></p><p>Total Savings: <b id="a_total" style="color:#FFC700">K 0</b></p>
+<label style="font-size:13px"><input type="checkbox" id="autoApprove" onchange="saveAuto()"> ✅ AUTO-APPROVE deposits</label></div>
+<h3>Pending Deposits - Tap Approve</h3><div id="a_pending"></div>
+<h3>All Members</h3><div id="a_users"></div>
+<button class="btn2" onclick="logout()">Logout</button>
+</div>
+
+<script>
+function getUsers(){return JSON.parse(localStorage.getItem('finb_users')||'[]')}
+function saveUsers(u){localStorage.setItem('finb_users',JSON.stringify(u))}
+function getDeps(){return JSON.parse(localStorage.getItem('finb_deps')||'[]')}
+function saveDeps(d){localStorage.setItem('finb_deps',JSON.stringify(d))}
+function show(id){['home','signup','login','member','admin'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none'); if(id=='member')loadMember(); if(id=='admin')loadAdmin();}
+function doSignup(){
+let n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, pin=document.getElementById('s_pin').value, pic=document.getElementById('s_pic').value;
+if(!n||!p||pin.length<4){alert('Fill Name, Phone and 4-digit PIN');return;}
+let users=getUsers(); let acc='FINB-'+String(users.length+1).padStart(6,'0');
+let u={name:n,phone:p,pin:pin,pic:pic||'No photo yet',acc:acc,savings:0,shares:0,loan:0};
+users.push(u); saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u));
+alert('Welcome '+n+'! Your Account Number is '+acc+' - Save it! WhatsApp us on +265 990 061 603'); show('member');
+}
+function doLogin(){
+let p=document.getElementById('l_phone').value, pin=document.getElementById('l_pin').value;
+if(p=='0990061603'&&pin=='1234'){alert('Welcome Boss - FinB Admin'); show('admin'); return;}
+let users=getUsers(); let f=users.find(x=>x.phone==p&&x.pin==pin);
+if(!f){alert('Wrong Phone or PIN');return;}
+localStorage.setItem('finb_current',JSON.stringify(f)); show('member');
+}
+function loadMember(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null');
+if(!cur){show('login');return;}
+let users=getUsers(); let me=users.find(x=>x.acc==cur.acc)||cur;
+document.getElementById('m_name').innerText='Hello '+me.name;
+document.getElementById('m_acc').innerText=me.acc;
+document.getElementById('m_phone').innerText=me.phone;
+document.getElementById('m_pic').innerText=me.pic||'';
+document.getElementById('m_bal').innerText='K '+me.savings.toLocaleString();
+document.getElementById('m_shares').innerText='K '+me.shares.toLocaleString();
+document.getElementById('m_loan').innerText='K '+me.loan.toLocaleString();
+let deps=getDeps().filter(d=>d.acc==me.acc);
+document.getElementById('m_trans').innerHTML=deps.length?deps.map(d=>'<p>K'+d.amount.toLocaleString()+' via '+d.method+' - '+d.status+'</p>').join(''):'<p class="small">No transactions yet</p>';
+}
+function requestDeposit(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){alert('Login first');show('login');return;}
+let amt=parseInt(document.getElementById('dep_amt').value); let method=document.getElementById('dep_method').value; let ref=document.getElementById('dep_ref').value;
+if(!amt){alert('Enter amount');return;}
+if(amt < 100000){alert('Minimum Savings is K100,000');return;}
+if(amt > 10000000){alert('Maximum Savings is K10,000,000');return;}
+let auto=localStorage.getItem('finb_auto')=='1';
+let deps=getDeps(); let d={acc:cur.acc,name:cur.name,amount:amt,method:method,ref:ref,status:auto?'APPROVED ✅':'PENDING'};
+deps.push(d); saveDeps(deps);
+if(auto){
+let users=getUsers(); let u=users.find(x=>x.acc==cur.acc); u.savings+=amt; saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u));
+alert('AUTO-APPROVED! K'+amt.toLocaleString()+' added instantly!');
+}else{alert('Request Sent! Admin will approve. WhatsApp proof to +265 990 061 603');}
+loadMember();
+}
+function loadAdmin(){
+let users=getUsers(); let deps=getDeps();
+document.getElementById('a_members').innerText=users.length;
+document.getElementById('a_total').innerText='K '+users.reduce((s,u)=>s+u.savings,0).toLocaleString();
+document.getElementById('autoApprove').checked=localStorage.getItem('finb_auto')=='1';
+let pend=deps.filter(d=>d.status=='PENDING');
+document.getElementById('a_pending').innerHTML=pend.length?pend.map((d)=>'<p>'+d.name+' ('+d.acc+') - K'+d.amount.toLocaleString()+' via '+d.method+' <button class="approve" onclick="approveDep('+deps.indexOf(d)+')">Approve</button></p>').join(''):'<p class="small">No pending deposits</p>';
+document.getElementById('a_users').innerHTML=users.length?'<table><tr><th>Acc</th><th>Name</th><th>Savings</th></tr>'+users.map(u=>'<tr><td>'+u.acc+'</td><td>'+u.name+'</td><td>K '+u.savings.toLocaleString()+'</td></tr>').join('')+'</table>':'<p class="small">No members yet</p>';
+}
+function approveDep(idx){
+let deps=getDeps(); let d=deps[idx]; d.status='APPROVED ✅'; saveDeps(deps);
+let users=getUsers(); let u=users.find(x=>x.acc==d.acc); if(u){u.savings+=d.amount; saveUsers(users);}
+alert('Approved K'+d.amount.toLocaleString()+' for '+d.name); loadAdmin();
+}
+function saveAuto(){localStorage.setItem('finb_auto',document.getElementById('autoApprove').checked?'1':'0');}
+function logout(){localStorage.removeItem('finb_current'); show('home');}
+</script>
+</body>
+</html>
