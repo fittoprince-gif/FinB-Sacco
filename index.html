@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>finb. | banking, reimagined.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FFFBF7;color:#1C1C1C}
+.top{position:sticky;top:0;background:#FFFBF7;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;border-bottom:1px solid #eee}
+.top b{font-size:30px;letter-spacing:-1px}.top b i{color:#FF7819;font-style:normal}
+.top a{background:#1C1C1C;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold}
+.hero{padding:14px 18px 18px;text-align:center}
+.hero h1{font-size:52px;line-height:0.95;margin:14px 0 10px;letter-spacing:-2px}.hero h1 span{color:#FF7819}
+.hero p{color:#666;font-size:17px;line-height:1.5;max-width:420px;margin:0 auto}
+.btn{width:100%;background:#FF7819;color:#fff;padding:18px;border:none;border-radius:999px;font-weight:900;font-size:18px;margin-top:14px;display:block;text-align:center;text-decoration:none;box-shadow:0 8px 20px rgba(255,120,25,.35);cursor:pointer}
+.btn2{width:100%;background:#1C1C1C;color:#fff;padding:17px;border:none;border-radius:999px;font-weight:bold;margin-top:10px;cursor:pointer}
+.tabs{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}
+.tabs button{background:#fff;border:1px solid #eee;padding:11px 18px;border-radius:999px;font-weight:bold;box-shadow:0 2px 8px rgba(0,0,0,.04);cursor:pointer}
+.card{background:#fff;margin:12px 14px;padding:22px;border-radius:28px;box-shadow:0 4px 24px rgba(0,0,0,.05)}
+.sub{padding:16px;border-radius:22px;color:white;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.sub b{font-size:18px}.sub span{font-size:13px;opacity:.9}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}.kpi div{background:#FFFBF7;padding:14px;border-radius:20px}.kpi b{font-size:20px;display:block}.kpi span{font-size:11px;color:#888}
+input,select{width:100%;padding:15px;margin:7px 0;border:1px solid #eee;border-radius:16px;font-size:15px;background:#F9F9F9}
+label{font-size:12px;font-weight:bold;color:#888}
+.balance{background:#1C1C1C;color:white;padding:24px;border-radius:24px;text-align:center}
+.balance h1{color:#FF7819;font-size:44px;margin:6px 0}
+.small{font-size:12px;color:#AAA;text-align:center;line-height:1.6}
+table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px;text-align:left}
+.approve{background:#FF7819;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:bold;cursor:pointer}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pay{border:1px solid #eee;padding:14px;border-radius:18px;text-align:center;font-weight:bold;cursor:pointer;background:#FFFBF7}.pay small{display:block;color:#888;font-weight:normal;font-size:11px}
+.pay:active,.pay.sel{background:#FF7819;color:#fff}.pay.sel small{color:#fff}
+.help{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:99;font-size:16px}
+.footer{text-align:center;padding:20px;color:#BBB;font-size:12px}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;padding:28px;border-radius:28px;text-align:center;max-width:340px;width:100%}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1C1C1C;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;display:none;z-index:101;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div class="top"><b>finb<i>.</i></b><a href="https://wa.me/265990061603">💬 help</a></div>
+
+<div class="hero">
+<h1>banking,<br><span>reimagined.</span></h1>
+<p>save. borrow. grow. open your account right here in 30 seconds — no branch, no paperwork.</p>
+<button class="btn" onclick="openSignup()">open account now →</button>
+<button class="btn2" onclick="openLogin()">i already have account → login</button>
+<p style="font-size:13px;color:#AAA;margin-top:10px">free • right here on the spot • 30 seconds</p>
+</div>
+
+<div class="tabs">
+<button onclick="show('home')">🏠 home</button>
+<button onclick="show('signup')">join</button>
+<button onclick="show('login')">login</button>
+<button onclick="show('member')">my account</button>
+</div>
+
+<div id="home" class="card">
+<h2 style="margin:0">what you can do with finb.</h2>
+<p style="color:#777">simple. fast. secure. for everyone.</p>
+<div class="sub" style="background:#00A99D" onclick="openSignup()"><div><b>💰 savings</b><br><span>K100,000 - K10,000,000</span></div><b>→</b></div>
+<div class="sub" style="background:#2B7FFF" onclick="openSignup()"><div><b>🌳 shares</b><br><span>1 share = K10,000 • own finb</span></div><b>→</b></div>
+<div class="sub" style="background:#FF7819" onclick="show('member')"><div><b>🤝 loans</b><br><span>up to 3x savings • fast</span></div><b>→</b></div>
+<div class="sub" style="background:#9B5DE5" onclick="openSignup()"><div><b>🌍 global</b><br><span>190+ countries • passport ok</span></div><b>→</b></div>
+<div class="kpi" style="margin-top:14px"><div><b>K100K</b><span>min</span></div><div><b>K10M</b><span>max</span></div><div><b>3x</b><span>loan</span></div></div>
+
+<h3 style="margin-top:22px">deposit via 👇 tap to choose</h3>
+<div class="paygrid">
+<div class="pay" onclick="pickPay(this,'Airtel Money')">🔴 Airtel Money<small>Malawi • instant</small></div>
+<div class="pay" onclick="pickPay(this,'TNM Mpamba')">🟢 TNM Mpamba<small>Malawi • instant</small></div>
+<div class="pay" onclick="pickPay(this,'National Bank')">🏦 National Bank<small>Malawi</small></div>
+<div class="pay" onclick="pickPay(this,'NBS Bank')">🏦 NBS Bank<small>Malawi</small></div>
+<div class="pay" onclick="pickPay(this,'Standard Bank')">🏦 Standard Bank<small>Malawi & SA</small></div>
+<div class="pay" onclick="pickPay(this,'EcoBank')">🏦 EcoBank<small>Africa</small></div>
+<div class="pay" onclick="pickPay(this,'WorldRemit')">🌍 WorldRemit<small>International</small></div>
+<div class="pay" onclick="pickPay(this,'Mukuru')">🌍 Mukuru<small>International</small></div>
+<div class="pay" onclick="pickPay(this,'Remitly')">🌍 Remitly<small>International</small></div>
+<div class="pay" onclick="pickPay(this,'Wise')">🌍 Wise<small>International</small></div>
+</div>
+<p class="small" style="margin-top:12px">Selected: <b id="paySel" style="color:#FF7819">Airtel Money</b> • Use your FINB number as reference</p>
+<button class="btn" onclick="openSignup()">start saving with this method →</button>
+</div>
+
+<div id="signup" class="card" style="display:none">
+<h2 style="margin:0">open your account</h2><p style="color:#777">30 seconds. right here. free.</p>
+<input id="s_name" placeholder="full name">
+<label>country</label>
+<select id="s_country">
+<option>Malawi</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+</select>
+<input id="s_phone" placeholder="phone + country code - e.g. +265 990 061 603">
+<label>id type</label>
+<select id="s_idtype"><option>National ID</option><option>Passport Number</option><option>Driver's License</option></select>
+<input id="s_id" placeholder="id / passport number">
+<label>pick your colour</label>
+<select id="s_color"><option>🧡 Orange</option><option>💚 Green - savings</option><option>💙 Blue - travel</option><option>💜 Purple - fun</option><option>💛 Yellow - happy</option></select>
+<input id="s_pin" type="password" placeholder="create 4-digit pin" maxlength="4">
+<button class="btn" onclick="doSignup()">create my account →</button>
+</div>
+
+<div id="login" class="card" style="display:none">
+<h2>welcome back 👋</h2>
+<input id="l_phone" placeholder="phone + country code">
+<input id="l_pin" type="password" placeholder="4-digit pin" maxlength="4">
+<button class="btn2" onclick="doLogin()">login →</button>
+<p class="small"><a href="https://wa.me/265990061603">forgot pin? whatsapp help</a></p>
+</div>
+
+<div id="member" class="card" style="display:none">
+<h2 id="m_name" style="margin:0">my account</h2>
+<p style="color:#777">account: <b id="m_acc"></b> • <span id="m_country"></span><br>phone: <span id="m_phone"></span> • id: <span id="m_id"></span> • <span id="m_color"></span></p>
+<div class="balance"><p style="margin:0;opacity:.8">total balance</p><h1 id="m_bal">K 0</h1><p>shares: <span id="m_shares">K 0</span> | loan: <span id="m_loan">K 0</span></p></div>
+<h3>deposit via</h3>
+<div class="paygrid">
+<div class="pay" onclick="pickPay2(this)">🔴 Airtel Money</div>
+<div class="pay" onclick="pickPay2(this)">🟢 TNM Mpamba</div>
+<div class="pay" onclick="pickPay2(this)">🏦 National Bank</div>
+<div class="pay" onclick="pickPay2(this)">🏦 NBS Bank</div>
+<div class="pay" onclick="pickPay2(this)">🏦 Standard Bank</div>
+<div class="pay" onclick="pickPay2(this)">🏦 EcoBank</div>
+<div class="pay" onclick="pickPay2(this)">🌍 WorldRemit</div>
+<div class="pay" onclick="pickPay2(this)">🌍 Mukuru</div>
+<div class="pay" onclick="pickPay2(this)">🌍 Remitly</div>
+<div class="pay" onclick="pickPay2(this)">🌍 Wise</div>
+</div>
+<p class="small">selected: <b id="paySel2" style="color:#FF7819">Airtel Money</b></p>
+<input id="dep_amt" type="number" placeholder="amount - 100000 to 10000000">
+<input id="dep_ref" placeholder="transaction id">
+<button class="btn" onclick="requestDeposit()">deposit now →</button>
+<h3>loan request</h3>
+<input id="loan_amt" type="number" placeholder="loan amount">
+<button class="btn2" onclick="requestLoan()">request loan</button>
+<h3>transactions</h3><div id="m_trans"></div>
+<button class="btn2" onclick="logout()">logout</button>
+</div>
+
+<div id="admin" class="card" style="display:none">
+<h2>finb admin - owner only</h2>
+<div class="balance"><p>members: <b id="a_members">0</b></p><p>total savings: <b id="a_total" style="color:#FF7819">K 0</b></p>
+<label style="color:white"><input type="checkbox" id="autoApprove" onchange="saveAuto()"> auto-approve deposits</label></div>
+<h3>pending deposits</h3><div id="a_pending"></div>
+<h3>loan requests</h3><div id="a_loans"></div>
+<h3>all members</h3><div id="a_users"></div>
+<button class="btn2" onclick="logout()">logout</button>
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="modal" onclick="closePopup()"><div class="modal-box" onclick="event.stopPropagation()">
+<div style="font-size:52px">🎉</div>
+<h2 id="popupTitle">welcome to finb.</h2>
+<p id="popupText" style="color:#666;line-height:1.6"></p>
+<button class="btn" onclick="closePopup()">continue →</button>
+<a href="https://wa.me/265990061603" style="display:block;margin-top:12px;color:#25D366;font-weight:bold;text-decoration:none">💬 chat on whatsapp</a>
+</div></div>
+
+<div id="toast" class="toast"></div>
+<a class="help" href="https://wa.me/265990061603">💬 whatsapp</a>
+<div class="footer">finb. © 2026 • banking, reimagined.<br><span style="font-size:10px">owner? <a href="?admin">login</a></span></div>
+
+<script>
+let selectedPay='Airtel Money';
+function toast(msg){let t=document.getElementById('toast');t.innerText=msg;t.style.display='block';setTimeout(()=>t.style.display='none',3000);}
+function showPopup(title,text){document.getElementById('popupTitle').innerText=title;document.getElementById('popupText').innerText=text;document.getElementById('popup').style.display='flex';}
+function closePopup(){document.getElementById('popup').style.display='none';}
+function pickPay(el,name){document.querySelectorAll('.pay').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selectedPay=name;document.getElementById('paySel').innerText=name;toast('selected: '+name);}
+function pickPay2(el){document.querySelectorAll('#member .pay').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selectedPay=el.innerText.trim();document.getElementById('paySel2').innerText=selectedPay;toast('selected: '+selectedPay);}
+function getUsers(){return JSON.parse(localStorage.getItem('finb_users')||'[]')}
+function saveUsers(u){localStorage.setItem('finb_users',JSON.stringify(u))}
+function getDeps(){return JSON.parse(localStorage.getItem('finb_deps')||'[]')}
+function saveDeps(d){localStorage.setItem('finb_deps',JSON.stringify(d))}
+function getLoans(){return JSON.parse(localStorage.getItem('finb_loans')||'[]')}
+function saveLoans(l){localStorage.setItem('finb_loans',JSON.stringify(l))}
+function show(id){['home','signup','login','member','admin'].forEach(x=>{let e=document.getElementById(x); if(e) e.style.display=x==id?'block':'none';}); window.scrollTo({top:0,behavior:'smooth'}); if(id=='member')loadMember(); if(id=='admin')loadAdmin();}
+function openSignup(){show('signup'); toast('👋 welcome! create your account here');}
+function openLogin(){show('login'); toast('welcome back 👋');}
+if(location.search.includes('admin')){show('login');}
+function doSignup(){
+let n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, pin=document.getElementById('s_pin').value, country=document.getElementById('s_country').value, idtype=document.getElementById('s_idtype').value, idnum=document.getElementById('s_id').value, col=document.getElementById('s_color').value;
+if(!n||!p||pin.length<4||!idnum){toast('⚠️ fill name, phone, id/passport and pin');return;}
+let users=getUsers(); let acc='FINB-'+String(users.length+1).padStart(6,'0');
+let u={name:n,phone:p,country:country,idtype:idtype,idnum:idnum,color:col,pin:pin,acc:acc,savings:0,shares:0,loan:0};
+users.push(u); saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u));
+showPopup('welcome to finb. 🎉','Hello '+n+' from '+country+'! Your account number is '+acc+'. Save it. Deposit via '+selectedPay+' and start growing.');
+show('member');
+}
+function doLogin(){
+let p=document.getElementById('l_phone').value.trim(), pin=document.getElementById('l_pin').value;
+if((p=='0990061603'||p=='+265990061603'||p=='265990061603')&&pin=='1234'){toast('welcome boss 👑'); show('admin'); return;}
+let users=getUsers(); let f=users.find(x=>x.phone==p&&x.pin==pin);
+if(!f){toast('❌ wrong phone or pin');return;}
+localStorage.setItem('finb_current',JSON.stringify(f)); toast('welcome back '+f.name+' 👋'); show('member');
+}
+function loadMember(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){show('login');return;}
+let users=getUsers(); let me=users.find(x=>x.acc==cur.acc)||cur;
+document.getElementById('m_name').innerText='hello '+me.name+' 👋';
+document.getElementById('m_acc').innerText=me.acc;
+document.getElementById('m_country').innerText=me.country||'Malawi';
+document.getElementById('m_phone').innerText=me.phone;
+document.getElementById('m_id').innerText=(me.idtype||'ID')+': '+(me.idnum||'');
+document.getElementById('m_color').innerText=me.color||'';
+document.getElementById('m_bal').innerText='K '+me.savings.toLocaleString();
+document.getElementById('m_shares').innerText='K '+me.shares.toLocaleString();
+document.getElementById('m_loan').innerText='K '+me.loan.toLocaleString();
+let deps=getDeps().filter(d=>d.acc==me.acc);
+document.getElementById('m_trans').innerHTML=deps.length?deps.map(d=>'<p>K'+d.amount.toLocaleString()+' via '+d.method+' - '+d.status+'</p>').join(''):'<p class="small">no transactions yet</p>';
+}
+function requestDeposit(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');show('login');return;}
+let amt=parseInt(document.getElementById('dep_amt').value); let ref=document.getElementById('dep_ref').value;
+if(!amt){toast('enter amount');return;}
+if(amt < 100000){toast('minimum is K100,000');return;}
+if(amt > 10000000){toast('maximum is K10,000,000');return;}
+let auto=localStorage.getItem('finb_auto')=='1';
+let deps=getDeps(); let d={acc:cur.acc,name:cur.name,amount:amt,method:selectedPay,ref:ref,status:auto?'APPROVED ✅':'PENDING'};
+deps.push(d); saveDeps(deps);
+if(auto){let users=getUsers(); let u=users.find(x=>x.acc==cur.acc); u.savings+=amt; saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u)); showPopup('deposit approved ✅','K'+amt.toLocaleString()+' via '+selectedPay+' added to your balance instantly!');}
+else{showPopup('request sent ✅','K'+amt.toLocaleString()+' via '+selectedPay+' sent for approval. Send proof on WhatsApp +265 990 061 603');}
+loadMember();
+}
+function requestLoan(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');return;}
+let amt=parseInt(document.getElementById('loan_amt').value); if(!amt){toast('enter loan amount');return;}
+let loans=getLoans(); loans.push({acc:cur.acc,name:cur.name,amount:amt,status:'PENDING'}); saveLoans(loans); showPopup('loan request sent ✅','K'+amt.toLocaleString()+' loan request sent. We will contact you on WhatsApp.');
+}
+function loadAdmin(){
+let users=getUsers(); let deps=getDeps(); let loans=getLoans();
+document.getElementById('a_members').innerText=users.length;
+document.getElementById('a_total').innerText='K '+users.reduce((s,u)=>s+u.savings,0).toLocaleString();
+document.getElementById('autoApprove').checked=localStorage.getItem('finb_auto')=='1';
+let pend=deps.filter(d=>d.status=='PENDING');
+document.getElementById('a_pending').innerHTML=pend.length?pend.map((d)=>'<p>'+d.name+' ('+d.acc+') - K'+d.amount.toLocaleString()+' via '+d.method+' <button class="approve" onclick="approveDep('+deps.indexOf(d)+')">approve</button></p>').join(''):'<p class="small">no pending</p>';
+document.getElementById('a_loans').innerHTML=loans.length?loans.map(l=>'<p>'+l.name+' - K'+l.amount.toLocaleString()+' - '+l.status+'</p>').join(''):'<p class="small">no loans</p>';
+document.getElementById('a_users').innerHTML=users.length?'<table><tr><th>acc</th><th>name</th><th>country</th><th>savings</th></tr>'+users.map(u=>'<tr><td>'+u.acc+'</td><td>'+u.name+'</td><td>'+(u.country||'')+'</td><td>K '+u.savings.toLocaleString()+'</td></tr>').join('')+'</table>':'<p class="small">no members</p>';
+}
+function approveDep(idx){
+let deps=getDeps(); let d=deps[idx]; d.status='APPROVED ✅'; saveDeps(deps);
+let users=getUsers(); let u=users.find(x=>x.acc==d.acc); if(u){u.savings+=d.amount; saveUsers(users);}
+toast('approved K'+d.amount.toLocaleString()+' for '+d.name); loadAdmin();
+}
+function saveAuto(){localStorage.setItem('finb_auto',document.getElementById('autoApprove').checked?'1':'0');}
+function logout(){localStorage.removeItem('finb_current'); toast('logged out 👋'); show('home');}
+setTimeout(()=>{toast('👋 welcome to finb. — tap open account to start');},1200);
+</script>
+</body>
+</html>
