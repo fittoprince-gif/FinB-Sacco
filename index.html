@@ -1,22 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>FinB SACCO | Private Banking</title>
+<title>FinB SACCO | Banking, Reimagined.</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:'Segoe UI',Arial;background:#EEF1F5;color:#0B1D2E}
-.topbar{background:#071A2E;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
+.topbar{background:#071A2E;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .topbar b{letter-spacing:1px}.topbar b span{color:#C9A227}
 .topbar a{background:#25D366;color:#fff;padding:8px 14px;border-radius:20px;text-decoration:none;font-weight:bold;font-size:13px}
-.hero{background:linear-gradient(135deg,#071A2E 0%,#0E2F4F 55%,#143A5E 100%);color:white;padding:32px 18px 28px}
+.hero{background:linear-gradient(135deg,#071A2E 0%,#0E2F4F 55%,#143A5E 100%);color:white;padding:34px 18px 26px}
 .hero small{color:#C9A227;letter-spacing:3px;font-weight:bold;font-size:11px}
-.hero h1{font-size:42px;margin:8px 0 4px;line-height:1}.hero h1 i{color:#C9A227;font-style:normal}
-.hero p{opacity:.85;line-height:1.5;margin:0}
+.hero h1{font-size:44px;margin:8px 0 6px;line-height:1}.hero h1 i{color:#C9A227;font-style:normal}
+.hero p{opacity:.85;line-height:1.5;margin:0;max-width:480px}
 .bankcard{background:linear-gradient(135deg,#1B3A5C,#C9A227 130%);border-radius:20px;padding:20px;margin:18px 0;color:white;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .bankcard .row{display:flex;justify-content:space-between;align-items:center}
 .chip{width:44px;height:32px;background:#FFD700;border-radius:6px}
 .bankcard h2{letter-spacing:3px;margin:14px 0 2px}
-.bankcard p{margin:0;opacity:.8;font-size:12px}
 .btn-gold{width:100%;background:#C9A227;color:#071A2E;padding:16px;border:none;border-radius:30px;font-weight:900;margin-top:10px;display:block;text-align:center;text-decoration:none}
 .btn-dark{width:100%;background:#071A2E;color:white;padding:16px;border:none;border-radius:30px;font-weight:bold;margin-top:10px}
 .tabs{display:flex;gap:8px;justify-content:center;padding:14px 10px;flex-wrap:wrap}
@@ -35,23 +34,24 @@ table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px
 .approve{background:#071A2E;color:white;border:none;padding:8px 14px;border-radius:20px}
 .footer{text-align:center;padding:20px;color:#999;font-size:12px}
 .footer a{color:#071A2E;text-decoration:none}
+.help{position:fixed;bottom:16px;right:16px;background:#25D366;color:white;padding:12px 16px;border-radius:30px;text-decoration:none;font-weight:bold;box-shadow:0 6px 16px rgba(0,0,0,.2);z-index:99}
 </style>
 </head>
 <body>
-<div class="topbar"><b>FinB <span>SACCO</span></b><a href="https://wa.me/265990061603">💬 WhatsApp</a></div>
+<div class="topbar"><b>FinB <span>SACCO</span></b><a href="https://wa.me/265990061603">💬 Help</a></div>
 
 <div class="hero">
 <small>PRIVATE • SECURE • GLOBAL</small>
 <h1>Banking,<br><i>Reimagined.</i></h1>
-<p>Save. Borrow. Grow. Join 1,000+ members building wealth together — from Malawi to the world.</p>
+<p>Save. Borrow. Grow. Join members building wealth together — from Malawi to the world. Open your account right here, in 30 seconds.</p>
 <div class="bankcard">
-<div class="row"><span>FINB • SACCO</span><span>VISA • PREMIUM</span></div>
+<div class="row"><span>FINB • SACCO</span><span>PREMIUM</span></div>
 <div class="chip"></div>
 <h2>4000 •••• •••• 0001</h2>
 <div class="row"><p>MEMBER<br><b>FINB-000001</b></p><p>VALID<br><b>12/30</b></p></div>
 </div>
-<a class="btn-gold" href="https://wa.me/265990061603">Open Account on WhatsApp →</a>
-<button class="btn-dark" onclick="show('signup')">Create Account Online</button>
+<button class="btn-gold" onclick="show('signup')">Open Account Now →</button>
+<p style="font-size:12px;text-align:center;margin-top:10px;opacity:.7">No WhatsApp needed • Open here on the spot • Free</p>
 </div>
 
 <div class="tabs">
@@ -65,27 +65,27 @@ table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px
 <div class="kpi"><div><b>K100K</b><span>Min Savings</span></div><div><b>K10M</b><span>Max Savings</span></div><div><b>3X</b><span>Loan Limit</span></div></div>
 <h3>What we offer</h3>
 <div class="feature"><div class="icon">💰</div><div><b>High-Yield Savings</b><br><span style="color:#666;font-size:13px">K100,000 to K10,000,000 — Your money grows safely.</span></div></div>
-<div class="feature"><div class="icon">🌳</div><div><b>Shares & Ownership</b><br><span style="color:#666;font-size:13px">1 Share = K10,000 — You own FinB, not just save.</span></div></div>
+<div class="feature"><div class="icon">🌳</div><div><b>Shares & Ownership</b><br><span style="color:#666;font-size:13px">1 Share = K10,000 — You own FinB.</span></div></div>
 <div class="feature"><div class="icon">🤝</div><div><b>Instant Loans</b><br><span style="color:#666;font-size:13px">Up to 3x your savings. Business, School, Farming.</span></div></div>
-<div class="feature"><div class="icon">🌍</div><div><b>Global Access</b><br><span style="color:#666;font-size:13px">Join from any country with Passport or National ID.</span></div></div>
+<div class="feature"><div class="icon">🌍</div><div><b>Global Access</b><br><span style="color:#666;font-size:13px">All 190+ countries. Passport or National ID.</span></div></div>
 <h3>How it works</h3>
-<p style="line-height:1.8;color:#444"> <b>1.</b> Create account in 30 seconds<br><b>2.</b> Deposit via Airtel Money / Mpamba / Bank / WorldRemit<br><b>3.</b> Watch your balance grow & apply for loans</p>
-<p class="small">Questions? <a href="https://wa.me/265990061603" style="color:#071A2E;font-weight:bold">Tap to WhatsApp +265 990 061 603</a></p>
+<p style="line-height:1.8;color:#444"><b>1.</b> Create account right here<br><b>2.</b> Deposit via Airtel Money / Mpamba / Bank / WorldRemit<br><b>3.</b> Watch balance grow & apply for loans</p>
 </div>
 
 <div id="signup" class="card" style="display:none">
-<h2 style="margin:0">Open Your Account</h2><p style="color:#666">Join FinB in under 1 minute. Free.</p>
+<h2 style="margin:0">Open Your Account</h2><p style="color:#666">Join FinB right here. 30 seconds. Free.</p>
 <input id="s_name" placeholder="Full Name">
-<label>Country</label>
-<select id="s_country"><option>Malawi 🇲🇼</option><option>Zambia 🇿🇲</option><option>Zimbabwe 🇿🇼</option><option>Mozambique 🇲🇿</option><option>Tanzania 🇹🇿</option><option>South Africa 🇿🇦</option><option>Kenya 🇰🇪</option><option>Nigeria 🇳🇬</option><option>Ghana 🇬🇭</option><option>UK 🇬🇧</option><option>USA 🇺🇸</option><option>Canada 🇨🇦</option><option>Australia 🇦🇺</option><option>Other Country 🌍</option></select>
+<label>Country - Choose Your Country</label>
+<select id="s_country">
+<option>Malawi</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+</select>
 <input id="s_phone" placeholder="Phone + Country Code - e.g. +265 990 061 603">
 <label>ID Type</label>
 <select id="s_idtype"><option>National ID</option><option>Passport Number</option><option>Driver's License</option></select>
 <input id="s_id" placeholder="ID / Passport Number">
-<input id="s_pic" placeholder="Profile Picture Link (optional)">
 <input id="s_pin" type="password" placeholder="Create 4-digit PIN" maxlength="4">
 <button class="btn-gold" onclick="doSignup()">Create My Account →</button>
-<p class="small">By joining you agree to FinB terms. Min K100,000 • Max K10,000,000<br><a href="https://wa.me/265990061603">Need help? WhatsApp Us</a></p>
+<p class="small">Min K100,000 • Max K10,000,000 • Open right here</p>
 </div>
 
 <div id="login" class="card" style="display:none">
@@ -93,7 +93,7 @@ table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px
 <input id="l_phone" placeholder="Phone + Country Code - e.g. +265...">
 <input id="l_pin" type="password" placeholder="4-digit PIN" maxlength="4">
 <button class="btn-dark" onclick="doLogin()">Login Securely →</button>
-<p class="small"><a href="https://wa.me/265990061603">Forgot PIN? WhatsApp Us</a></p>
+<p class="small"><a href="https://wa.me/265990061603">Forgot PIN? WhatsApp Help</a></p>
 </div>
 
 <div id="member" class="card" style="display:none">
@@ -122,8 +122,10 @@ table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px
 <button class="btn-dark" onclick="logout()">Logout</button>
 </div>
 
+<a class="help" href="https://wa.me/265990061603">💬 Help</a>
+
 <div class="footer">
-<a href="https://wa.me/265990061603">💬 WhatsApp: +265 990 061 603</a> • FinB SACCO © 2026<br>
+FinB SACCO © 2026 • Banking, Reimagined.<br>
 <span style="font-size:10px">Owner? <a href="?admin">Login</a></span>
 </div>
 
@@ -137,12 +139,12 @@ function saveLoans(l){localStorage.setItem('finb_loans',JSON.stringify(l))}
 function show(id){['home','signup','login','member','admin'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none'); if(id=='member')loadMember(); if(id=='admin')loadAdmin();}
 if(location.search.includes('admin')){show('login');}
 function doSignup(){
-let n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, pin=document.getElementById('s_pin').value, country=document.getElementById('s_country').value, idtype=document.getElementById('s_idtype').value, idnum=document.getElementById('s_id').value, pic=document.getElementById('s_pic').value;
+let n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, pin=document.getElementById('s_pin').value, country=document.getElementById('s_country').value, idtype=document.getElementById('s_idtype').value, idnum=document.getElementById('s_id').value;
 if(!n||!p||pin.length<4||!idnum){alert('Fill Name, Phone with +Code, ID/Passport and PIN');return;}
 let users=getUsers(); let acc='FINB-'+String(users.length+1).padStart(6,'0');
-let u={name:n,phone:p,country:country,idtype:idtype,idnum:idnum,pin:pin,pic:pic||'',acc:acc,savings:0,shares:0,loan:0};
+let u={name:n,phone:p,country:country,idtype:idtype,idnum:idnum,pin:pin,acc:acc,savings:0,shares:0,loan:0};
 users.push(u); saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u));
-alert('Welcome '+n+'! Your Account is '+acc); show('member');
+alert('Welcome '+n+' from '+country+'! Your Account is '+acc); show('member');
 }
 function doLogin(){
 let p=document.getElementById('l_phone').value.trim(), pin=document.getElementById('l_pin').value;
@@ -175,7 +177,7 @@ let auto=localStorage.getItem('finb_auto')=='1';
 let deps=getDeps(); let d={acc:cur.acc,name:cur.name,amount:amt,method:method,ref:ref,status:auto?'APPROVED ✅':'PENDING'};
 deps.push(d); saveDeps(deps);
 if(auto){let users=getUsers(); let u=users.find(x=>x.acc==cur.acc); u.savings+=amt; saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u)); alert('AUTO-APPROVED! K'+amt.toLocaleString()+' added!');}
-else{alert('Request Sent! Send proof on WhatsApp');}
+else{alert('Request Sent!');}
 loadMember();
 }
 function requestLoan(){
