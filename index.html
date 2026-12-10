@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FinB. | savings accounts - banking, reimagined.</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#FFFBF7;color:#1C1C1C;overflow-x:hidden}
+.top{position:sticky;top:0;background:#FFFBF7;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:20;border-bottom:1px solid #eee}
+.top b{font-size:30px;letter-spacing:-1px}.top b i{color:#FF7819;font-style:normal}
+.top a{background:#1C1C1C;color:#fff;padding:10px 18px;border-radius:999px;text-decoration:none;font-weight:bold}
+.watermark{position:relative;padding:28px 18px 22px;text-align:center;overflow:hidden;background:#FFFBF7}
+.watermark::before{content:"";position:absolute;inset:0;background-image:url('https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=800&q=80'),url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=800&q=80');background-size:55% auto,55% auto;background-position:left top,right bottom;background-repeat:no-repeat;opacity:.12;z-index:0}
+.watermark::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,251,247,.55),rgba(255,251,247,.92));z-index:0}
+.hero{position:relative;z-index:2}
+.hero h1{font-size:54px;line-height:.95;margin:10px 0;letter-spacing:-2px}.hero h1 span{color:#FF7819}
+.hero p{color:#444;font-size:17px;line-height:1.5;max-width:440px;margin:0 auto;font-weight:bold}
+.btn{width:100%;background:#FF7819;color:#fff;padding:18px;border:none;border-radius:999px;font-weight:900;font-size:18px;margin-top:14px;display:block;text-align:center;text-decoration:none;box-shadow:0 8px 20px rgba(255,120,25,.35);cursor:pointer}
+.btn:disabled{background:#ccc;box-shadow:none}
+.btn2{width:100%;background:#1C1C1C;color:#fff;padding:17px;border:none;border-radius:999px;font-weight:bold;margin-top:10px;cursor:pointer}
+.tabs{display:flex;gap:8px;justify-content:center;padding:10px;flex-wrap:wrap}
+.tabs button{background:#fff;border:1px solid #eee;padding:11px 18px;border-radius:999px;font-weight:bold;cursor:pointer}
+.card{background:#fff;margin:12px 14px;padding:22px;border-radius:28px;box-shadow:0 4px 24px rgba(0,0,0,.05);position:relative;z-index:2}
+.sub{padding:18px;border-radius:22px;color:#fff;margin:10px 0;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.kpi{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center}.kpi div{background:#FFFBF7;padding:14px;border-radius:20px}.kpi b{font-size:20px;display:block}.kpi span{font-size:11px;color:#888}
+input,select{width:100%;padding:15px;margin:7px 0;border:1px solid #eee;border-radius:16px;font-size:15px;background:#F9F9F9}
+label{font-size:12px;font-weight:bold;color:#888}
+.balance{background:#1C1C1C;color:#fff;padding:24px;border-radius:24px;text-align:center}
+.balance h1{color:#FF7819;font-size:44px;margin:6px 0}
+.small{font-size:12px;color:#AAA;text-align:center;line-height:1.6}
+table{width:100%;font-size:13px;border-collapse:collapse}td,th{border-bottom:1px solid #eee;padding:9px;text-align:left}
+.approve{background:#00A99D;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:bold;cursor:pointer}
+.reject{background:#FF3B30;color:#fff;border:none;padding:8px 14px;border-radius:999px;font-weight:bold;cursor:pointer}
+.step{background:#FFFBF7;border:2px dashed #FF7819;padding:16px;border-radius:20px;margin:12px 0;text-align:center}
+.step.done{background:#E6FFF5;border:2px solid #00A99D}
+.step img{width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-top:10px}
+.scanbtn{background:#1C1C1C;color:#fff;padding:13px 18px;border-radius:999px;font-weight:bold;display:inline-block;margin-top:10px;cursor:pointer}
+.help{position:fixed;bottom:16px;right:16px;background:#25D366;color:#fff;padding:14px 18px;border-radius:999px;text-decoration:none;font-weight:bold;box-shadow:0 6px 16px rgba(0,0,0,.25);z-index:99}
+.footer{background:#1C1C1C;color:#ccc;padding:26px 18px 30px;text-align:center;margin-top:20px}
+.footer b{color:#fff}.footer a{color:#FF7819;text-decoration:none}
+.payfoot{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:16px 0}
+.payfoot span{display:flex;align-items:center;gap:8px;background:#fff;padding:8px 12px 8px 8px;border-radius:999px;font-size:12px;color:#1C1C1C;font-weight:bold}
+.payfoot img{width:28px;height:28px;border-radius:50%;object-fit:contain;background:#fff}
+.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.pay{border:1px solid #eee;padding:12px;border-radius:18px;text-align:center;font-weight:bold;cursor:pointer;background:#FFFBF7;display:flex;flex-direction:column;align-items:center;gap:6px}.pay img{width:44px;height:28px;object-fit:contain}.pay.sel{background:#FF7819;color:#fff}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-box{background:#fff;padding:28px;border-radius:28px;text-align:center;max-width:360px;width:100%}
+.toast{position:fixed;top:70px;left:50%;transform:translateX(-50%);background:#1C1C1C;color:#fff;padding:12px 20px;border-radius:999px;font-size:14px;display:none;z-index:101}
+.progress{height:10px;background:#eee;border-radius:999px;overflow:hidden;margin:10px 0}.progress div{height:100%;background:#FF7819;width:33%;transition:.4s}
+.idthumb{width:70px;height:50px;object-fit:cover;border-radius:8px;border:1px solid #eee}
+.calc{background:#FFF3E6;padding:18px;border-radius:20px;margin-top:14px}
+.service{border:1px solid #eee;padding:16px;border-radius:20px;margin:10px 0;background:#FFFBF7}
+.plan{border:2px solid #eee;padding:18px;border-radius:22px;margin:10px 0;background:#fff}.plan.pop{border-color:#FF7819;background:#FFF7F0}.plan b{font-size:18px}.plan ul{color:#555;font-size:14px;line-height:1.7;padding-left:18px}
+.uploadbox{border:2px dashed #FF7819;background:#FFFBF7;padding:12px;border-radius:16px;margin:8px 0;text-align:center;font-size:13px}.uploadbox.done{border-color:#00A99D;background:#E6FFF5}
+</style>
+</head>
+<body>
+<div class="top"><b>FinB<i>.</i></b><a href="https://wa.me/265990061603">💬 help</a></div>
+<div class="watermark"><div class="hero">
+<p style="font-size:12px;font-weight:bold;letter-spacing:2px;color:#FF7819">SAVINGS ACCOUNTS</p>
+<h1>banking,<br><span>reimagined.</span></h1>
+<p>open a savings account in minutes. save for business, school, farming, home — and watch your money grow. no branch, no paperwork.</p>
+<button class="btn" onclick="openSignup()">open savings account →</button>
+<button class="btn2" onclick="openLogin()">i already have account → login</button>
+<p style="font-size:13px;color:#777;margin-top:10px">🔒 verified members only • admin approval required</p>
+</div></div>
+<div class="tabs"><button onclick="show('home')">🏠 home</button><button onclick="show('signup')">join</button><button onclick="show('login')">login</button><button onclick="show('member')">my account</button></div>
+
+<div id="home" class="card">
+<h2 style="margin:0">FinB savings plans 💰</h2>
+<p style="color:#777">choose a plan that fits your goal. professional, clear, no confusion.</p>
+<div class="plan"><b>🟢 FinB Starter Save</b><br><span style="color:#FF7819;font-weight:900;font-size:22px">K100,000 — K500,000</span><ul><li>for beginners, students, first-time savers</li><li>small loan + FinB Medical Aid</li><li>join in minutes</li></ul><button class="btn2" onclick="openSignup()">choose Starter →</button></div>
+<div class="plan pop"><b>🟠 FinB Growth Save ⭐ MOST POPULAR</b><br><span style="color:#FF7819;font-weight:900;font-size:22px">K500,001 — K2,000,000</span><ul><li>for business, school fees, family</li><li>FinB University Fees Loan + 3x Loan</li><li>FinB Funeral Cashback</li></ul><button class="btn" onclick="openSignup()">choose Growth →</button></div>
+<div class="plan"><b>⚫ FinB Prestige Save</b><br><span style="color:#FF7819;font-weight:900;font-size:22px">K2,000,001 — K10,000,000</span><ul><li>for big business, big goals</li><li>priority approval, highest loan</li><li>all FinB services included</li></ul><button class="btn2" onclick="openSignup()">choose Prestige →</button></div>
+<div class="sub" style="background:#2B7FFF" onclick="openSignup()"><div><b>🌳 shares</b><br><span>1 share = K10,000 • own FinB</span></div><b>→</b></div>
+
+<h2 style="margin-top:24px">FinB services — for members only ✨</h2>
+<div class="service"><b>🎓 FinB University Fees</b><p style="color:#666;margin:6px 0">loan for university fees • <b>K500,000 - K5,000,000</b><br>we pay direct to your school using your Student / University Account Number. upload fee structure + admission letter + receipt.</p><button class="btn" onclick="openSignup()">apply for university fees →</button></div>
+<div class="service"><b>🏥 FinB Medical Aid</b><p style="color:#666;margin:6px 0">fixed help when you are sick • <b>up to K200,000 per hospital visit</b><br>upload hospital receipt. no hospital names promised.</p><button class="btn" onclick="openSignup()">join medical aid →</button></div>
+<div class="service"><b>🕊️ FinB Funeral Cashback</b><p style="color:#666;margin:6px 0">cashback when you lose family • <b>K100,000 - K300,000</b><br>must be member for 3+ months • upload proof.</p><button class="btn" onclick="openSignup()">join funeral cashback →</button></div>
+
+<div class="calc"><h3 style="margin:0">💡 savings calculator</h3><p style="color:#777;font-size:13px">how much do you want to save?</p><input type="number" id="calcAmt" placeholder="e.g. 500000" oninput="calcSave()"><p>if you save <b id="calcShow">K 0</b>, you can borrow up to <b id="calcLoan" style="color:#FF7819">K 0</b> as loan (3x).</p><button class="btn" onclick="openSignup()">start saving this amount →</button></div>
+<h3 style="margin-top:22px">deposit via — tap to choose</h3>
+<div class="paygrid">
+<div class="pay" onclick="pickPay(this,'Airtel Money')"><img src="https://logo.clearbit.com/airtel.com" onerror="this.style.display='none'">Airtel Money</div>
+<div class="pay" onclick="pickPay(this,'TNM Mpamba')"><img src="https://logo.clearbit.com/tnm.co.mw" onerror="this.style.display='none'">TNM Mpamba</div>
+<div class="pay" onclick="pickPay(this,'National Bank')"><img src="https://logo.clearbit.com/natbank.co.mw" onerror="this.style.display='none'">National Bank</div>
+<div class="pay" onclick="pickPay(this,'NBS Bank')"><img src="https://logo.clearbit.com/nbs.mw" onerror="this.style.display='none'">NBS Bank</div>
+<div class="pay" onclick="pickPay(this,'Standard Bank')"><img src="https://logo.clearbit.com/standardbank.co.za" onerror="this.style.display='none'">Standard Bank</div>
+<div class="pay" onclick="pickPay(this,'EcoBank')"><img src="https://logo.clearbit.com/ecobank.com" onerror="this.style.display='none'">EcoBank</div>
+<div class="pay" onclick="pickPay(this,'WorldRemit')"><img src="https://logo.clearbit.com/worldremit.com" onerror="this.style.display='none'">WorldRemit</div>
+<div class="pay" onclick="pickPay(this,'Mukuru')"><img src="https://logo.clearbit.com/mukuru.com" onerror="this.style.display='none'">Mukuru</div>
+<div class="pay" onclick="pickPay(this,'Remitly')"><img src="https://logo.clearbit.com/remitly.com" onerror="this.style.display='none'">Remitly</div>
+<div class="pay" onclick="pickPay(this,'Wise')"><img src="https://logo.clearbit.com/wise.com" onerror="this.style.display='none'">Wise</div>
+</div>
+<p class="small">selected: <b id="paySel" style="color:#FF7819">Airtel Money</b></p>
+</div>
+
+<div id="signup" class="card" style="display:none">
+<h2 style="margin:0">open your account 🔒</h2><p style="color:#777">step <span id="stepNo">1</span> of 3 • ID + selfie required</p>
+<div class="progress"><div id="progBar"></div></div>
+<div id="step1">
+<input id="s_name" placeholder="full name - as on ID">
+<label>choose your savings plan</label>
+<select id="s_plan"><option>FinB Starter Save - K100,000 to K500,000</option><option>FinB Growth Save - K500,001 to K2,000,000</option><option>FinB Prestige Save - K2,000,001 to K10,000,000</option></select>
+<label>country</label>
+<select id="s_country"><option>Malawi</option><option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Palestine</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option></select>
+<input id="s_phone" placeholder="phone + country code - e.g. +265 990 061 603">
+<input id="s_pin" type="password" placeholder="create 4-digit pin" maxlength="4">
+<button class="btn" onclick="goStep2()">continue → step 2: ID</button>
+</div>
+<div id="step2" style="display:none">
+<label>id type</label>
+<select id="s_idtype"><option>National ID</option><option>Passport Number</option><option>Driver's License</option></select>
+<input id="s_id" placeholder="id / passport number">
+<div class="step" id="boxFront"><b>📷 1. Scan ID Front</b><br><label class="scanbtn">📷 Scan ID Front<input type="file" accept="image/*" capture="environment" style="display:none" onchange="readFile(this,'front')"></label><img id="imgFront" style="display:none"><p id="txtFront" style="color:#00A99D;font-weight:bold"></p></div>
+<div class="step" id="boxBack"><b>📷 2. Scan ID Back</b><br><label class="scanbtn">📷 Scan ID Back<input type="file" accept="image/*" capture="environment" style="display:none" onchange="readFile(this,'back')"></label><img id="imgBack" style="display:none"><p id="txtBack" style="color:#00A99D;font-weight:bold"></p></div>
+<button class="btn" onclick="goStep3()">continue → step 3: selfie</button>
+<button class="btn2" onclick="backStep1()">← back</button>
+</div>
+<div id="step3" style="display:none">
+<div class="step" id="boxSelfie"><b>🤳 3. Selfie holding your ID</b><br><label class="scanbtn">🤳 Take Selfie<input type="file" accept="image/*" capture="user" style="display:none" onchange="readFile(this,'selfie')"></label><img id="imgSelfie" style="display:none"><p id="txtSelfie" style="color:#00A99D;font-weight:bold"></p></div>
+<label>pick your colour</label>
+<select id="s_color"><option>🧡 Orange</option><option>💚 Green - savings</option><option>💙 Blue - travel</option><option>💜 Purple - fun</option><option>💛 Yellow - happy</option></select>
+<button class="btn" id="submitBtn" onclick="doSignup()" disabled>submit for admin approval →</button>
+<button class="btn2" onclick="backStep2()">← back</button>
+</div>
+</div>
+
+<div id="login" class="card" style="display:none"><h2>welcome back 👋</h2><input id="l_phone" placeholder="phone + country code"><input id="l_pin" type="password" placeholder="4-digit pin" maxlength="4"><button class="btn2" onclick="doLogin()">login →</button></div>
+
+<div id="member" class="card" style="display:none">
+<h2 id="m_name" style="margin:0">my account</h2>
+<p style="color:#777">account: <b id="m_acc"></b> • <span id="m_country"></span><br>plan: <b id="m_plan"></b><br>phone: <span id="m_phone"></span> • id: <span id="m_id"></span> • <span id="m_color"></span><br>status: <b style="color:#00A99D">VERIFIED ✅</b></p>
+<div class="balance"><p style="margin:0;opacity:.8">total balance</p><h1 id="m_bal">K 0</h1><p>shares: <span id="m_shares">K 0</span> | loan: <span id="m_loan">K 0</span></p></div>
+<h3>deposit</h3>
+<input id="dep_amt" type="number" placeholder="amount - 100000 to 10000000">
+<select id="dep_method"><option>Airtel Money</option><option>TNM Mpamba</option><option>National Bank</option><option>NBS Bank</option><option>Standard Bank</option><option>EcoBank</option><option>WorldRemit</option><option>Mukuru</option><option>Remitly</option><option>Wise</option></select>
+<input id="dep_ref" placeholder="transaction id">
+<button class="btn" onclick="requestDeposit()">deposit now →</button>
+
+<h3>🎓 FinB University Fees</h3>
+<input id="uni_amt" type="number" placeholder="fees amount - 500000 to 5000000">
+<input id="uni_school" placeholder="school / university name">
+<input id="uni_course" placeholder="course - e.g. Nursing, Business">
+<input id="uni_student" placeholder="Student Number / University Account Number - e.g. BSc-2024-1234">
+<div class="uploadbox" id="ub_fee"><b>📄 Upload Fee Structure</b><br><label class="scanbtn">📄 Upload<input type="file" accept="image/*" style="display:none" onchange="readDoc(this,'uniFee')"></label><p id="txt_uniFee"></p></div>
+<div class="uploadbox" id="ub_adm"><b>🎓 Upload Admission Letter</b><br><label class="scanbtn">🎓 Upload<input type="file" accept="image/*" style="display:none" onchange="readDoc(this,'uniAdm')"></label><p id="txt_uniAdm"></p></div>
+<div class="uploadbox" id="ub_rec"><b>🧾 Upload Receipt (if you paid part)</b><br><label class="scanbtn">🧾 Upload<input type="file" accept="image/*" style="display:none" onchange="readDoc(this,'uniRec')"></label><p id="txt_uniRec"></p></div>
+<button class="btn2" onclick="requestUni()">apply for university fees loan</button>
+
+<h3>🏥 FinB Medical Aid</h3>
+<input id="med_amt" type="number" placeholder="hospital bill amount">
+<input id="med_hosp" placeholder="hospital name">
+<div class="uploadbox" id="ub_med"><b>🧾 Upload Hospital Receipt</b><br><label class="scanbtn">🧾 Upload Receipt<input type="file" accept="image/*" style="display:none" onchange="readDoc(this,'medRec')"></label><p id="txt_medRec"></p></div>
+<button class="btn2" onclick="requestMed()">request medical help - up to K200,000</button>
+
+<h3>🕊️ FinB Funeral Cashback</h3>
+<input id="fun_amt" type="number" placeholder="cashback - 100000 to 300000">
+<input id="fun_name" placeholder="name of deceased family member">
+<div class="uploadbox" id="ub_fun"><b>📄 Upload Proof - Death Certificate / Burial Proof</b><br><label class="scanbtn">📄 Upload Proof<input type="file" accept="image/*" style="display:none" onchange="readDoc(this,'funProof')"></label><p id="txt_funProof"></p></div>
+<button class="btn2" onclick="requestFun()">request funeral cashback</button>
+
+<h3>loan request</h3><input id="loan_amt" type="number" placeholder="loan amount"><button class="btn2" onclick="requestLoan()">request loan</button>
+<h3>transactions</h3><div id="m_trans"></div><button class="btn2" onclick="logout()">logout</button>
+</div>
+
+<div id="pendingBox" class="card" style="display:none;text-align:center"><div style="font-size:56px">⏳</div><h2>waiting for admin approval</h2><p style="color:#666;line-height:1.6">hello <b id="p_name"></b>!<br>your account <b id="p_acc"></b> is under review.<br>admin is checking your ID + selfie.</p><a class="btn" href="https://wa.me/265990061603">💬 whatsapp admin</a><button class="btn2" onclick="tryLoginAgain()">i have been approved → try login</button><button class="btn2" onclick="logout()">logout</button></div>
+
+<div id="admin" class="card" style="display:none">
+<h2>FinB admin - owner only 👑</h2>
+<div class="balance"><p>members: <b id="a_members">0</b> • pending: <b id="a_pendingCount" style="color:#FF7819">0</b></p><p>total savings: <b id="a_total" style="color:#FF7819">K 0</b></p><label style="color:#fff"><input type="checkbox" id="autoApprove" onchange="saveAuto()"> auto-approve deposits</label></div>
+<h3>⏳ pending approvals</h3><div id="a_pending"></div>
+<h3>💰 pending deposits</h3><div id="a_deps"></div>
+<h3>🎓 university fees requests</h3><div id="a_uni"></div>
+<h3>🏥 medical aid requests</h3><div id="a_med"></div>
+<h3>🕊️ funeral cashback requests</h3><div id="a_fun"></div>
+<h3>loan requests</h3><div id="a_loans"></div>
+<h3>all members</h3><div id="a_users"></div>
+<button class="btn2" onclick="logout()">logout</button>
+</div>
+
+<div class="footer">
+<b>FinB.</b> • banking, reimagined.<br>
+<p style="font-size:13px;color:#fff;margin:14px 0 6px">deposit via — bank deposit</p>
+<div class="payfoot">
+<span><img src="https://logo.clearbit.com/airtel.com"> Airtel Money</span>
+<span><img src="https://logo.clearbit.com/tnm.co.mw"> TNM Mpamba</span>
+<span><img src="https://logo.clearbit.com/natbank.co.mw"> National Bank</span>
+<span><img src="https://logo.clearbit.com/nbs.mw"> NBS Bank</span>
+<span><img src="https://logo.clearbit.com/standardbank.co.za"> Standard Bank</span>
+<span><img src="https://logo.clearbit.com/ecobank.com"> EcoBank</span>
+<span><img src="https://logo.clearbit.com/worldremit.com"> WorldRemit</span>
+<span><img src="https://logo.clearbit.com/mukuru.com"> Mukuru</span>
+<span><img src="https://logo.clearbit.com/remitly.com"> Remitly</span>
+<span><img src="https://logo.clearbit.com/wise.com"> Wise</span>
+</div>
+<p style="font-size:12px">FinB services: Savings Plans • University Fees • Medical Aid • Funeral Cashback<br>savings: Starter K100K-K500K • Growth K500K-K2M • Prestige K2M-K10M • use your FinB number as reference</p>
+<a href="https://wa.me/265990061603">💬 whatsapp: +265 990 061 603</a><br>
+<span style="font-size:11px;color:#777">© 2026 FinB sacco • all rights reserved</span>
+</div>
+
+<div id="popup" class="modal" onclick="closePopup()"><div class="modal-box" onclick="event.stopPropagation()"><div style="font-size:52px" id="popupEmoji">🎉</div><h2 id="popupTitle">welcome</h2><p id="popupText" style="color:#666;line-height:1.6"></p><button class="btn" onclick="closePopup()">continue →</button></div></div>
+<div id="toast" class="toast"></div>
+<a class="help" href="https://wa.me/265990061603">💬 whatsapp</a>
+
+<script>
+let imgs={front:'',back:'',selfie:''}; let docs={uniFee:'',uniAdm:'',uniRec:'',medRec:'',funProof:''}; let selectedPay='Airtel Money';
+function toast(m){let t=document.getElementById('toast');t.innerText=m;t.style.display='block';setTimeout(()=>t.style.display='none',3500);}
+function showPopup(t,x,e){document.getElementById('popupTitle').innerText=t;document.getElementById('popupText').innerText=x;document.getElementById('popupEmoji').innerText=e||'🎉';document.getElementById('popup').style.display='flex';}
+function closePopup(){document.getElementById('popup').style.display='none';}
+function calcSave(){let v=parseInt(document.getElementById('calcAmt').value||0); document.getElementById('calcShow').innerText='K '+v.toLocaleString(); document.getElementById('calcLoan').innerText='K '+(v*3).toLocaleString();}
+function pickPay(el,n){document.querySelectorAll('#home .pay').forEach(p=>p.classList.remove('sel'));el.classList.add('sel');selectedPay=n;document.getElementById('paySel').innerText=n;toast('selected: '+n);}
+function getUsers(){return JSON.parse(localStorage.getItem('finb_users')||'[]')}function saveUsers(u){localStorage.setItem('finb_users',JSON.stringify(u))}
+function getDeps(){return JSON.parse(localStorage.getItem('finb_deps')||'[]')}function saveDeps(d){localStorage.setItem('finb_deps',JSON.stringify(d))}
+function getLoans(){return JSON.parse(localStorage.getItem('finb_loans')||'[]')}function saveLoans(l){localStorage.setItem('finb_loans',JSON.stringify(l))}
+function getUni(){return JSON.parse(localStorage.getItem('finb_uni')||'[]')}function saveUni(u){localStorage.setItem('finb_uni',JSON.stringify(u))}
+function getMed(){return JSON.parse(localStorage.getItem('finb_med')||'[]')}function saveMed(u){localStorage.setItem('finb_med',JSON.stringify(u))}
+function getFun(){return JSON.parse(localStorage.getItem('finb_fun')||'[]')}function saveFun(u){localStorage.setItem('finb_fun',JSON.stringify(u))}
+function show(id){['home','signup','login','member','admin','pendingBox'].forEach(x=>{let e=document.getElementById(x); if(e) e.style.display=x==id?'block':'none';}); window.scrollTo({top:0,behavior:'smooth'}); if(id=='member')loadMember(); if(id=='admin')loadAdmin();}
+function openSignup(){show('signup'); showStep(1); toast('👋 welcome! step 1: your details');}
+function openLogin(){show('login'); toast('welcome back 👋');}
+function showStep(n){document.getElementById('stepNo').innerText=n; document.getElementById('progBar').style.width=(n*33)+'%'; ['step1','step2','step3'].forEach((s,i)=>document.getElementById(s).style.display=(i+1==n)?'block':'none');}
+function goStep2(){let n=document.getElementById('s_name').value,p=document.getElementById('s_phone').value,pin=document.getElementById('s_pin').value; if(!n||!p||pin.length<4){toast('⚠️ fill name, phone, 4-digit pin');return;} showStep(2); toast('step 2: scan your ID 📷');}
+function goStep3(){let idn=document.getElementById('s_id').value; if(!idn){toast('enter ID / passport number');return;} if(!imgs.front||!imgs.back){toast('⚠️ you MUST scan ID front + back');return;} showStep(3); toast('step 3: selfie holding ID 🤳');}
+function backStep1(){showStep(1);}function backStep2(){showStep(2);}
+function readFile(input,type){let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){imgs[type]=e.target.result; let map={front:['imgFront','txtFront','boxFront'],back:['imgBack','txtBack','boxBack'],selfie:['imgSelfie','txtSelfie','boxSelfie']}; let m=map[type]; let img=document.getElementById(m[0]); img.src=e.target.result; img.style.display='block'; document.getElementById(m[1]).innerText='✅ '+type+' uploaded'; document.getElementById(m[2]).classList.add('done'); checkAll(); toast('✅ '+type+' scanned!');}; r.readAsDataURL(f);}
+function readDoc(input,key){let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){docs[key]=e.target.result; let txt=document.getElementById('txt_'+key); if(txt) txt.innerText='✅ uploaded'; toast('✅ document uploaded');}; r.readAsDataURL(f);}
+function checkAll(){let btn=document.getElementById('submitBtn'); if(imgs.front&&imgs.back&&imgs.selfie){btn.disabled=false; btn.innerText='✅ all verified - submit for approval →';}}
+if(location.search.includes('admin')){show('login');}
+function doSignup(){
+if(!imgs.front||!imgs.back||!imgs.selfie){toast('⚠️ you MUST upload ID front + back + selfie'); return;}
+let n=document.getElementById('s_name').value, p=document.getElementById('s_phone').value, pin=document.getElementById('s_pin').value, country=document.getElementById('s_country').value, plan=document.getElementById('s_plan').value, idtype=document.getElementById('s_idtype').value, idnum=document.getElementById('s_id').value, col=document.getElementById('s_color').value;
+let users=getUsers(); let acc='FinB-'+String(users.length+1).padStart(6,'0');
+let u={name:n,phone:p,country:country,plan:plan,idtype:idtype,idnum:idnum,color:col,pin:pin,acc:acc,savings:0,shares:0,loan:0,status:'PENDING',front:imgs.front,back:imgs.back,selfie:imgs.selfie};
+users.push(u); saveUsers(users);
+document.getElementById('p_name').innerText=n; document.getElementById('p_acc').innerText=acc;
+show('pendingBox'); showPopup('submitted for review ⏳','Hello '+n+'! Your account '+acc+' is waiting for Admin approval. Admin is checking your ID + Selfie.','⏳');
+}
+function doLogin(){
+let p=document.getElementById('l_phone').value.trim(), pin=document.getElementById('l_pin').value;
+if((p=='0990061603'||p=='+265990061603'||p=='265990061603')&&pin=='1234'){toast('welcome boss 👑'); show('admin'); return;}
+let users=getUsers(); let f=users.find(x=>x.phone==p&&x.pin==pin);
+if(!f){toast('❌ wrong phone or pin');return;}
+if(f.status=='PENDING'){document.getElementById('p_name').innerText=f.name; document.getElementById('p_acc').innerText=f.acc; show('pendingBox'); showPopup('still waiting ⏳','Hello '+f.name+', still waiting for Admin approval.','⏳'); return;}
+if(f.status=='REJECTED'){showPopup('rejected ❌','Sorry, ID could not be verified. WhatsApp Admin.','❌'); return;}
+localStorage.setItem('finb_current',JSON.stringify(f)); toast('welcome back '+f.name+' 👋'); show('member');
+}
+function tryLoginAgain(){show('login');}
+function loadMember(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){show('login');return;}
+let users=getUsers(); let me=users.find(x=>x.acc==cur.acc)||cur;
+if(me.status!='APPROVED'){show('pendingBox'); return;}
+document.getElementById('m_name').innerText='hello '+me.name+' 👋';
+document.getElementById('m_acc').innerText=me.acc; document.getElementById('m_country').innerText=me.country||'Malawi'; document.getElementById('m_plan').innerText=me.plan||'FinB Growth Save'; document.getElementById('m_phone').innerText=me.phone; document.getElementById('m_id').innerText=(me.idtype||'ID')+': '+(me.idnum||''); document.getElementById('m_color').innerText=me.color||'';
+document.getElementById('m_bal').innerText='K '+me.savings.toLocaleString(); document.getElementById('m_shares').innerText='K '+me.shares.toLocaleString(); document.getElementById('m_loan').innerText='K '+me.loan.toLocaleString();
+let deps=getDeps().filter(d=>d.acc==me.acc);
+document.getElementById('m_trans').innerHTML=deps.length?deps.map(d=>'<p>K'+d.amount.toLocaleString()+' via '+d.method+' - '+d.status+'</p>').join(''):'<p class="small">no transactions yet</p>';
+}
+function requestDeposit(){
+let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');show('login');return;}
+let amt=parseInt(document.getElementById('dep_amt').value); let method=document.getElementById('dep_method').value; let ref=document.getElementById('dep_ref').value;
+if(!amt){toast('enter amount');return;} if(amt<100000){toast('minimum is K100,000');return;} if(amt>10000000){toast('maximum is K10,000,000');return;}
+let auto=localStorage.getItem('finb_auto')=='1'; let deps=getDeps(); let d={acc:cur.acc,name:cur.name,amount:amt,method:method,ref:ref,status:auto?'APPROVED ✅':'PENDING'}; deps.push(d); saveDeps(deps);
+if(auto){let users=getUsers(); let u=users.find(x=>x.acc==cur.acc); u.savings+=amt; saveUsers(users); localStorage.setItem('finb_current',JSON.stringify(u)); showPopup('deposit approved ✅','K'+amt.toLocaleString()+' via '+method+' added!','✅');} else{showPopup('request sent ✅','K'+amt.toLocaleString()+' via '+method+' sent for approval.','✅');}
+loadMember();
+}
+function requestUni(){let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');return;} let amt=parseInt(document.getElementById('uni_amt').value); let school=document.getElementById('uni_school').value; let course=document.getElementById('uni_course').value; let student=document.getElementById('uni_student').value; if(!amt){toast('enter fees amount');return;} if(amt<500000){toast('minimum university fees is K500,000');return;} if(amt>5000000){toast('maximum university fees is K5,000,000');return;} if(!school){toast('enter school name');return;} if(!student){toast('⚠️ enter Student Number / University Account Number');return;} if(!docs.uniFee||!docs.uniAdm){toast('⚠️ upload Fee Structure + Admission Letter');return;} let a=getUni(); a.push({acc:cur.acc,name:cur.name,amount:amt,school:school,course:course,student:student,fee:docs.uniFee,adm:docs.uniAdm,rec:docs.uniRec,status:'PENDING'}); saveUni(a); showPopup('university fees request sent 🎓','K'+amt.toLocaleString()+' for '+school+' - Student: '+student+'. FinB pays direct to school after approval.','🎓');}
+function requestMed(){let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');return;} let amt=parseInt(document.getElementById('med_amt').value); let hosp=document.getElementById('med_hosp').value; if(!amt){toast('enter hospital bill');return;} if(!hosp){toast('enter hospital name');return;} if(!docs.medRec){toast('⚠️ upload Hospital Receipt');return;} let a=getMed(); a.push({acc:cur.acc,name:cur.name,amount:amt,hospital:hosp,receipt:docs.medRec,status:'PENDING'}); saveMed(a); showPopup('medical aid request sent 🏥','Hospital: '+hosp+' • Bill: K'+amt.toLocaleString()+'. FinB helps up to K200,000 after approval.','🏥');}
+function requestFun(){let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');return;} let amt=parseInt(document.getElementById('fun_amt').value); let nm=document.getElementById('fun_name').value; if(!amt){toast('enter cashback amount');return;} if(amt<100000||amt>300000){toast('funeral cashback is K100,000 - K300,000');return;} if(!nm){toast('enter name of deceased');return;} if(!docs.funProof){toast('⚠️ upload Proof - Death Certificate / Burial Proof');return;} let a=getFun(); a.push({acc:cur.acc,name:cur.name,amount:amt,deceased:nm,proof:docs.funProof,status:'PENDING'}); saveFun(a); showPopup('funeral cashback request sent 🕊️','K'+amt.toLocaleString()+' for '+nm+'. Must be member 3+ months. Show proof.','🕊️');}
+function requestLoan(){let cur=JSON.parse(localStorage.getItem('finb_current')||'null'); if(!cur){toast('login first');return;} let amt=parseInt(document.getElementById('loan_amt').value); if(!amt){toast('enter loan amount');return;} let loans=getLoans(); loans.push({acc:cur.acc,name:cur.name,amount:amt,status:'PENDING'}); saveLoans(loans); showPopup('loan request sent ✅','K'+amt.toLocaleString()+' loan request sent.','✅');}
+function thumb(src){return src?'<img class="idthumb" src="'+src+'">':'';}
+function loadAdmin(){
+let users=getUsers(); let deps=getDeps(); let loans=getLoans(); let uni=getUni(); let med=getMed(); let fun=getFun();
+let pend=users.filter(u=>u.status=='PENDING');
+document.getElementById('a_members').innerText=users.filter(u=>u.status=='APPROVED').length;
+document.getElementById('a_pendingCount').innerText=pend.length;
+document.getElementById('a_total').innerText='K '+users.reduce((s,u)=>s+u.savings,0).toLocaleString();
+document.getElementById('autoApprove').checked=localStorage.getItem('finb_auto')=='1';
+document.getElementById('a_pending').innerHTML=pend.length?pend.map((u)=>'<div style="border:1px solid #eee;padding:14px;border-radius:16px;margin:8px 0"><b>'+u.name+'</b> ('+u.acc+')<br>'+(u.plan||'')+'<br>'+u.country+' • '+u.phone+'<br>'+u.idtype+': '+u.idnum+'<br><div style="display:flex;gap:8px;margin-top:8px"><img class="idthumb" src="'+u.front+'"><img class="idthumb" src="'+u.back+'"><img class="idthumb" src="'+u.selfie+'"></div><button class="approve" onclick="approveUser('+users.indexOf(u)+')">✅ approve</button> <button class="reject" onclick="rejectUser('+users.indexOf(u)+')">❌ reject</button></div>').join(''):'<p class="small">no pending approvals 🎉</p>';
+let pd=deps.filter(d=>d.status=='PENDING');
+document.getElementById('a_deps').innerHTML=pd.length?pd.map((d)=>'<p>'+d.name+' ('+d.acc+') - K'+d.amount.toLocaleString()+' via '+d.method+' <button class="approve" onclick="approveDep('+deps.indexOf(d)+')">approve</button></p>').join(''):'<p class="small">no pending deposits</p>';
+document.getElementById('a_uni').innerHTML=uni.length?uni.map(u=>'<div style="border:1px solid #eee;padding:12px;border-radius:14px;margin:8px 0"><b>'+u.name+'</b> ('+u.acc+') - K'+u.amount.toLocaleString()+'<br>School: '+u.school+' • Course: '+u.course+'<br><b>Student / Account No: '+u.student+'</b><br><div style="display:flex;gap:8px;margin-top:6px">'+thumb(u.fee)+thumb(u.adm)+thumb(u.rec)+'</div><span class="small">Fee Structure | Admission | Receipt</span></div>').join(''):'<p class="small">no university requests</p>';
+document.getElementById('a_med').innerHTML=med.length?med.map(u=>'<div style="border:1px solid #eee;padding:12px;border-radius:14px;margin:8px 0"><b>'+u.name+'</b> ('+u.acc+') - K'+u.amount.toLocaleString()+' at '+u.hospital+'<br><div style="display:flex;gap:8px;margin-top:6px">'+thumb(u.receipt)+'</div></div>').join(''):'<p class="small">no medical requests</p>';
+document.getElementById('a_fun').innerHTML=fun.length?fun.map(u=>'<div style="border:1px solid #eee;padding:12px;border-radius:14px;margin:8px 0"><b>'+u.name+'</b> ('+u.acc+') - K'+u.amount.toLocaleString()+' for '+u.deceased+'<br><div style="display:flex;gap:8px;margin-top:6px">'+thumb(u.proof)+'</div></div>').join(''):'<p class="small">no funeral requests</p>';
+document.getElementById('a_loans').innerHTML=loans.length?loans.map(l=>'<p>'+l.name+' - K'+l.amount.toLocaleString()+' - '+l.status+'</p>').join(''):'<p class="small">no loans</p>';
+document.getElementById('a_users').innerHTML=users.length?'<table><tr><th>acc</th><th>name</th><th>plan</th><th>status</th><th>savings</th></tr>'+users.map(u=>'<tr><td>'+u.acc+'</td><td>'+u.name+'</td><td>'+(u.plan||'')+'</td><td>'+u.status+'</td><td>K '+u.savings.toLocaleString()+'</td></tr>').join('')+'</table>':'<p class="small">no members</p>';
+}
+function approveUser(idx){let users=getUsers(); users[idx].status='APPROVED'; saveUsers(users); toast('approved '+users[idx].name+' ✅'); loadAdmin();}
+function rejectUser(idx){let users=getUsers(); users[idx].status='REJECTED'; saveUsers(users); toast('rejected'); loadAdmin();}
+function approveDep(idx){let deps=getDeps(); let d=deps[idx]; d.status='APPROVED ✅'; saveDeps(deps); let users=getUsers(); let u=users.find(x=>x.acc==d.acc); if(u){u.savings+=d.amount; saveUsers(users);} toast('approved'); loadAdmin();}
+function saveAuto(){localStorage.setItem('finb_auto',document.getElementById('autoApprove').checked?'1':'0');}
+function logout(){localStorage.removeItem('finb_current'); toast('logged out 👋'); show('home');}
+setTimeout(()=>{toast('👋 welcome to FinB. — savings accounts');},1200);
+</script>
+</body>
+</html>
