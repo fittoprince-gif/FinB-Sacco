@@ -5,49 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FinB Bank - Banking, reimagined</title>
 <style>
-*{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a0f1e;color:#fff;overflow-x:hidden}
+*{box-sizing:border-box;font-family:Inter,Arial,sans-serif}
+body{margin:0;background:#070d1f;color:#fff;overflow-x:hidden}
 .container{max-width:480px;margin:0 auto;padding:0 20px 20px}
-.ticker{background:#22c55e;color:#000;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:13px;font-weight:800}
-.ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+.ticker{background:linear-gradient(90deg,#22c55e,#16a34a);color:#000;overflow:hidden;white-space:nowrap;padding:9px 0;font-size:13px;font-weight:800}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 28s linear infinite}
 @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
-.logo{font-size:24px;font-weight:900;cursor:pointer}.logo span{color:#22c55e}
-.topbtn{background:#1e293b;color:#fff;border:1px solid #334155;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer}
-.hero{text-align:center;padding:28px 0 10px}
-.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:7px 13px;border-radius:20px;font-size:12px}
-.hero h1{font-size:38px;line-height:1.15;margin:16px 0 0;min-height:132px}
-.cursor{display:inline-block;width:3px;height:32px;background:#22c55e;vertical-align:middle;animation:blink .7s infinite}
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 0;animation:fadeDown .9s ease}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-15px)}to{opacity:1;transform:translateY(0)}}
+.logo{font-size:26px;font-weight:900;letter-spacing:-.5px}.logo span{color:#22c55e}
+.topbtn{background:#1e293b;color:#fff;border:1px solid #334155;padding:9px 15px;border-radius:20px;font-size:13px;cursor:pointer;transition:.3s}
+.topbtn:active{transform:scale(.95)}
+.hero{text-align:center;padding:30px 0 10px;animation:fadeUp 1s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:8px 14px;border-radius:20px;font-size:12px}
+.hero h1{font-size:40px;line-height:1.12;margin:18px 0 0;min-height:135px;font-weight:900}
+.cursor{display:inline-block;width:4px;height:34px;background:#22c55e;vertical-align:middle;animation:blink .8s infinite;margin-left:2px}
 @keyframes blink{50%{opacity:0}}
-.hero p{color:#94a3b8;line-height:1.6}
-.btn-main{background:#eef2ff;color:#0a0f1e;border:none;padding:16px 22px;border-radius:30px;font-weight:800;width:100%;font-size:16px;cursor:pointer;margin-top:14px}
-.btn-dark{background:#1e293b;color:#fff;border:1px solid #334155;padding:14px;border-radius:30px;width:100%;margin-top:10px;cursor:pointer}
-.card{background:#131c33;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px;opacity:0;transform:translateY(30px);transition:all .8s ease;cursor:pointer}
-.card.visible{opacity:1;transform:translateY(0)}
+.hero p{color:#94a3b8;line-height:1.7}
+.btn-main{background:#eef2ff;color:#0a0f1e;border:none;padding:16px 22px;border-radius:30px;font-weight:800;width:100%;font-size:16px;cursor:pointer;margin-top:14px;transition:.3s;box-shadow:0 8px 25px rgba(238,242,255,.15)}
+.btn-main:active{transform:scale(.97)}
+.btn-dark{background:#1e293b;color:#fff;border:1px solid #334155;padding:14px;border-radius:30px;width:100%;margin-top:10px;cursor:pointer;transition:.3s}
+.btn-dark:active{transform:scale(.97)}
+.card{background:linear-gradient(180deg,#141e3a,#101a30);border:1px solid #1e293b;border-radius:20px;padding:20px;margin-top:16px;opacity:0;transform:translateY(35px) scale(.98);transition:all .9s cubic-bezier(.22,1,.36,1);cursor:pointer}
+.card.visible{opacity:1;transform:translateY(0) scale(1)}
+.card:active{transform:scale(.98)}
 input,select,textarea{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0a0f1e;color:#fff;margin-bottom:12px;font-size:16px}
 label{font-size:13px;color:#94a3b8;display:block;margin:6px 0}
 button.primary{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#000;font-weight:800;font-size:16px;cursor:pointer}
 button.sec{width:100%;padding:12px;border:none;background:transparent;color:#94a3b8;cursor:pointer;margin-top:6px}
 button.approve{background:#22c55e;color:#000;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin-right:6px}
 button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
-.balance{font-size:36px;font-weight:900}
-.small{color:#94a3b8;font-size:13px;line-height:1.6}
+.balance{font-size:38px;font-weight:900}
+.small{color:#94a3b8;font-size:13px;line-height:1.7}
 .row{display:flex;justify-content:space-between}
 .hidden{display:none}
 .txn{border-bottom:1px solid #334155;padding:10px 0}
 .success{color:#22c55e}.error{color:#f87171;text-align:center;margin:8px 0}
 .badge2{display:inline-block;background:#1e293b;border:1px solid #334155;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px}
 .pending-box{background:#fef3c7;color:#92400e;border-radius:12px;padding:14px;text-align:center;font-weight:700}
-.footer{background:#070b18;border-top:1px solid #1e293b;margin-top:30px;padding:28px 20px 20px;text-align:left}
+.footer{background:#050914;border-top:1px solid #1e293b;margin-top:30px;padding:28px 20px 20px;text-align:left}
 .footer h3{margin:0 0 8px}.footer h4{margin:18px 0 6px;color:#22c55e}
 .footer a{color:#94a3b8;text-decoration:none;display:block;margin:4px 0;font-size:14px}
-.wa{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.4);text-decoration:none}
+.wa{position:fixed;bottom:18px;right:18px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;z-index:9999;box-shadow:0 8px 25px rgba(37,211,102,.5);text-decoration:none;animation:float 2.5s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 .calcbox{background:#0a0f1e;border:1px solid #22c55e;border-radius:12px;padding:14px;margin-top:10px}
-.loading{position:fixed;inset:0;background:#0a0f1e;display:flex;align-items:center;justify-content:center;z-index:9999;font-weight:800}
+.loading{position:fixed;inset:0;background:#070d1f;display:flex;align-items:center;justify-content:center;z-index:9999;font-weight:800;font-size:20px}
 </style>
 </head>
 <body>
-<div id="loading" class="loading">FinB Bank... Loading...</div>
+<div id="loading" class="loading">FinB Bank...</div>
 <a class="wa" href="https://wa.me/265990061603?text=Hi%20FinB%2C%20I%20need%20help" target="_blank">💬</a>
 <div class="ticker"><span>💱 TODAY'S RATES • USD 1 = MWK 1,750 • GBP 1 = MWK 2,210 • EUR 1 = MWK 1,905 • ZAR 1 = MWK 96 • KES 1 = MWK 13.5 • ZMW 1 = MWK 66 • FinB Bank - Blantyre, Malawi •</span></div>
 <div class="container">
@@ -55,7 +62,7 @@ button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-
 
 <div id="homeBox">
 <div class="hero">
-<div class="badge">✦ Trusted by <span id="counter">0</span>+ Malawians</div>
+<div class="badge">✦ Trusted by <span id="counter">0</span>+ Members</div>
 <h1 id="typingText"></h1>
 <p>Experience modern banking without the queues, paperwork, or hidden fees. Open an account in minutes. Verified by Admin.</p>
 <button class="btn-main" onclick="showAuth('register')">Open an Account →</button>
@@ -65,26 +72,17 @@ button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-
 
 <div class="card reveal" onclick="showAuth('register')"><h3>👤 Personal Banking</h3><p class="small">For you, your family, your savings.<br>• Save money • Send money • Get personal loans<br>• Get MWK 100,000 welcome bonus</p><button class="btn-main">Open Personal Account →</button></div>
 <div class="card reveal" onclick="showAuth('register')"><h3>🏢 Business Banking</h3><p class="small">For shops, businesses & SACCOs.<br>• Business account • Pay suppliers • Business loans</p><button class="btn-dark">Open Business Account →</button></div>
-
 <div class="card reveal" onclick="openService('loan')"><h3>🎓 University Fees Loan</h3><p class="small">Borrow MWK 500,000 to 5,000,000 for fees.<br>Save 3 months → Qualify. Paid DIRECT to your school.<br>Repay in 6 or 12 months.</p><button class="btn-main">Apply for Loan →</button></div>
-
 <div class="card reveal" onclick="openService('medical')"><h3>🏥 FinB Medical Aid</h3><p class="small">FREE cover after 3 months saving.<br>Up to MWK 100,000 for hospital / medical.<br>NOT a loan — It's an incentive for members.</p><button class="btn-main">Apply for Medical Aid →</button></div>
-
-<div class="card reveal" onclick="openService('funeral')"><h3>⚰️ Funeral Cover</h3><p class="small">If a member passes, family gets MWK 300,000.<br>If family member passes, member gets MWK 200,000.<br>We stand with you in hard times.</p><button class="btn-main">Apply for Funeral Cover →</button></div>
-
+<div class="card reveal" onclick="openService('funeral')"><h3>⚰️ Funeral Cover</h3><p class="small">If a member passes, family gets MWK 300,000.<br>If family member passes, member gets MWK 200,000.</p><button class="btn-main">Apply for Funeral Cover →</button></div>
 <div class="card reveal" onclick="openService('cashback')"><h3>💰 Cashback Rewards</h3><p class="small">Save every month, earn cashback.<br>Send money, get rewards.<br>Your loyalty pays you back.</p><button class="btn-dark">View Cashback →</button></div>
-
 <div class="card reveal"><h3>🧮 Loan Calculator</h3><p class="small">How much do you want to borrow?</p><input id="calcAmount" type="number" placeholder="e.g. 1000000" oninput="calcLoan()"><label>Repayment Period</label><select id="calcMonths" onchange="calcLoan()"><option value="6">6 Months</option><option value="12">12 Months</option></select><div class="calcbox" id="calcResult">Enter amount to see your monthly payment...</div></div>
-
 <div class="card reveal"><h3>💱 Exchange Rates Today</h3><p class="small">USD 1 = MWK 1,750<br>GBP 1 = MWK 2,210<br>EUR 1 = MWK 1,905<br>ZAR 1 = MWK 96</p></div>
 </div>
 
-<!-- SERVICE FORMS -->
 <div id="serviceBox" class="hidden">
 <div class="card visible"><h2 id="serviceTitle">Apply</h2><p class="small" id="serviceDesc"></p>
-<input id="sName" placeholder="Full Name">
-<input id="sPhone" placeholder="Phone Number">
-<input id="sAmount" type="number" placeholder="Amount Needed (MWK)">
+<input id="sName" placeholder="Full Name"><input id="sPhone" placeholder="Phone Number"><input id="sAmount" type="number" placeholder="Amount Needed (MWK)">
 <div id="loanFields"><input id="sSchool" placeholder="Name of University / College"><input id="sStudentNo" placeholder="Student Account Number"><label>Proof - Fee Structure / Admission Letter</label><input id="sProof" type="file" accept="image/*"><label>Repayment</label><select id="sRepay"><option>6 Months</option><option>12 Months</option></select><p class="small">⚠️ Loan is paid DIRECTLY to the school, not to you.</p></div>
 <div id="medicalFields" class="hidden"><input id="sHospital" placeholder="Hospital / Clinic Name"><textarea id="sReason" placeholder="What happened? Hospital bill details"></textarea><p class="small">FREE cover up to MWK 100,000 after 3 months saving.</p></div>
 <div id="funeralFields" class="hidden"><input id="sDeceased" placeholder="Name of deceased"><select id="sRelation"><option>Member</option><option>Family Member - Spouse</option><option>Family Member - Child</option><option>Family Member - Parent</option></select><p class="small">Member: MWK 300,000 • Family: MWK 200,000</p></div>
@@ -96,8 +94,7 @@ button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-
 <div id="authBox" class="hidden">
 <div class="card visible">
 <h2 id="authTitle">Login</h2><p class="small">Welcome back to FinB Bank</p>
-<input id="email" type="email" placeholder="Email">
-<input id="password" type="password" placeholder="Password">
+<input id="email" type="email" placeholder="Email"><input id="password" type="password" placeholder="Password">
 <div id="registerFields" class="hidden">
 <input id="nameInput" type="text" placeholder="Full Name as on ID">
 <label>Account Type</label><select id="accType"><option>Personal Banking</option><option>Business Banking</option></select>
@@ -137,19 +134,31 @@ button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-
 <h4>Services</h4><a>Savings</a><a>University Fees Loan</a><a>FinB Medical Aid</a><a>Funeral Cover</a><a>Cashback Rewards</a><a>Exchange Rates</a>
 <h4>🏢 HEAD OFFICE</h4>
 <p class="small" style="color:#fff">FinB Bank Head Office<br>Blantyre, Malawi<br>📞 +265 990 061 603<br>📧 info@finb.com<br>🌐 www.finb.com</p>
-<h4>💬 HELP DESK</h4><a href="https://wa.me/265990061603" target="_blank">Chat on WhatsApp →</a>
 <p class="small" style="text-align:center;margin-top:20px">© 2026 FinB Bank. All rights reserved.<br>Licensed & Regulated in Malawi</p>
 </div>
 
 <script>
-// FIXED ANIMATIONS - Counter + Typing + Scroll
+// GREAT ANIMATIONS - Counter 3 seconds + Slow Typewriter + Smooth Scroll
 let count=0; const counterEl=document.getElementById('counter');
-const cnt=setInterval(()=>{ count+=123; if(count>=10000){ count=10000; clearInterval(cnt);} counterEl.textContent=count.toLocaleString(); },20);
-const fullText="Banking, reimagined for everyone."; let ti=0; const typeEl=document.getElementById('typingText');
-function typeNow(){ if(ti<=fullText.length){ let part=fullText.slice(0,ti); let html=part.replace('reimagined','<em style="font-style:italic;color:#a5b4fc">reimagined</em>'); typeEl.innerHTML=html+'<span class="cursor"></span>'; ti++; setTimeout(typeNow,55);} else{ typeEl.innerHTML=fullText.replace('reimagined','<em style="font-style:italic;color:#a5b4fc">reimagined</em>'); } }
-typeNow();
+const cnt=setInterval(()=>{ count+=1; counterEl.textContent=count; if(count>=100){ clearInterval(cnt); counterEl.textContent='100'; } },30);
+const words=["Banking,","reimagined","for everyone."];
+let wi=0, ci=0; const typeEl=document.getElementById('typingText'); let typed="";
+function typeWriter(){
+  if(wi>=words.length){ typeEl.innerHTML=typed; return; }
+  let word=words[wi];
+  if(ci<=word.length){
+    let current=typed + word.slice(0,ci);
+    let html=current.replace('reimagined','<em style="font-style:italic;color:#a5b4fc">reimagined</em>');
+    typeEl.innerHTML=html+'<span class="cursor"></span>';
+    ci++; setTimeout(typeWriter, 90);
+  } else {
+    typed += word + " ";
+    wi++; ci=0; setTimeout(typeWriter, 450);
+  }
+}
+setTimeout(typeWriter, 600);
 function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top<window.innerHeight-30) el.classList.add('visible'); }); }
-window.addEventListener('scroll',reveal); setTimeout(reveal,100);
+window.addEventListener('scroll',reveal); setTimeout(reveal,200);
 function calcLoan(){ const amt=Number(document.getElementById('calcAmount').value); const months=Number(document.getElementById('calcMonths').value); const el=document.getElementById('calcResult'); if(!amt||amt<500000||amt>5000000){ el.innerHTML='Loan is MWK 500,000 to 5,000,000. Enter amount in that range.'; return; } const total=amt*1.10; const perMonth=Math.round(total/months); el.innerHTML=`Borrow <b>MWK ${amt.toLocaleString()}</b> for ${months} months<br>Pay back <b>MWK ${perMonth.toLocaleString()} / month</b><br><span class="small">Total: MWK ${Math.round(total).toLocaleString()} • Paid DIRECT to school</span>`; }
 let currentService='loan';
 window.openService=(type)=>{ currentService=type; hideAll(); document.getElementById('serviceBox').classList.remove('hidden'); const t=document.getElementById('serviceTitle'); const d=document.getElementById('serviceDesc'); document.getElementById('loanFields').classList.add('hidden'); document.getElementById('medicalFields').classList.add('hidden'); document.getElementById('funeralFields').classList.add('hidden'); if(type==='loan'){ t.textContent='🎓 University Fees Loan'; d.textContent='Borrow 500K to 5M. Save 3 months to qualify. Paid DIRECT to school. Repay in 6 or 12 months.'; document.getElementById('loanFields').classList.remove('hidden'); } if(type==='medical'){ t.textContent='🏥 FinB Medical Aid'; d.textContent='FREE cover up to MWK 100,000 after 3 months saving. NOT a loan.'; document.getElementById('medicalFields').classList.remove('hidden'); } if(type==='funeral'){ t.textContent='⚰️ Funeral Cover'; d.textContent='Member: MWK 300,000 • Family: MWK 200,000. We stand with you.'; document.getElementById('funeralFields').classList.remove('hidden'); } if(type==='cashback'){ t.textContent='💰 Cashback Rewards'; d.textContent='Save every month and earn cashback. Send money and get rewards. Join FinB to start earning.'; } window.scrollTo(0,0); };
@@ -166,10 +175,9 @@ await setPersistence(auth, browserLocalPersistence);
 let isLogin = true; let currentUserData = null; let authChecked=false;
 function hideAll(){ ['homeBox','authBox','dashBox','pendingBox','adminLoginBox','adminBox','serviceBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
 window.hideAll=hideAll;
-window.showHome=()=>{ hideAll(); document.getElementById('homeBox').classList.remove('hidden'); };
+window.showHome=()=>{ hideAll(); document.getElementById('homeBox').classList.remove('hidden'); setTimeout(reveal,100); };
 window.showAuth=(mode)=>{ isLogin = mode!=='register'; updateAuthUI(); hideAll(); document.getElementById('authBox').classList.remove('hidden'); window.scrollTo(0,0); };
 window.showAdminLogin=()=>{ hideAll(); document.getElementById('adminLoginBox').classList.remove('hidden'); };
-// SECRET ADMIN - only if URL has ?admin
 if(window.location.search.includes('admin')||window.location.hash.includes('admin')){ window.showAdminLogin(); }
 function updateAuthUI(){ document.getElementById('authTitle').textContent=isLogin?'Login':'Create Account - ID Verification'; document.getElementById('authBtn').textContent=isLogin?'Login':'Submit for Approval'; document.getElementById('toggleBtn').textContent=isLogin?'No account? Register':'Have account? Login'; document.getElementById('registerFields').classList.toggle('hidden',isLogin); }
 document.getElementById('toggleBtn').onclick=()=>{ isLogin=!isLogin; updateAuthUI(); };
@@ -203,7 +211,7 @@ document.getElementById('pendingLogout').onclick=async()=>{ await signOut(auth);
 document.getElementById('adminLoginBtn').onclick=()=>{ const code=document.getElementById('adminCode').value; if(code!=='FINB-ADMIN-123') return document.getElementById('adminMsg').textContent='Wrong admin passcode'; hideAll(); document.getElementById('adminBox').classList.remove('hidden'); loadPending(); loadServices(); };
 async function loadPending(){ const q=query(collection(db,'users'),where('status','==','pending')); const snap=await getDocs(q); const el=document.getElementById('pendingList'); if(snap.empty){ el.innerHTML='No pending accounts 🎉'; return; } el.innerHTML=''; snap.forEach(d=>{ const u=d.data(); const div=document.createElement('div'); div.style.cssText='border-bottom:1px solid #334155;padding:12px 0'; div.innerHTML=`<b>${u.name}</b> (${u.accType||''})<br><span class="small">${u.email} • ${u.country}<br>${u.idType}: ${u.idNumber} • ID Photo: ${u.hasIdPhoto?'✅':'❌'} Selfie: ${u.hasSelfie?'✅':'❌'}</span><br><br><button class="approve" onclick="approveUser('${d.id}')">Approve ✓</button><button class="reject" onclick="rejectUser('${d.id}')">Reject</button>`; el.appendChild(div); }); }
 async function loadServices(){ const snap=await getDocs(collection(db,'applications')); const el=document.getElementById('serviceList'); if(snap.empty){ el.innerHTML='No applications yet'; return; } el.innerHTML=''; snap.forEach(d=>{ const a=d.data(); const div=document.createElement('div'); div.style.cssText='border-bottom:1px solid #334155;padding:10px 0'; div.innerHTML=`<b>${a.type} - ${a.name}</b><br><span class="small">${a.email} • ${a.phone} • MWK ${Number(a.amount||0).toLocaleString()} • ${a.school||a.hospital||a.deceased||''} • ${a.studentNo||''} • ${a.repay||''} • Status: ${a.status}</span>`; el.appendChild(div); }); }
-window.approveUser=async(id)=>{ await updateDoc(doc(db,'users',id),{status:'approved'}); alert('Approved! User can now login.'); loadPending(); };
+window.approveUser=async(id)=>{ await updateDoc(doc(db,'users',id),{status:'approved'}); alert('Approved!'); loadPending(); };
 window.rejectUser=async(id)=>{ await updateDoc(doc(db,'users',id),{status:'rejected'}); alert('Rejected'); loadPending(); };
 onAuthStateChanged(auth, async(user)=>{
   if(!authChecked){ authChecked=true; document.getElementById('loading').style.display='none'; }
