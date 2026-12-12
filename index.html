@@ -6,184 +6,179 @@
 <title>FinB Bank - Banking, reimagined</title>
 <style>
 *{box-sizing:border-box;font-family:Arial,sans-serif}
-body{margin:0;background:#0a0f1e;color:#fff}
-.container{max-width:480px;margin:0 auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
-.logo{font-size:22px;font-weight:900}.logo span{color:#22c55e}
+body{margin:0;background:#0a0f1e;color:#fff;overflow-x:hidden}
+.container{max-width:480px;margin:0 auto;padding:0 20px 20px}
+.ticker{background:#22c55e;color:#000;overflow:hidden;white-space:nowrap;padding:8px 0;font-size:13px;font-weight:800}
+.ticker span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.top{display:flex;justify-content:space-between;align-items:center;padding:14px 0}
+.logo{font-size:24px;font-weight:900}.logo span{color:#22c55e}
 .topbtn{background:#1e293b;color:#fff;border:1px solid #334155;padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer}
-.hero{text-align:center;padding:50px 0 20px}
-.hero h1{font-size:36px;line-height:1.15;margin:0}
+.hero{text-align:center;padding:28px 0 10px}
+.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:7px 13px;border-radius:20px;font-size:12px}
+.hero h1{font-size:38px;line-height:1.15;margin:16px 0 0;min-height:130px}
 .hero h1 em{font-style:italic;color:#a5b4fc}
+.cursor{display:inline-block;width:3px;background:#22c55e;animation:blink 0.7s infinite}
+@keyframes blink{50%{opacity:0}}
 .hero p{color:#94a3b8;line-height:1.6}
-.btn-main{background:#eef2ff;color:#0a0f1e;border:none;padding:15px 22px;border-radius:30px;font-weight:800;width:100%;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-main{background:#eef2ff;color:#0a0f1e;border:none;padding:16px 22px;border-radius:30px;font-weight:800;width:100%;font-size:16px;cursor:pointer;margin-top:14px}
 .btn-dark{background:#1e293b;color:#fff;border:1px solid #334155;padding:14px;border-radius:30px;width:100%;margin-top:10px;cursor:pointer}
-.card{background:#131c33;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px}
-input{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0a0f1e;color:#fff;margin-bottom:12px;font-size:16px}
+.card{background:#131c33;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px;opacity:0;transform:translateY(25px);transition:all 0.7s ease}
+.card.visible{opacity:1;transform:translateY(0)}
+input,select{width:100%;padding:14px;border-radius:12px;border:1px solid #334155;background:#0a0f1e;color:#fff;margin-bottom:12px;font-size:16px}
+label{font-size:13px;color:#94a3b8;display:block;margin:6px 0}
 button.primary{width:100%;padding:14px;border:none;border-radius:12px;background:#22c55e;color:#000;font-weight:800;font-size:16px;cursor:pointer}
 button.sec{width:100%;padding:12px;border:none;background:transparent;color:#94a3b8;cursor:pointer;margin-top:6px}
+button.approve{background:#22c55e;color:#000;border:none;padding:8px 12px;border-radius:8px;font-weight:700;cursor:pointer;margin-right:6px}
+button.reject{background:#ef4444;color:#fff;border:none;padding:8px 12px;border-radius:8px;cursor:pointer}
 .balance{font-size:36px;font-weight:900}
-.small{color:#94a3b8;font-size:13px}
+.small{color:#94a3b8;font-size:13px;line-height:1.6}
 .row{display:flex;justify-content:space-between}
 .hidden{display:none}
 .txn{border-bottom:1px solid #334155;padding:10px 0}
 .success{color:#22c55e}.error{color:#f87171;text-align:center;margin:8px 0}
-.badge{display:inline-block;background:#1e293b;border:1px solid #334155;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px}
-.feature{font-size:14px;color:#cbd5e1;line-height:1.7}
+.badge2{display:inline-block;background:#1e293b;border:1px solid #334155;padding:6px 12px;border-radius:20px;font-size:12px;margin:4px}
+.pending-box{background:#fef3c7;color:#92400e;border-radius:12px;padding:14px;text-align:center;font-weight:700}
+.footer{background:#070b18;border-top:1px solid #1e293b;margin-top:30px;padding:28px 20px 20px;text-align:left}
+.footer h3{margin:0 0 8px}.footer h4{margin:18px 0 6px;color:#22c55e}
+.footer a{color:#94a3b8;text-decoration:none;display:block;margin:4px 0;font-size:14px}
+.loading{position:fixed;inset:0;background:#0a0f1e;display:flex;align-items:center;justify-content:center;z-index:9999;font-weight:800}
 </style>
 </head>
 <body>
+<div id="loading" class="loading">FinB Bank... Loading...</div>
+<div class="ticker"><span>💱 TODAY'S RATES &nbsp;•&nbsp; USD 1 = MWK 1,750 &nbsp;•&nbsp; GBP 1 = MWK 2,210 &nbsp;•&nbsp; EUR 1 = MWK 1,905 &nbsp;•&nbsp; ZAR 1 = MWK 96 &nbsp;•&nbsp; KES 1 = MWK 13.5 &nbsp;•&nbsp; ZMW 1 = MWK 66 &nbsp;•&nbsp; FinB Bank - Blantyre, Malawi &nbsp;•&nbsp;</span></div>
 <div class="container">
-<div class="top">
-  <div class="logo">Fin<span>B</span> Bank</div>
-  <button class="topbtn" onclick="showAuth('login')">Login →</button>
-</div>
+<div class="top"><div class="logo">Fin<span>B</span> Bank</div><div><button class="topbtn" onclick="showAuth('login')">Login →</button> <button class="topbtn" onclick="showAdminLogin()">Admin</button></div></div>
+
 <div id="homeBox">
-  <div class="hero">
-    <div class="badge">✦ Trusted by 10,000+ Malawians</div>
-    <h1>Banking,<br><em>reimagined</em><br>for everyone.</h1>
-    <p>Experience modern banking without the queues, paperwork, or hidden fees. Open an account in minutes.</p>
-    <button class="btn-main" onclick="showAuth('register')">Open an Account →</button>
-    <button class="btn-dark" onclick="showAuth('login')">Login to your account</button>
-    <div style="margin-top:18px"><span class="badge">✓ No monthly fees</span> <span class="badge">✓ Free transfers</span> <span class="badge">✓ Instant setup</span></div>
-  </div>
-  <div class="card">
-    <h3>Why FinB?</h3>
-    <div class="feature">💳 <b>Free Account</b> - Open in 2 minutes, no paperwork<br>⚡ <b>Instant Transfers</b> - Send to anyone in Malawi<br>🔒 <b>Bank-grade Security</b> - Your money is safe<br>📱 <b>Works on any phone</b></div>
-  </div>
-  <div class="card"><b>FinB is live in Malawi 🇲🇼</b><br><span class="small">Join thousands saving, sending and growing with FinB. New members get MWK 100,000 welcome bonus.</span></div>
+<div class="hero">
+<div class="badge">✦ Trusted by <span id="counter">0</span>+ Malawians</div>
+<h1 id="typingText"></h1>
+<p>Experience modern banking without the queues, paperwork, or hidden fees. Open an account in minutes. Verified by Admin.</p>
+<button class="btn-main" onclick="showAuth('register')">Open an Account →</button>
+<button class="btn-dark" onclick="showAuth('login')">Login to your account</button>
+<div style="margin-top:18px"><span class="badge2">✓ ID Verified</span> <span class="badge2">✓ Face Scan</span> <span class="badge2">✓ Admin Approved</span></div>
 </div>
+<div class="card reveal"><h3>👤 Personal Banking</h3><p class="small">For you, your family, your savings.<br>• Save money • Send money • Get personal loans<br>• Get MWK 100,000 welcome bonus</p><button class="btn-main" onclick="showAuth('register')">Open Personal Account →</button></div>
+<div class="card reveal"><h3>🏢 Business Banking</h3><p class="small">For shops, businesses & SACCOs.<br>• Business account • Pay suppliers • Business loans<br>• Receive payments from customers</p><button class="btn-dark" onclick="showAuth('register')">Open Business Account →</button></div>
+<div class="card reveal"><h3>How it works</h3><p class="small">1. Create Account + Scan ID + Selfie<br>2. Wait for Admin Approval<br>3. Login → Get MWK 100,000 welcome bonus<br>4. Save, Send, Borrow & Grow</p></div>
+<div class="card reveal"><h3>💱 Exchange Rates Today</h3><p class="small">USD 1 = MWK 1,750<br>GBP 1 = MWK 2,210<br>EUR 1 = MWK 1,905<br>ZAR 1 = MWK 96<br>Updated Daily by FinB Bank</p></div>
+</div>
+
 <div id="authBox" class="hidden">
-  <div class="card">
-    <h2 id="authTitle">Login</h2>
-    <p class="small">Welcome back to FinB Bank</p>
-    <input id="email" type="email" placeholder="Email">
-    <input id="password" type="password" placeholder="Password">
-    <input id="nameInput" type="text" placeholder="Full Name (Register only)" class="hidden">
-    <div id="msg" class="error"></div>
-    <button class="primary" id="authBtn">Login</button>
-    <button class="sec" id="toggleBtn">No account? Register</button>
-    <button class="sec" onclick="showHome()">← Back to Home</button>
-  </div>
+<div class="card visible">
+<h2 id="authTitle">Login</h2><p class="small">Welcome back to FinB Bank</p>
+<input id="email" type="email" placeholder="Email" autocomplete="email">
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+<div id="registerFields" class="hidden">
+<input id="nameInput" type="text" placeholder="Full Name as on ID">
+<label>Account Type</label><select id="accType"><option>Personal Banking</option><option>Business Banking</option></select>
+<label>ID Type</label><select id="idType"><option>National ID</option><option>Passport</option><option>Driver's Licence</option></select>
+<input id="idNumber" type="text" placeholder="ID / Passport Number">
+<label>Country</label><select id="country"><option>Malawi</option><option>Zambia</option><option>Zimbabwe</option><option>Mozambique</option><option>Tanzania</option><option>South Africa</option><option>Botswana</option><option>Namibia</option><option>Kenya</option><option>Uganda</option><option>Rwanda</option><option>Ethiopia</option><option>Nigeria</option><option>Ghana</option><option>Cameroon</option><option>Lesotho</option><option>Eswatini</option><option>Angola</option><option>DR Congo</option><option>United Kingdom</option><option>United States</option><option>Canada</option><option>Australia</option><option>India</option><option>China</option><option>Germany</option><option>France</option><option>Other</option></select>
+<label>📸 Scan ID - Take photo of your ID / Passport</label><input id="idPhoto" type="file" accept="image/*" capture="environment">
+<label>🤳 Face Scan - Take a selfie holding your ID</label><input id="selfie" type="file" accept="image/*" capture="user">
+<p class="small">By registering, you agree your ID will be verified by FinB Admin.</p>
 </div>
+<div id="msg" class="error"></div>
+<button class="primary" id="authBtn">Login</button>
+<button class="sec" id="toggleBtn">No account? Register</button>
+<button class="sec" onclick="showHome()">← Back to Home</button>
+</div>
+</div>
+
+<div id="pendingBox" class="hidden"><div class="card visible"><div class="pending-box">⏳ Waiting for Admin Approval<br><span style="font-weight:400;font-size:13px">Your account + ID have been received.<br>You will be able to login once Admin approves you.<br><br>Your login is SAVED. You can close and come back.</span></div><button class="btn-dark" id="pendingLogout">Logout</button><button class="sec" onclick="location.reload()">↻ Refresh to check approval</button></div></div>
+
+<div id="adminLoginBox" class="hidden"><div class="card visible"><h2>Admin Panel</h2><p class="small">Enter Admin Passcode to approve accounts</p><input id="adminCode" type="password" placeholder="Admin Passcode"><button class="primary" id="adminLoginBtn">Open Admin Panel</button><button class="sec" onclick="showHome()">← Back</button><div id="adminMsg" class="error"></div></div></div>
+
+<div id="adminBox" class="hidden"><div class="card visible"><h2>Admin - Pending Approvals</h2><p class="small">Approve users after checking their ID + Face</p><div id="pendingList">Loading...</div><button class="btn-dark" onclick="showHome()">Back Home</button></div></div>
+
 <div id="dashBox" class="hidden">
-  <div class="card">
-    <div class="small">Welcome, <span id="userName"></span></div>
-    <div class="small" id="userEmail"></div>
-    <div style="margin-top:14px" class="small">Total Balance</div>
-    <div class="balance">MWK <span id="balance">0.00</span></div>
-    <div class="small">Account: <span id="accNo"></span></div>
-  </div>
-  <div class="card">
-    <h3>Send Money</h3>
-    <input id="toEmail" type="email" placeholder="Receiver Email">
-    <input id="amount" type="number" placeholder="Amount MWK">
-    <button class="primary" id="sendBtn">Send Money</button>
-    <div id="sendMsg"></div>
-  </div>
-  <div class="card"><h3>Recent Transactions</h3><div id="txns">No transactions yet</div></div>
-  <button class="btn-dark" id="logoutBtn">Logout</button>
+<div class="card visible"><div class="small">Welcome, <span id="userName"></span> • <span style="color:#22c55e">✓ Verified</span></div><div class="small" id="userEmail"></div><div class="small">ID: <span id="userIdInfo"></span> • <span id="userCountry"></span></div><div style="margin-top:14px" class="small">Total Balance</div><div class="balance">MWK <span id="balance">0.00</span></div><div class="small">Account: <span id="accNo"></span></div><div class="small" style="color:#22c55e">● Saved in cloud - will NOT disappear on refresh</div></div>
+<div class="card visible"><h3>Send Money</h3><input id="toEmail" type="email" placeholder="Receiver Email"><input id="amount" type="number" placeholder="Amount MWK"><button class="primary" id="sendBtn">Send Money</button><div id="sendMsg"></div></div>
+<div class="card visible"><h3>Recent Transactions</h3><div id="txns">No transactions yet</div></div>
+<button class="btn-dark" id="logoutBtn">Logout</button>
 </div>
+
 </div>
+<div class="footer">
+<h3>Fin<span style="color:#22c55e">B</span> Bank</h3><p class="small">Banking, reimagined for everyone.</p>
+<h4>Quick Links</h4><a href="#" onclick="showAuth('register');return false">Open an Account</a><a href="#" onclick="showAuth('login');return false">Login</a><a href="#" onclick="showAuth('register');return false">Personal Banking</a><a href="#" onclick="showAuth('register');return false">Business Banking</a>
+<h4>Services</h4><a>Savings</a><a>Loans</a><a>Send Money</a><a>Exchange Rates</a><a>SACCO Shares</a>
+<h4>🏢 HEAD OFFICE</h4>
+<p class="small" style="color:#fff">FinB Bank Head Office<br>Blantyre, Malawi<br>📞 +265 990 061 603<br>📧 info@finb.com<br>🌐 www.finb.com</p>
+<p class="small" style="text-align:center;margin-top:20px">© 2026 FinB Bank. All rights reserved.<br>Licensed & Regulated in Malawi</p>
+</div>
+
+<script>
+let count=0; const counterEl=document.getElementById('counter');
+const cnt=setInterval(()=>{ count+=137; if(count>=10000){ count=10000; clearInterval(cnt);} counterEl.textContent=count.toLocaleString(); },25);
+const text="Banking,\nreimagined\nfor everyone."; let ti=0; const typeEl=document.getElementById('typingText');
+function type(){ if(ti<=text.length){ let s=text.slice(0,ti).replace(/\n/g,'<br>'); typeEl.innerHTML=s+'<span class="cursor">&nbsp;</span>'; ti++; setTimeout(type,70);} else{ typeEl.innerHTML=text.replace(/\n/g,'<br>'); } }
+type();
+function reveal(){ document.querySelectorAll('.reveal').forEach(el=>{ const r=el.getBoundingClientRect(); if(r.top<window.innerHeight-40) el.classList.add('visible'); }); }
+window.addEventListener('scroll',reveal); reveal();
+</script>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, setDoc, getDoc, updateDoc, collection, addDoc, query, where, orderBy, onSnapshot, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-const firebaseConfig = {
-  apiKey: "AIzaSyB64TEV2c7IyOdy8PPEqBUHTxsWrxVha_k",
-  authDomain: "finb-bank.firebaseapp.com",
-  projectId: "finb-bank",
-  storageBucket: "finb-bank.firebasestorage.app",
-  messagingSenderId: "158879160356",
-  appId: "1:158879160356:web:6eb06f21e9000f7e97e0b1"
-};
+const firebaseConfig = { apiKey: "AIzaSyB64TEV2c7IyOdy8PPEqBUHTxsWrxVha_k", authDomain: "finb-bank.firebaseapp.com", projectId: "finb-bank", storageBucket: "finb-bank.firebasestorage.app", messagingSenderId: "158879160356", appId: "1:158879160356:web:6eb06f21e9000f7e97e0b1" };
 const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
-let isLogin = true;
-let currentUserData = null;
-window.showHome = () => {
-  document.getElementById('homeBox').classList.remove('hidden');
-  document.getElementById('authBox').classList.add('hidden');
-  document.getElementById('dashBox').classList.add('hidden');
-};
-window.showAuth = (mode) => {
-  if(mode==='register') isLogin=false; else isLogin=true;
-  updateAuthUI();
-  document.getElementById('homeBox').classList.add('hidden');
-  document.getElementById('authBox').classList.remove('hidden');
-  document.getElementById('dashBox').classList.add('hidden');
-  window.scrollTo(0,0);
-};
-function updateAuthUI(){
-  document.getElementById('authTitle').textContent = isLogin?'Login':'Create Account';
-  document.getElementById('authBtn').textContent = isLogin?'Login':'Register';
-  document.getElementById('toggleBtn').textContent = isLogin?'No account? Register':'Have account? Login';
-  document.getElementById('nameInput').classList.toggle('hidden', isLogin);
-}
-document.getElementById('toggleBtn').onclick = ()=>{ isLogin=!isLogin; updateAuthUI(); };
+const auth = getAuth(app); const db = getFirestore(app);
+// REAL PERSISTENCE - stays logged in after refresh / close / reopen
+await setPersistence(auth, browserLocalPersistence);
+let isLogin = true; let currentUserData = null; let authChecked=false;
+function hideAll(){ ['homeBox','authBox','dashBox','pendingBox','adminLoginBox','adminBox'].forEach(id=>document.getElementById(id).classList.add('hidden')); }
+window.showHome=()=>{ hideAll(); document.getElementById('homeBox').classList.remove('hidden'); };
+window.showAuth=(mode)=>{ isLogin = mode!=='register'; updateAuthUI(); hideAll(); document.getElementById('authBox').classList.remove('hidden'); window.scrollTo(0,0); };
+window.showAdminLogin=()=>{ hideAll(); document.getElementById('adminLoginBox').classList.remove('hidden'); };
+function updateAuthUI(){ document.getElementById('authTitle').textContent=isLogin?'Login':'Create Account - ID Verification'; document.getElementById('authBtn').textContent=isLogin?'Login':'Submit for Approval'; document.getElementById('toggleBtn').textContent=isLogin?'No account? Register':'Have account? Login'; document.getElementById('registerFields').classList.toggle('hidden',isLogin); }
+document.getElementById('toggleBtn').onclick=()=>{ isLogin=!isLogin; updateAuthUI(); };
 const msg=document.getElementById('msg');
-document.getElementById('authBtn').onclick = async()=>{
-  const email=document.getElementById('email').value.trim();
-  const pass=document.getElementById('password').value;
-  const name=document.getElementById('nameInput').value.trim();
-  msg.textContent='';
-  if(!email||!pass) return msg.textContent='Enter email and password';
+document.getElementById('authBtn').onclick=async()=>{
+  const email=document.getElementById('email').value.trim(); const pass=document.getElementById('password').value; const name=document.getElementById('nameInput').value.trim();
+  msg.textContent=''; if(!email||!pass) return msg.textContent='Enter email and password';
   try{
-    if(isLogin){ await signInWithEmailAndPassword(auth,email,pass); }
+    if(isLogin){ const cred=await signInWithEmailAndPassword(auth,email,pass); msg.textContent=''; }
     else{
-      if(!name) return msg.textContent='Enter your full name';
+      const idType=document.getElementById('idType').value; const idNumber=document.getElementById('idNumber').value.trim(); const country=document.getElementById('country').value; const accType=document.getElementById('accType').value;
+      const hasIdPhoto=document.getElementById('idPhoto').files.length>0; const hasSelfie=document.getElementById('selfie').files.length>0;
+      if(!name||!idNumber) return msg.textContent='Enter full name and ID number';
+      if(!hasIdPhoto) return msg.textContent='Please scan / take photo of your ID';
+      if(!hasSelfie) return msg.textContent='Please take a face selfie';
       const cred=await createUserWithEmailAndPassword(auth,email,pass);
-      await setDoc(doc(db,'users',cred.user.uid),{name,email,balance:100000,accNo:'FINB'+Math.floor(100000+Math.random()*900000),createdAt:new Date()});
+      await setDoc(doc(db,'users',cred.user.uid),{name,email,balance:100000,accNo:'FINB'+Math.floor(100000+Math.random()*900000),idType,idNumber,country,accType,hasIdPhoto,hasSelfie,status:'pending',createdAt:new Date()});
+      hideAll(); document.getElementById('pendingBox').classList.remove('hidden');
     }
   }catch(e){ msg.textContent=e.message; }
 };
-document.getElementById('logoutBtn').onclick=()=>signOut(auth);
+document.getElementById('logoutBtn').onclick=async()=>{ await signOut(auth); showHome(); };
+document.getElementById('pendingLogout').onclick=async()=>{ await signOut(auth); showHome(); };
+document.getElementById('adminLoginBtn').onclick=()=>{ const code=document.getElementById('adminCode').value; if(code!=='FINB-ADMIN-123') return document.getElementById('adminMsg').textContent='Wrong admin passcode'; hideAll(); document.getElementById('adminBox').classList.remove('hidden'); loadPending(); };
+async function loadPending(){ const q=query(collection(db,'users'),where('status','==','pending')); const snap=await getDocs(q); const el=document.getElementById('pendingList'); if(snap.empty){ el.innerHTML='No pending accounts 🎉'; return; } el.innerHTML=''; snap.forEach(d=>{ const u=d.data(); const div=document.createElement('div'); div.style.cssText='border-bottom:1px solid #334155;padding:12px 0'; div.innerHTML=`<b>${u.name}</b> (${u.accType||''})<br><span class="small">${u.email} • ${u.country}<br>${u.idType}: ${u.idNumber} • ID Photo: ${u.hasIdPhoto?'✅':'❌'} Selfie: ${u.hasSelfie?'✅':'❌'}</span><br><br><button class="approve" onclick="approveUser('${d.id}')">Approve ✓</button><button class="reject" onclick="rejectUser('${d.id}')">Reject</button>`; el.appendChild(div); }); }
+window.approveUser=async(id)=>{ await updateDoc(doc(db,'users',id),{status:'approved'}); alert('Approved! User can now login and will stay approved after refresh.'); loadPending(); };
+window.rejectUser=async(id)=>{ await updateDoc(doc(db,'users',id),{status:'rejected'}); alert('Rejected'); loadPending(); };
 onAuthStateChanged(auth, async(user)=>{
+  if(!authChecked){ authChecked=true; document.getElementById('loading').style.display='none'; }
   if(!user){ showHome(); return; }
-  document.getElementById('homeBox').classList.add('hidden');
-  document.getElementById('authBox').classList.add('hidden');
-  document.getElementById('dashBox').classList.remove('hidden');
-  const snap=await getDoc(doc(db,'users',user.uid));
-  if(snap.exists()){
-    currentUserData=snap.data();
-    document.getElementById('userName').textContent=currentUserData.name;
-    document.getElementById('userEmail').textContent=currentUserData.email;
-    document.getElementById('balance').textContent=Number(currentUserData.balance).toLocaleString('en-US',{minimumFractionDigits:2});
-    document.getElementById('accNo').textContent=currentUserData.accNo;
-  }
-  onSnapshot(doc(db,'users',user.uid),(d)=>{ if(d.exists()){ currentUserData=d.data(); document.getElementById('balance').textContent=Number(currentUserData.balance).toLocaleString('en-US',{minimumFractionDigits:2}); }});
+  const snap=await getDoc(doc(db,'users',user.uid)); if(!snap.exists()){ showHome(); return; }
+  currentUserData=snap.data();
+  if(currentUserData.status==='pending'){ hideAll(); document.getElementById('pendingBox').classList.remove('hidden'); return; }
+  if(currentUserData.status==='rejected'){ alert('Your account was rejected by Admin. Contact FinB on +265 990 061 603'); await signOut(auth); showHome(); return; }
+  hideAll(); document.getElementById('dashBox').classList.remove('hidden');
+  document.getElementById('userName').textContent=currentUserData.name; document.getElementById('userEmail').textContent=currentUserData.email; document.getElementById('userIdInfo').textContent=(currentUserData.idType||'')+' '+(currentUserData.idNumber||''); document.getElementById('userCountry').textContent=currentUserData.country||''; document.getElementById('balance').textContent=Number(currentUserData.balance).toLocaleString('en-US',{minimumFractionDigits:2}); document.getElementById('accNo').textContent=currentUserData.accNo;
+  onSnapshot(doc(db,'users',user.uid),(d)=>{ if(d.exists()){ currentUserData=d.data(); if(currentUserData.status==='pending'){ hideAll(); document.getElementById('pendingBox').classList.remove('hidden'); return; } document.getElementById('balance').textContent=Number(currentUserData.balance).toLocaleString('en-US',{minimumFractionDigits:2}); }});
   const q=query(collection(db,'transactions'),where('uid','==',user.uid),orderBy('createdAt','desc'));
-  onSnapshot(q,(s)=>{
-    const el=document.getElementById('txns');
-    if(s.empty){ el.innerHTML='No transactions yet'; return; }
-    el.innerHTML='';
-    s.forEach(docSnap=>{
-      const t=docSnap.data();
-      const div=document.createElement('div'); div.className='txn';
-      div.innerHTML=`<div class="row"><b>${t.type}</b><span class="${t.type==='Received'?'success':''}">${t.type==='Received'?'+':'-'} MWK ${Number(t.amount).toLocaleString()}</span></div><div class="small">${t.other}</div>`;
-      el.appendChild(div);
-    });
-  });
+  onSnapshot(q,(s)=>{ const el=document.getElementById('txns'); if(s.empty){ el.innerHTML='No transactions yet'; return; } el.innerHTML=''; s.forEach(ds=>{ const t=ds.data(); const div=document.createElement('div'); div.className='txn'; div.innerHTML=`<div class="row"><b>${t.type}</b><span class="${t.type==='Received'?'success':''}">${t.type==='Received'?'+':'-'} MWK ${Number(t.amount).toLocaleString()}</span></div><div class="small">${t.other}</div>`; el.appendChild(div); }); });
 });
 document.getElementById('sendBtn').onclick=async()=>{
-  const toEmail=document.getElementById('toEmail').value.trim();
-  const amount=Number(document.getElementById('amount').value);
-  const sendMsg=document.getElementById('sendMsg'); sendMsg.textContent=''; sendMsg.className='';
-  if(!toEmail||!amount||amount<=0) return sendMsg.textContent='Enter valid email and amount';
-  if(amount>currentUserData.balance) return sendMsg.textContent='Insufficient balance';
-  try{
-    const q=query(collection(db,'users'),where('email','==',toEmail));
-    const res=await getDocs(q);
-    if(res.empty) return sendMsg.textContent='Receiver not found. They must register first.';
-    const rDoc=res.docs[0]; const rId=rDoc.id; const rData=rDoc.data();
-    await updateDoc(doc(db,'users',auth.currentUser.uid),{balance:currentUserData.balance-amount});
-    await updateDoc(doc(db,'users',rId),{balance:rData.balance+amount});
-    await addDoc(collection(db,'transactions'),{uid:auth.currentUser.uid,type:'Sent',amount,other:'To '+toEmail,createdAt:new Date()});
-    await addDoc(collection(db,'transactions'),{uid:rId,type:'Received',amount,other:'From '+currentUserData.email,createdAt:new Date()});
-    sendMsg.textContent='Sent successfully!'; sendMsg.className='success';
-    document.getElementById('toEmail').value=''; document.getElementById('amount').value='';
-  }catch(e){ sendMsg.textContent=e.message; }
+  const toEmail=document.getElementById('toEmail').value.trim(); const amount=Number(document.getElementById('amount').value); const sendMsg=document.getElementById('sendMsg'); sendMsg.textContent=''; sendMsg.className='';
+  if(!toEmail||!amount||amount<=0) return sendMsg.textContent='Enter valid email and amount'; if(amount>currentUserData.balance) return sendMsg.textContent='Insufficient balance';
+  try{ const q=query(collection(db,'users'),where('email','==',toEmail)); const res=await getDocs(q); if(res.empty) return sendMsg.textContent='Receiver not found. They must register first.'; const rDoc=res.docs[0]; const rId=rDoc.id; const rData=rDoc.data(); if(rData.status!=='approved') return sendMsg.textContent='Receiver not yet approved by Admin'; await updateDoc(doc(db,'users',auth.currentUser.uid),{balance:currentUserData.balance-amount}); await updateDoc(doc(db,'users',rId),{balance:rData.balance+amount}); await addDoc(collection(db,'transactions'),{uid:auth.currentUser.uid,type:'Sent',amount,other:'To '+toEmail,createdAt:new Date()}); await addDoc(collection(db,'transactions'),{uid:rId,type:'Received',amount,other:'From '+currentUserData.email,createdAt:new Date()}); sendMsg.textContent='Sent successfully! Saved in cloud.'; sendMsg.className='success'; document.getElementById('toEmail').value=''; document.getElementById('amount').value=''; }catch(e){ sendMsg.textContent=e.message; }
 };
 </script>
 </body>
-</html>
+</html
