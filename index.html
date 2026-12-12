@@ -14,22 +14,22 @@ input,select,textarea{outline:none}
 .ticker{background:#facc15;color:#422006;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:800;font-size:13px}
 .ticker span{display:inline-block;padding-left:40px;animation:move 25s linear infinite}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(7,26,16,.95);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
-.logo{font-size:26px;font-weight:900;letter-spacing:-1px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(7,26,16,.95);position:sticky;top:0;z-index:100;backdrop-filter:blur(12px);transition:all .4s}
+header.shrink{padding:8px 5%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.logo{font-size:26px;font-weight:900;letter-spacing:-1px;cursor:pointer}
 .logo span{color:#22c55e}
 .logo small{display:block;font-size:10px;letter-spacing:4px;color:#94a3b8;font-weight:600}
-nav{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
-nav a{transition:.3s}
-nav a:hover{color:#22c55e}
+nav{display:flex;gap:22px;font-size:14px;color:#cbd5e1;align-items:center}
+nav a{transition:.3s;padding:6px 10px;border-radius:999px}
+nav a:hover,nav a.active{color:#fff;background:#22c55e}
 .btn{background:#22c55e;color:#052e16;padding:10px 18px;border-radius:999px;font-weight:800;border:none;cursor:pointer;transition:.3s}
 .btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 25px rgba(34,197,94,.4)}
 .btn-outline{border:1px solid #334155;padding:10px 18px;border-radius:999px;font-weight:700;background:transparent;color:#fff;cursor:pointer;transition:.3s}
 .btn-outline:hover{background:#fff;color:#111827;transform:translateY(-2px)}
-.hero{display:flex;gap:40px;align-items:center;padding:40px 5% 20px;flex-wrap:wrap}
-.hero-left{flex:1;min-width:300px;animation:slideInLeft 1s ease}
-.hero-right{flex:1;min-width:300px;display:flex;justify-content:center;animation:slideInRight 1s ease}
-@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
-@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
+.hero{display:flex;gap:40px;align-items:center;padding:40px 5% 20px;flex-wrap:wrap;position:relative}
+.hero-left{flex:1;min-width:300px;animation:heroIn 1s ease}
+.hero-right{flex:1;min-width:300px;display:flex;justify-content:center}
+@keyframes heroIn{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 .badge{display:inline-flex;gap:8px;align-items:center;background:#0f2e1d;border:1px solid #14532d;padding:7px 12px;border-radius:999px;font-size:13px;color:#bbf7d0}
 .badge i{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
@@ -45,8 +45,7 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .hero-btns .btn{padding:13px 24px;font-size:15px}
 .hero-btns .btn-outline{padding:13px 22px}
 .trust{margin-top:20px;display:flex;gap:18px;color:#94a3b8;font-size:13px;flex-wrap:wrap}
-.phone{width:340px;background:#fff;color:#111827;border-radius:28px;padding:20px;box-shadow:0 25px 60px rgba(0,0,0,.5);transition:.4s}
-.phone:hover{transform:translateY(-8px) rotate(-1deg)}
+.phone{width:340px;background:#fff;color:#111827;border-radius:28px;padding:20px;box-shadow:0 25px 60px rgba(0,0,0,.5);transition:transform .3s ease;will-change:transform}
 .phone-top{display:flex;justify-content:space-between;align-items:center}
 .phone-top b{font-size:18px}
 .phone-top b span{color:#16a34a}
@@ -60,17 +59,22 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .section{padding:38px 5%}
 .section h2{font-size:32px;letter-spacing:-1px;margin-bottom:8px}
 .section p.desc{color:#94a3b8;max-width:650px;line-height:1.6}
-.reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
-.reveal.visible{opacity:1;transform:translateY(0)}
+/* AWESOME SCROLL - Fade + Slide + Slight 3D */
+.reveal{opacity:0;transform:translateY(35px) scale(.96);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.reveal-left{opacity:0;transform:translateX(-45px) scale(.97);transition:all .9s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0) scale(1)}
+.reveal-right{opacity:0;transform:translateX(45px) scale(.97);transition:all .9s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0) scale(1)}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
 .card{background:#0b2015;border:1px solid #14532d;border-radius:20px;padding:22px;transition:.4s}
-.card:hover{transform:translateY(-8px);border-color:#22c55e;box-shadow:0 20px 40px rgba(34,197,94,.2)}
+.card:hover{transform:translateY(-8px) scale(1.02);border-color:#22c55e;box-shadow:0 20px 40px rgba(34,197,94,.25)}
 .card h3{font-size:19px;margin:10px 0 8px}
 .card p{color:#94a3b8;font-size:14px;line-height:1.6}
 .card .price{font-size:26px;font-weight:900;color:#4ade80;margin:10px 0}
 .loans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
 .loan{background:#fff;color:#111827;border-radius:22px;padding:24px;transition:.4s}
-.loan:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.loan:hover{transform:translateY(-6px) scale(1.01);box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .loan.green{background:#16a34a;color:#fff}
 .loan small{font-weight:800;letter-spacing:1px;opacity:.8}
 .loan h3{font-size:26px;margin:10px 0}
@@ -78,18 +82,22 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .loan .big{font-size:40px;font-weight:900;margin:12px 0}
 .loan ul{list-style:none;font-size:14px;line-height:2}
 .calc{background:#0b2015;border:1px solid #14532d;border-radius:22px;padding:22px;margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.calc input,.calc select{width:100%;padding:12px;border-radius:12px;border:1px solid #334155;background:#071a10;color:#fff;margin-top:8px}
+.calc input[type=range]{width:100%;accent-color:#22c55e;margin:12px 0;cursor:pointer}
 .calc label{font-size:13px;color:#cbd5e1}
-.result{background:#dcfce7;color:#052e16;border-radius:16px;padding:18px}
+.result{background:#dcfce7;color:#052e16;border-radius:16px;padding:18px;transition:.3s}
+.result h3{transition:.2s}
 .auth{background:#fff;color:#111827;border-radius:22px;padding:24px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .auth h3{font-size:22px;margin-bottom:6px}
 .auth input,.auth select,.auth textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #cbd5e1;margin:8px 0}
 .auth label{font-size:12px;font-weight:800;color:#334155}
+.phone-row{display:flex;gap:8px;align-items:center}
+.phone-row select{flex:0 0 115px}
+.phone-row input{flex:1}
 .idbox{border:2px dashed #16a34a;border-radius:16px;padding:16px;text-align:center;background:#f0fdf4}
 .idbox img{max-width:100%;border-radius:12px;margin-top:10px}
 .status{padding:10px;border-radius:10px;font-size:13px;font-weight:700;margin-top:10px;display:none}
-.join{background:#facc15;color:#422006;border-radius:24px;padding:28px;margin-top:20px;text-align:center}
-.join h2{font-size:30px}
+.backlink{font-size:13px;color:#16a34a;font-weight:800;cursor:pointer;display:inline-block;margin-bottom:10px}
+.backlink:hover{text-decoration:underline}
 .bank-box{background:linear-gradient(135deg,#052e16,#0f5132);border:1px solid #22c55e;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .bank-box h3{font-size:22px}
 .bank-box p{color:#cbd5e1;line-height:1.6;font-size:14px;margin-top:8px}
@@ -103,6 +111,8 @@ footer{background:#040d07;padding:40px 5% 20px}
 .whatsapp-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:bounce 2s infinite;cursor:pointer}
 @keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
 .whatsapp-label{position:fixed;bottom:28px;right:90px;z-index:999;background:#fff;color:#111827;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+.home-float{position:fixed;bottom:20px;left:20px;z-index:999;background:#22c55e;color:#052e16;padding:12px 18px;border-radius:999px;font-weight:900;font-size:14px;box-shadow:0 10px 30px rgba(34,197,94,.5);cursor:pointer;display:none;transition:.3s}
+.home-float:hover{transform:translateY(-3px) scale(1.05)}
 @media(max-width:700px){h1{font-size:38px}.cards,.loans,.calc,.auth,.bank-box,.foot-grid{grid-template-columns:1fr}nav{display:none}.whatsapp-label{display:none}}
 </style>
 </head>
@@ -110,13 +120,13 @@ footer{background:#040d07;padding:40px 5% 20px}
 
 <div class="ticker"><span id="ticker">🔴 LIVE • Loading real rates... • FinB Bank — Best Rates • </span></div>
 
-<header>
-  <div class="logo">Fin<span>B</span> <small>BANK</small></div>
-  <nav><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
+<header id="mainHeader">
+  <div class="logo" onclick="goHome()">Fin<span>B</span> <small>BANK</small></div>
+  <nav><a href="#" onclick="goHome();return false" class="active">🏠 Home</a><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
   <div style="display:flex;gap:10px"><button class="btn-outline" onclick="goLogin()">Login</button><button class="btn" onclick="goOpenAccount()">Open an Account</button></div>
 </header>
 
-<section class="hero">
+<section class="hero" id="home">
   <div class="hero-left">
     <div class="badge"><i></i> Trusted by Members Across Malawi • Across Africa</div>
     <h1>Save. Borrow.<br><em>Grow</em> <span class="line2">with FinB.</span></h1>
@@ -129,7 +139,7 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div class="trust"><span>✅ No Hidden Fees</span><span>✅ Fast Approval</span><span>✅ Licensed in Malawi</span></div>
   </div>
   <div class="hero-right">
-    <div class="phone">
+    <div class="phone" id="heroPhone">
       <div class="phone-top"><b>Fin<span>B</span> Bank</b><small>● Verified</small></div>
       <div class="balance"><small>Your FinB Account Preview</small><h2>Save • Borrow • Grow</h2><p>Open an account, get approved by Admin, then login to check your balance.</p><div style="background:rgba(255,255,255,.18);padding:8px 10px;border-radius:10px;margin-top:10px;font-size:13px">🎁 Welcome Bonus: <b>+ MK10,000</b> — After saving up to MK500,000</div></div>
       <div class="actions"><div>💸<br>Send</div><div>💰<br>Save</div><div>🏦<br>Loan</div><div>🏥<br>Medical</div></div>
@@ -138,17 +148,17 @@ footer{background:#040d07;padding:40px 5% 20px}
   </div>
 </section>
 
-<section class="section reveal" id="save">
+<section class="section reveal-left" id="save">
   <h2>Why People Love FinB Bank</h2>
   <p class="desc">Simple, safe and fast. No long queues, no paperwork stress.</p>
   <div class="cards">
     <div class="card"><div style="font-size:30px">💰</div><h3>Save & Earn</h3><p>Save from MK5,000. Earn interest and get MK10,000 welcome bonus after you save up to MK500,000.</p><div class="price">MK10,000 Bonus</div><p>After saving up to MK500,000</p></div>
     <div class="card"><div style="font-size:30px">⚡</div><h3>Fast Loans</h3><p>First loan up to MK2,000,000. Approved in minutes, not weeks. No collateral for first loan.</p><div class="price">Up to MK2M</div><p>First Time Loan</p></div>
-    <div class="card"><div style="font-size:30px">🚀</div><h3>Grow Big</h3><p>Stay loyal, save more, borrow more. Trusted members can borrow up to MK100,000,000.</p><div class="price">Up to MK100M</div><p>Maximum Loan</p></div>
+    <div class="card"><div style="font-size:30px">🚀</div><h3>Grow Big</h3><p>Stay loyal, save more, borrow more. Trusted members can borrow up to <span class="count" data-target="100000000">0</span>.</p><div class="price">Up to MK100M</div><p>Maximum Loan</p></div>
   </div>
 </section>
 
-<section class="section reveal" id="benefits">
+<section class="section reveal-right" id="benefits">
   <h2>Member Benefits — More Than A Bank</h2>
   <p class="desc">This is what makes FinB different.</p>
   <div class="cards">
@@ -179,7 +189,7 @@ footer{background:#040d07;padding:40px 5% 20px}
 
 <section class="section reveal" id="loans">
   <h2>Loans For Every Level</h2>
-  <p class="desc">Click a loan — the form will change for that loan.</p>
+  <p class="desc">Click a loan — the form will change for that loan. Drag the calculator — it updates LIVE!</p>
   <div class="cards">
     <div class="card"><div style="font-size:30px">🏪</div><h3>Business Loan</h3><p>For business, shop, farming.</p><div class="price">Up To MK100M</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('Business Loan')">Apply Business Loan</button></div>
     <div class="card"><div style="font-size:30px">🎓</div><h3>School Fees Loan</h3><p>For school / university fees.</p><div class="price">Up To MK2M First</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('School Fees Loan')">Apply School Fees Loan</button></div>
@@ -189,25 +199,47 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div class="loan"><small>⭐ FIRST TIME MEMBER</small><h3>Starter Loan</h3><div class="big">MK2,000,000</div><ul><li>✅ Up to MK2,000,000</li><li>✅ No collateral needed</li><li>✅ Approval in 24 hours</li><li>✅ Repay in 3 - 12 months</li></ul><br><button class="btn" style="width:100%;padding:13px" onclick="goOpenAccount()">Apply For Starter Loan</button></div>
     <div class="loan green"><small>👑 TRUSTED MEMBER</small><h3>Growth Loan</h3><div class="big">MK100,000,000</div><ul><li>✅ Up to MK100,000,000</li><li>✅ For loyal members</li><li>✅ Lower interest</li><li>✅ Repay in 12 - 36 months</li></ul><br><button class="btn" style="width:100%;padding:13px;background:#fff;color:#166534" onclick="goOpenAccount()">Apply For Growth Loan</button></div>
   </div>
+  <!-- AWESOME LOAN CALCULATOR - SLIDERS -->
   <div class="calc">
-    <div><h3>Loan Calculator</h3><br><label>How much?</label><select id="amount" onchange="calc()"><option value="500000">MK500,000</option><option value="1000000">MK1,000,000</option><option value="2000000" selected>MK2,000,000 - First Loan Max</option><option value="5000000">MK5,000,000</option><option value="100000000">MK100,000,000 - Max Loan</option></select><br><br><label>Months?</label><select id="months" onchange="calc()"><option>3</option><option selected>6</option><option>12</option><option>24</option></select></div>
-    <div class="result"><small>YOU WILL PAY PER MONTH</small><h3 id="res">MK 366,666 / month</h3><p id="res2">Loan: MK2,000,000 • 6 months • Example only.</p><p style="margin-top:10px">⭐ <b>4.9 Stars</b></p></div>
+    <div>
+      <h3>🧮 Awesome Loan Calculator — Drag It!</h3><br>
+      <label>How much do you want? <b id="amtLabel" style="color:#4ade80">MK2,000,000</b></label>
+      <input type="range" id="amountSlider" min="50000" max="100000000" step="50000" value="2000000" oninput="calcAwesome()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>MK50K</span><span>MK100M</span></div>
+      <br>
+      <label>How many months? <b id="monLabel" style="color:#4ade80">6 Months</b></label>
+      <input type="range" id="monthsSlider" min="3" max="36" step="1" value="6" oninput="calcAwesome()">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8"><span>3 Months</span><span>36 Months</span></div>
+      <p style="font-size:12px;color:#94a3b8;margin-top:10px">Drag sliders — numbers change LIVE! No button needed.</p>
+    </div>
+    <div class="result">
+      <small>YOU WILL PAY PER MONTH</small>
+      <h3 id="res">MK 366,666 / month</h3>
+      <p id="res2" style="margin-top:8px;line-height:1.8">Loan: MK2,000,000<br>Interest (10%): MK200,000<br>Total to Pay: MK2,200,000<br>Months: 6</p>
+      <p style="margin-top:10px">⭐ <b>4.9 Stars</b> • First Loan Max MK2M • Max Loan MK100M</p>
+    </div>
   </div>
 </section>
 
 <section class="section reveal" id="auth">
+  <span class="backlink" onclick="goHome()">← Back to Home</span>
   <h2>Open an Account — FinB Bank</h2>
   <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves in private → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → REJECTS. Full backup — never disappears, even if you change phone.</p>
   <div class="auth">
     <div>
       <h3>📝 1. Open an Account</h3>
+      <span class="backlink" onclick="goHome()">← Back to Home</span><br>
       <label>Full Name *</label><input id="sName" placeholder="e.g. Aisha Phiri">
-      <label>Phone Number *</label><input id="sPhone" placeholder="0999 123 456">
-      <label>Create Password *</label><input id="sPass" type="password" placeholder="Create password">
-      <label>Country *</label>
-      <select id="sCountry"><option value="">Select Country</option>
-<option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent and the Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+      <label>Country * — Country Code Auto-Changes</label>
+      <select id="sCountry" onchange="updateCountryCode()"><option value="">Select Country</option>
+<option value="Afghanistan">Afghanistan</option><option value="Albania">Albania</option><option value="Algeria">Algeria</option><option value="Andorra">Andorra</option><option value="Angola">Angola</option><option value="Antigua and Barbuda">Antigua and Barbuda</option><option value="Argentina">Argentina</option><option value="Armenia">Armenia</option><option value="Australia">Australia</option><option value="Austria">Austria</option><option value="Azerbaijan">Azerbaijan</option><option value="Bahamas">Bahamas</option><option value="Bahrain">Bahrain</option><option value="Bangladesh">Bangladesh</option><option value="Barbados">Barbados</option><option value="Belarus">Belarus</option><option value="Belgium">Belgium</option><option value="Belize">Belize</option><option value="Benin">Benin</option><option value="Bhutan">Bhutan</option><option value="Bolivia">Bolivia</option><option value="Bosnia and Herzegovina">Bosnia and Herzegovina</option><option value="Botswana">Botswana</option><option value="Brazil">Brazil</option><option value="Brunei">Brunei</option><option value="Bulgaria">Bulgaria</option><option value="Burkina Faso">Burkina Faso</option><option value="Burundi">Burundi</option><option value="Cambodia">Cambodia</option><option value="Cameroon">Cameroon</option><option value="Canada">Canada</option><option value="Cape Verde">Cape Verde</option><option value="Central African Republic">Central African Republic</option><option value="Chad">Chad</option><option value="Chile">Chile</option><option value="China">China</option><option value="Colombia">Colombia</option><option value="Comoros">Comoros</option><option value="Congo">Congo</option><option value="Costa Rica">Costa Rica</option><option value="Croatia">Croatia</option><option value="Cuba">Cuba</option><option value="Cyprus">Cyprus</option><option value="Czech Republic">Czech Republic</option><option value="Denmark">Denmark</option><option value="Djibouti">Djibouti</option><option value="Dominica">Dominica</option><option value="Dominican Republic">Dominican Republic</option><option value="Ecuador">Ecuador</option><option value="Egypt">Egypt</option><option value="El Salvador">El Salvador</option><option value="Equatorial Guinea">Equatorial Guinea</option><option value="Eritrea">Eritrea</option><option value="Estonia">Estonia</option><option value="Eswatini">Eswatini</option><option value="Ethiopia">Ethiopia</option><option value="Fiji">Fiji</option><option value="Finland">Finland</option><option value="France">France</option><option value="Gabon">Gabon</option><option value="Gambia">Gambia</option><option value="Georgia">Georgia</option><option value="Germany">Germany</option><option value="Ghana">Ghana</option><option value="Greece">Greece</option><option value="Grenada">Grenada</option><option value="Guatemala">Guatemala</option><option value="Guinea">Guinea</option><option value="Guinea-Bissau">Guinea-Bissau</option><option value="Guyana">Guyana</option><option value="Haiti">Haiti</option><option value="Honduras">Honduras</option><option value="Hungary">Hungary</option><option value="Iceland">Iceland</option><option value="India">India</option><option value="Indonesia">Indonesia</option><option value="Iran">Iran</option><option value="Iraq">Iraq</option><option value="Ireland">Ireland</option><option value="Israel">Israel</option><option value="Italy">Italy</option><option value="Jamaica">Jamaica</option><option value="Japan">Japan</option><option value="Jordan">Jordan</option><option value="Kazakhstan">Kazakhstan</option><option value="Kenya">Kenya</option><option value="Kiribati">Kiribati</option><option value="Kuwait">Kuwait</option><option value="Kyrgyzstan">Kyrgyzstan</option><option value="Laos">Laos</option><option value="Latvia">Latvia</option><option value="Lebanon">Lebanon</option><option value="Lesotho">Lesotho</option><option value="Liberia">Liberia</option><option value="Libya">Libya</option><option value="Liechtenstein">Liechtenstein</option><option value="Lithuania">Lithuania</option><option value="Luxembourg">Luxembourg</option><option value="Madagascar">Madagascar</option><option value="Malawi">Malawi</option><option value="Malaysia">Malaysia</option><option value="Maldives">Maldives</option><option value="Mali">Mali</option><option value="Malta">Malta</option><option value="Marshall Islands">Marshall Islands</option><option value="Mauritania">Mauritania</option><option value="Mauritius">Mauritius</option><option value="Mexico">Mexico</option><option value="Micronesia">Micronesia</option><option value="Moldova">Moldova</option><option value="Monaco">Monaco</option><option value="Mongolia">Mongolia</option><option value="Montenegro">Montenegro</option><option value="Morocco">Morocco</option><option value="Mozambique">Mozambique</option><option value="Myanmar">Myanmar</option><option value="Namibia">Namibia</option><option value="Nauru">Nauru</option><option value="Nepal">Nepal</option><option value="Netherlands">Netherlands</option><option value="New Zealand">New Zealand</option><option value="Nicaragua">Nicaragua</option><option value="Niger">Niger</option><option value="Nigeria">Nigeria</option><option value="North Korea">North Korea</option><option value="North Macedonia">North Macedonia</option><option value="Norway">Norway</option><option value="Oman">Oman</option><option value="Pakistan">Pakistan</option><option value="Palau">Palau</option><option value="Panama">Panama</option><option value="Papua New Guinea">Papua New Guinea</option><option value="Paraguay">Paraguay</option><option value="Peru">Peru</option><option value="Philippines">Philippines</option><option value="Poland">Poland</option><option value="Portugal">Portugal</option><option value="Qatar">Qatar</option><option value="Romania">Romania</option><option value="Russia">Russia</option><option value="Rwanda">Rwanda</option><option value="Saint Kitts and Nevis">Saint Kitts and Nevis</option><option value="Saint Lucia">Saint Lucia</option><option value="Saint Vincent and the Grenadines">Saint Vincent and the Grenadines</option><option value="Samoa">Samoa</option><option value="San Marino">San Marino</option><option value="Sao Tome and Principe">Sao Tome and Principe</option><option value="Saudi Arabia">Saudi Arabia</option><option value="Senegal">Senegal</option><option value="Serbia">Serbia</option><option value="Seychelles">Seychelles</option><option value="Sierra Leone">Sierra Leone</option><option value="Singapore">Singapore</option><option value="Slovakia">Slovakia</option><option value="Slovenia">Slovenia</option><option value="Solomon Islands">Solomon Islands</option><option value="Somalia">Somalia</option><option value="South Africa">South Africa</option><option value="South Korea">South Korea</option><option value="South Sudan">South Sudan</option><option value="Spain">Spain</option><option value="Sri Lanka">Sri Lanka</option><option value="Sudan">Sudan</option><option value="Suriname">Suriname</option><option value="Sweden">Sweden</option><option value="Switzerland">Switzerland</option><option value="Syria">Syria</option><option value="Taiwan">Taiwan</option><option value="Tajikistan">Tajikistan</option><option value="Tanzania">Tanzania</option><option value="Thailand">Thailand</option><option value="Togo">Togo</option><option value="Tonga">Tonga</option><option value="Trinidad and Tobago">Trinidad and Tobago</option><option value="Tunisia">Tunisia</option><option value="Turkey">Turkey</option><option value="Turkmenistan">Turkmenistan</option><option value="Tuvalu">Tuvalu</option><option value="Uganda">Uganda</option><option value="Ukraine">Ukraine</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United Kingdom">United Kingdom</option><option value="United States">United States</option><option value="Uruguay">Uruguay</option><option value="Uzbekistan">Uzbekistan</option><option value="Vanuatu">Vanuatu</option><option value="Vatican City">Vatican City</option><option value="Venezuela">Venezuela</option><option value="Vietnam">Vietnam</option><option value="Yemen">Yemen</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option>
       </select>
+      <label>Phone Number * — With Country Code</label>
+      <div class="phone-row">
+        <select id="countryCode"><option value="+265">🇲🇼 +265 Malawi</option><option value="+27">🇿🇦 +27 South Africa</option><option value="+260">🇿🇲 +260 Zambia</option><option value="+263">🇿🇼 +263 Zimbabwe</option><option value="+255">🇹🇿 +255 Tanzania</option><option value="+254">🇰🇪 +254 Kenya</option><option value="+256">🇺🇬 +256 Uganda</option><option value="+234">🇳🇬 +234 Nigeria</option><option value="+233">🇬🇭 +233 Ghana</option><option value="+1">🇺🇸 +1 USA</option><option value="+44">🇬🇧 +44 UK</option><option value="+91">🇮🇳 +91 India</option><option value="+86">🇨🇳 +86 China</option><option value="+81">🇯🇵 +81 Japan</option><option value="+49">🇩🇪 +49 Germany</option><option value="+33">🇫🇷 +33 France</option><option value="+61">🇦🇺 +61 Australia</option><option value="+55">🇧🇷 +55 Brazil</option><option value="+52">🇲🇽 +52 Mexico</option><option value="+7">🇷🇺 +7 Russia</option></select>
+        <input id="sPhone" placeholder="990 061 603">
+      </div>
+      <label>Create Password *</label><input id="sPass" type="password" placeholder="Create password">
       <h3 style="margin-top:16px">📷 2. Scan Your ID — ID Detect *</h3>
       <label>ID Type *</label><select id="idType"><option value="">Select ID Type</option><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>
       <div class="idbox">
@@ -220,12 +252,14 @@ footer{background:#040d07;padding:40px 5% 20px}
       </div>
       <button class="btn" style="width:100%;padding:14px;margin-top:14px;font-size:16px" onclick="openAccount()">Open an Account →</button>
       <div id="signupMsg" class="status"></div>
-      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, Country, ID Type or ID Scan — Open an Account will REJECT and NOT complete.</p>
+      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, Country, ID Type or ID Scan — Open an Account will REJECT.</p>
     </div>
     <div>
       <h3 id="loginTitle">🔐 3. Login After Approval</h3>
+      <span class="backlink" onclick="goHome()">← Back to Home</span><br>
       <p style="font-size:13px;color:#64748b">You can only login AFTER Admin approves you. After approval, you get your Account Number automatically.</p>
-      <label>Phone Number</label><input id="lPhone" placeholder="Your phone used to open account">
+      <label>Phone Number (with Country Code)</label>
+      <div class="phone-row"><select id="loginCode"><option value="+265">+265</option><option value="+27">+27</option><option value="+260">+260</option><option value="+1">+1</option><option value="+44">+44</option></select><input id="lPhone" placeholder="Your phone used to open account"></div>
       <label>Password</label><input id="lPass" type="password" placeholder="Your password">
       <button class="btn" style="width:100%;padding:13px;background:#111827;color:#fff" onclick="login()">Login To My Account</button>
       <div id="loginMsg" class="status"></div>
@@ -238,6 +272,7 @@ footer{background:#040d07;padding:40px 5% 20px}
         <p style="font-size:14px">Loan Eligible: <b>Up to MK2,000,000 (First Loan)</b></p>
         <p style="font-size:14px">Max Loan: <b>Up to MK100,000,000</b></p>
         <button class="btn-outline" style="color:#111827;border-color:#cbd5e1;margin-top:10px" onclick="logout()">Logout</button>
+        <button class="btn-outline" style="color:#16a34a;border-color:#16a34a;margin-top:10px" onclick="goHome()">🏠 Back to Home</button>
       </div>
       <h3 style="margin-top:20px">🏦 Loan / Funeral Application — Form Changes</h3>
       <label>Choose Loan / Claim Type *</label>
@@ -284,34 +319,90 @@ footer{background:#040d07;padding:40px 5% 20px}
       <input id="loanAmount" placeholder="Amount e.g. 2000000">
       <button class="btn" style="width:100%" onclick="applyLoan2()">Apply →</button>
       <div id="loanMsg" class="status"></div>
+      <span class="backlink" onclick="goHome()">← Back to Home</span>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="foot-grid">
-    <div><div class="logo" style="font-size:28px">Fin<span>B</span> <small>BANK</small></div><p>Save. Borrow. Grow.<br>Modern SACCO for everyday people in Malawi and across Africa.</p><p style="margin-top:10px">⭐ 4.9 / 5 Stars • Trusted by Members</p></div>
+    <div><div class="logo" style="font-size:28px" onclick="goHome()">Fin<span>B</span> <small>BANK</small></div><p>Save. Borrow. Grow.<br>Modern SACCO for everyday people in Malawi and across Africa.</p><p style="margin-top:10px">⭐ 4.9 / 5 Stars • Trusted by Members</p></div>
     <div><h4>Head Office</h4><p>📍 Blantyre, Malawi<br>Head Office<br>Blantyre, Malawi</p></div>
     <div><h4>Contact Us</h4><p>📞 +265 990 061 603<br>✉️ info@finb.com<br>🌐 www.finb.com</p><p><a href="https://wa.me/265990061603" target="_blank">💬 Chat on WhatsApp</a></p></div>
-    <div><h4>Quick Links</h4><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Internet Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></div>
+    <div><h4>Quick Links</h4><a href="#" onclick="goHome();return false">🏠 Home</a><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Internet Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></div>
   </div>
   <div class="foot-bottom">
     <b>FinB Bank. Save. Borrow. Grow</b><br>
     Licensed and regulated in Malawi<br>
-    <span style="font-size:12px">Head Office: Blantyre, Malawi • Email: info@finb.com • Website: www.finb.com • Phone: +265 990 061 603</span>
+    <span style="font-size:12px">Head Office: Blantyre, Malawi • Email: info@finb.com • Website: www.finb.com • Phone: +265 990 061 603</span><br>
+    <button class="btn" style="margin-top:10px" onclick="goHome()">🏠 Back to Home</button>
   </div>
 </footer>
 
 <div class="whatsapp-label">💬 Chat with FinB — Live</div>
 <a href="https://wa.me/265990061603?text=Hello%20FinB%20Bank%2C%20I%20want%20to%20open%20an%20account" target="_blank" class="whatsapp-float">💬</a>
+<div class="home-float" id="homeFloat" onclick="goHome()">🏠 Home</div>
 
 <script>
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
 let supabaseClient = null;
 try{ supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
-const observer = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.1});
-document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// COUNTRY CODES MAP
+const COUNTRY_CODES = {"Afghanistan":"+93","Albania":"+355","Algeria":"+213","Andorra":"+376","Angola":"+244","Antigua and Barbuda":"+1","Argentina":"+54","Armenia":"+374","Australia":"+61","Austria":"+43","Azerbaijan":"+994","Bahamas":"+1","Bahrain":"+973","Bangladesh":"+880","Barbados":"+1","Belarus":"+375","Belgium":"+32","Belize":"+501","Benin":"+229","Bhutan":"+975","Bolivia":"+591","Bosnia and Herzegovina":"+387","Botswana":"+267","Brazil":"+55","Brunei":"+673","Bulgaria":"+359","Burkina Faso":"+226","Burundi":"+257","Cambodia":"+855","Cameroon":"+237","Canada":"+1","Cape Verde":"+238","Central African Republic":"+236","Chad":"+235","Chile":"+56","China":"+86","Colombia":"+57","Comoros":"+269","Congo":"+242","Costa Rica":"+506","Croatia":"+385","Cuba":"+53","Cyprus":"+357","Czech Republic":"+420","Denmark":"+45","Djibouti":"+253","Dominica":"+1","Dominican Republic":"+1","Ecuador":"+593","Egypt":"+20","El Salvador":"+503","Equatorial Guinea":"+240","Eritrea":"+291","Estonia":"+372","Eswatini":"+268","Ethiopia":"+251","Fiji":"+679","Finland":"+358","France":"+33","Gabon":"+241","Gambia":"+220","Georgia":"+995","Germany":"+49","Ghana":"+233","Greece":"+30","Grenada":"+1","Guatemala":"+502","Guinea":"+224","Guinea-Bissau":"+245","Guyana":"+592","Haiti":"+509","Honduras":"+504","Hungary":"+36","Iceland":"+354","India":"+91","Indonesia":"+62","Iran":"+98","Iraq":"+964","Ireland":"+353","Israel":"+972","Italy":"+39","Jamaica":"+1","Japan":"+81","Jordan":"+962","Kazakhstan":"+7","Kenya":"+254","Kiribati":"+686","Kuwait":"+965","Kyrgyzstan":"+996","Laos":"+856","Latvia":"+371","Lebanon":"+961","Lesotho":"+266","Liberia":"+231","Libya":"+218","Liechtenstein":"+423","Lithuania":"+370","Luxembourg":"+352","Madagascar":"+261","Malawi":"+265","Malaysia":"+60","Maldives":"+960","Mali":"+223","Malta":"+356","Marshall Islands":"+692","Mauritania":"+222","Mauritius":"+230","Mexico":"+52","Micronesia":"+691","Moldova":"+373","Monaco":"+377","Mongolia":"+976","Montenegro":"+382","Morocco":"+212","Mozambique":"+258","Myanmar":"+95","Namibia":"+264","Nauru":"+674","Nepal":"+977","Netherlands":"+31","New Zealand":"+64","Nicaragua":"+505","Niger":"+227","Nigeria":"+234","North Korea":"+850","North Macedonia":"+389","Norway":"+47","Oman":"+968","Pakistan":"+92","Palau":"+680","Panama":"+507","Papua New Guinea":"+675","Paraguay":"+595","Peru":"+51","Philippines":"+63","Poland":"+48","Portugal":"+351","Qatar":"+974","Romania":"+40","Russia":"+7","Rwanda":"+250","Saint Kitts and Nevis":"+1","Saint Lucia":"+1","Saint Vincent and the Grenadines":"+1","Samoa":"+685","San Marino":"+378","Sao Tome and Principe":"+239","Saudi Arabia":"+966","Senegal":"+221","Serbia":"+381","Seychelles":"+248","Sierra Leone":"+232","Singapore":"+65","Slovakia":"+421","Slovenia":"+386","Solomon Islands":"+677","Somalia":"+252","South Africa":"+27","South Korea":"+82","South Sudan":"+211","Spain":"+34","Sri Lanka":"+94","Sudan":"+249","Suriname":"+597","Sweden":"+46","Switzerland":"+41","Syria":"+963","Taiwan":"+886","Tajikistan":"+992","Tanzania":"+255","Thailand":"+66","Togo":"+228","Tonga":"+676","Trinidad and Tobago":"+1","Tunisia":"+216","Turkey":"+90","Turkmenistan":"+993","Tuvalu":"+688","Uganda":"+256","Ukraine":"+380","United Arab Emirates":"+971","United Kingdom":"+44","United States":"+1","Uruguay":"+598","Uzbekistan":"+998","Vanuatu":"+678","Vatican City":"+379","Venezuela":"+58","Vietnam":"+84","Yemen":"+967","Zambia":"+260","Zimbabwe":"+263"};
+function updateCountryCode(){
+  let c=document.getElementById('sCountry').value;
+  let code=COUNTRY_CODES[c]||"+265";
+  let sel=document.getElementById('countryCode');
+  let exists=[...sel.options].some(o=>o.value===code);
+  if(!exists){ let o=document.createElement('option'); o.value=code; o.text=code+" "+c; sel.appendChild(o); }
+  sel.value=code;
+  document.getElementById('loginCode').value=code;
+}
+
+// AWESOME SCROLL - Parallax + Shrink Header + Home Float + Reveal + CountUp
+const observer = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); 
+    e.target.querySelectorAll('.count').forEach(el=>{ if(!el.dataset.done){ el.dataset.done='1'; animateCount(el); } });
+  }});
+},{threshold:0.1});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>observer.observe(el));
+function animateCount(el){
+  let target=+el.dataset.target; let start=0; let dur=1500; let startTime=null;
+  function step(t){ if(!startTime) startTime=t; let p=Math.min((t-startTime)/dur,1); let val=Math.floor(target*(0.2+0.8*p*p)); el.innerText="MK"+val.toLocaleString(); if(p<1) requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+window.addEventListener('scroll',()=>{
+  let y=window.scrollY;
+  let hdr=document.getElementById('mainHeader');
+  if(y>50) hdr.classList.add('shrink'); else hdr.classList.remove('shrink');
+  let phone=document.getElementById('heroPhone');
+  if(phone) phone.style.transform=`translateY(${y*0.08}px) scale(${1 - Math.min(y*0.00005,0.05)})`;
+  let hf=document.getElementById('homeFloat');
+  if(hf) hf.style.display = y>600 ? 'block' : 'none';
+},{passive:true});
+
+// GO HOME - Fade + Slide + Slight 3D Transition
+function goHome(){
+  document.body.style.transition='opacity .4s ease, transform .4s ease';
+  document.body.style.opacity='0';
+  document.body.style.transform='scale(.98)';
+  setTimeout(()=>{
+    window.scrollTo({top:0,behavior:'smooth'});
+    document.body.style.opacity='1';
+    document.body.style.transform='scale(1)';
+    document.getElementById('home').scrollIntoView({behavior:'smooth'});
+  },350);
+}
+function goLogin(){
+  document.getElementById('auth').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{ document.getElementById('lPhone').focus(); document.getElementById('loginTitle').style.color='#16a34a'; },600);
+}
+function goOpenAccount(){
+  document.getElementById('auth').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{ document.getElementById('sName').focus(); },600);
+}
 async function loadRates(){
   try{
     let res = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -327,14 +418,26 @@ async function loadRates(){
   }
 }
 loadRates(); setInterval(loadRates, 3600000);
-function calc(){
-  let a=+document.getElementById('amount').value; let m=+document.getElementById('months').value;
-  let total=a*1.10; let monthly=Math.round(total/m);
-  document.getElementById('res').innerText='MK '+monthly.toLocaleString()+' / month';
-  document.getElementById('res2').innerText='Loan: MK'+a.toLocaleString()+' • '+m+' months • Example only.';
+
+// AWESOME LOAN CALCULATOR - Sliders + Live Animation
+let currentMonthly=366666;
+function animateMonthly(target){
+  let start=currentMonthly; let dur=400; let st=null;
+  function step(t){ if(!st) st=t; let p=Math.min((t-st)/dur,1); let v=Math.round(start+(target-start)*p); document.getElementById('res').innerText='MK '+v.toLocaleString()+' / month'; if(p<1) requestAnimationFrame(step); else currentMonthly=target; }
+  requestAnimationFrame(step);
 }
-function goLogin(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('lPhone').focus(); document.getElementById('loginTitle').style.color='#16a34a'; },600); }
-function goOpenAccount(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('sName').focus(); },600); }
+function calcAwesome(){
+  let a=+document.getElementById('amountSlider').value;
+  let m=+document.getElementById('monthsSlider').value;
+  document.getElementById('amtLabel').innerText='MK'+a.toLocaleString();
+  document.getElementById('monLabel').innerText=m+' Months';
+  let interest=Math.round(a*0.10);
+  let total=a+interest;
+  let monthly=Math.round(total/m);
+  animateMonthly(monthly);
+  document.getElementById('res2').innerHTML=`Loan: MK${a.toLocaleString()}<br>Interest (10%): MK${interest.toLocaleString()}<br>Total to Pay: MK${total.toLocaleString()}<br>Months: ${m}`;
+}
+calcAwesome();
 let idDetected=false; let idDataUrl="";
 function scanID(input){
   let file=input.files[0]; if(!file) return;
@@ -352,43 +455,48 @@ function scanDeath(input){ let f=input.files[0]; if(!f) return; let r=new FileRe
 function showMsg(id,txt,ok){ let m=document.getElementById(id); m.style.display='block'; m.style.background=ok?'#dcfce7':'#fee2e2'; m.style.color=ok?'#166534':'#991b1b'; m.innerText=txt; }
 async function openAccount(){
   let name=document.getElementById('sName').value.trim();
-  let phone=document.getElementById('sPhone').value.trim();
+  let code=document.getElementById('countryCode').value;
+  let phoneRaw=document.getElementById('sPhone').value.trim();
+  let phone=code+phoneRaw;
   let pass=document.getElementById('sPass').value.trim();
   let country=document.getElementById('sCountry').value;
   let idType=document.getElementById('idType').value;
-  if(!name||!phone||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country.',false); return; }
+  if(!name||!phoneRaw||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country.',false); return; }
   if(!idType){ showMsg('signupMsg','❌ REJECTED: Please select ID Type — National ID / Passport / Driving Licence.',false); return; }
   if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Account.',false); return; }
   if(pass.length<4){ showMsg('signupMsg','❌ REJECTED: Password must be at least 4 characters.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
     if(users.find(u=>u.phone===phone)){ showMsg('signupMsg','❌ This phone already has an account. Please Login.',false); return; }
-    users.push({name,phone,pass,country,id_type:idType,status:'PENDING',account_number:''});
+    users.push({name,phone,pass,country,country_code:code,id_type:idType,status:'PENDING',account_number:''});
     localStorage.setItem('finb_users',JSON.stringify(users));
-    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Sent to Admin for Approval in Supabase. Status: PENDING. You CANNOT login until Admin approves and gives you Account Number.',true);
-    alert('✅ Open an Account Submitted!\nStatus: PENDING\nAdmin will approve in private Supabase Dashboard, then you get Account Number.');
+    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Phone: '+phone+' Sent to Admin. Status: PENDING. You CANNOT login until Admin approves and gives you Account Number.',true);
+    alert('✅ Open an Account Submitted!\nPhone: '+phone+'\nStatus: PENDING\nAdmin will approve in private Supabase Dashboard, then you get Account Number.');
     return;
   }
-  let {error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,country,id_type:idType,status:'PENDING'}]);
+  let {error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,country,country_code:code,id_type:idType,status:'PENDING'}]);
   if(error){ showMsg('signupMsg','❌ REJECTED: '+error.message,false); return; }
   showMsg('signupMsg','✅ SUCCESS! Saved in REAL DATABASE with full backup. Status: PENDING. Admin must approve in Supabase.',true);
-  alert('✅ Open an Account Submitted!\nSaved in Real Database — will NOT disappear even if you change phone.');
+  alert('✅ Open an Account Submitted!\nPhone: '+phone+'\nSaved in Real Database — will NOT disappear even if you change phone.');
 }
 async function login(){
-  let phone=document.getElementById('lPhone').value.trim();
+  let code=document.getElementById('loginCode').value;
+  let phoneRaw=document.getElementById('lPhone').value.trim();
+  let phone=code+phoneRaw;
+  // also try without code for old users
   let pass=document.getElementById('lPass').value.trim();
-  if(!phone||!pass){ showMsg('loginMsg','❌ Please enter phone + password.',false); return; }
+  if(!phoneRaw||!pass){ showMsg('loginMsg','❌ Please enter phone + password.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
-    let u=users.find(x=>x.phone===phone && x.pass===pass);
-    if(!u){ showMsg('loginMsg','❌ Wrong phone or password.',false); return; }
+    let u=users.find(x=>(x.phone===phone||x.phone===phoneRaw) && x.pass===pass);
+    if(!u){ showMsg('loginMsg','❌ Wrong phone or password. Try with correct Country Code.',false); return; }
     if(u.status!=='APPROVED'){ showMsg('loginMsg','⏳ WAITING FOR ADMIN APPROVAL. Admin has not approved you yet.',false); return; }
     showMsg('loginMsg','✅ Login Successful! Welcome back.',true);
     document.getElementById('dashName').innerText=u.name; document.getElementById('dashAcc').innerText=u.account_number||'Pending'; document.getElementById('dashBal').innerText='MK0 — Check Balance'; document.getElementById('dashboard').style.display='block';
     return;
   }
   let {data}=await supabaseClient.from('finb_users').select('*').eq('phone',phone).eq('password',pass).single();
-  if(!data){ showMsg('loginMsg','❌ Wrong phone or password.',false); return; }
+  if(!data){ showMsg('loginMsg','❌ Wrong phone or password. Check Country Code.',false); return; }
   if(data.status!=='APPROVED'){ showMsg('loginMsg','⏳ WAITING FOR ADMIN APPROVAL.',false); return; }
   showMsg('loginMsg','✅ Login Successful! Welcome back.',true);
   document.getElementById('dashName').innerText=data.name; document.getElementById('dashAcc').innerText=data.account_number||'Pending'; document.getElementById('dashBal').innerText='MK0 — Check Balance'; document.getElementById('dashboard').style.display='block';
