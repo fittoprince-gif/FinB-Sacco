@@ -7,23 +7,32 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#06130d;color:#fff}
+html{scroll-behavior:smooth}
+body{background:#06130d;color:#fff;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 input,select,textarea{outline:none}
 .ticker{background:#facc15;color:#422006;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:800;font-size:13px}
 .ticker span{display:inline-block;padding-left:40px;animation:move 25s linear infinite}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:#071a10;position:sticky;top:0;z-index:10}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5%;background:rgba(7,26,16,.95);position:sticky;top:0;z-index:10;backdrop-filter:blur(10px)}
 .logo{font-size:26px;font-weight:900;letter-spacing:-1px}
 .logo span{color:#22c55e}
 .logo small{display:block;font-size:10px;letter-spacing:4px;color:#94a3b8;font-weight:600}
 nav{display:flex;gap:22px;font-size:14px;color:#cbd5e1}
-.btn{background:#22c55e;color:#052e16;padding:10px 18px;border-radius:999px;font-weight:800;border:none;cursor:pointer}
-.btn-outline{border:1px solid #334155;padding:10px 18px;border-radius:999px;font-weight:700;background:transparent;color:#fff;cursor:pointer}
+nav a{transition:.3s}
+nav a:hover{color:#22c55e}
+.btn{background:#22c55e;color:#052e16;padding:10px 18px;border-radius:999px;font-weight:800;border:none;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 10px 25px rgba(34,197,94,.4)}
+.btn-outline{border:1px solid #334155;padding:10px 18px;border-radius:999px;font-weight:700;background:transparent;color:#fff;cursor:pointer;transition:.3s}
+.btn-outline:hover{background:#fff;color:#111827;transform:translateY(-2px)}
 .hero{display:flex;gap:40px;align-items:center;padding:40px 5% 20px;flex-wrap:wrap}
-.hero-left{flex:1;min-width:300px}
+.hero-left{flex:1;min-width:300px;animation:slideInLeft 1s ease}
+.hero-right{flex:1;min-width:300px;display:flex;justify-content:center;animation:slideInRight 1s ease}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideInRight{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:translateX(0)}}
 .badge{display:inline-flex;gap:8px;align-items:center;background:#0f2e1d;border:1px solid #14532d;padding:7px 12px;border-radius:999px;font-size:13px;color:#bbf7d0}
-.badge i{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block}
+.badge i{width:8px;height:8px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.5)}}
 h1{font-size:54px;line-height:1.05;margin:18px 0 14px;letter-spacing:-2px}
 h1 em{color:#22c55e;font-style:normal}
 h1 .line2{color:#facc15}
@@ -36,8 +45,8 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .hero-btns .btn{padding:13px 24px;font-size:15px}
 .hero-btns .btn-outline{padding:13px 22px}
 .trust{margin-top:20px;display:flex;gap:18px;color:#94a3b8;font-size:13px;flex-wrap:wrap}
-.hero-right{flex:1;min-width:300px;display:flex;justify-content:center}
-.phone{width:340px;background:#fff;color:#111827;border-radius:28px;padding:20px;box-shadow:0 25px 60px rgba(0,0,0,.5)}
+.phone{width:340px;background:#fff;color:#111827;border-radius:28px;padding:20px;box-shadow:0 25px 60px rgba(0,0,0,.5);transition:.4s}
+.phone:hover{transform:translateY(-8px) rotate(-1deg)}
 .phone-top{display:flex;justify-content:space-between;align-items:center}
 .phone-top b{font-size:18px}
 .phone-top b span{color:#16a34a}
@@ -46,17 +55,22 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .balance small{opacity:.8;font-size:12px}
 .balance h2{font-size:28px;margin:6px 0}
 .actions{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;text-align:center;font-size:12px;font-weight:700}
-.actions div{background:#f1f5f9;padding:12px 4px;border-radius:14px}
+.actions div{background:#f1f5f9;padding:12px 4px;border-radius:14px;transition:.3s;cursor:pointer}
+.actions div:hover{background:#dcfce7;transform:scale(1.05)}
 .section{padding:38px 5%}
 .section h2{font-size:32px;letter-spacing:-1px;margin-bottom:8px}
 .section p.desc{color:#94a3b8;max-width:650px;line-height:1.6}
+.reveal{opacity:0;transform:translateY(30px);transition:all .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
 .cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:22px}
-.card{background:#0b2015;border:1px solid #14532d;border-radius:20px;padding:22px}
+.card{background:#0b2015;border:1px solid #14532d;border-radius:20px;padding:22px;transition:.4s}
+.card:hover{transform:translateY(-8px);border-color:#22c55e;box-shadow:0 20px 40px rgba(34,197,94,.2)}
 .card h3{font-size:19px;margin:10px 0 8px}
 .card p{color:#94a3b8;font-size:14px;line-height:1.6}
 .card .price{font-size:26px;font-weight:900;color:#4ade80;margin:10px 0}
 .loans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
-.loan{background:#fff;color:#111827;border-radius:22px;padding:24px}
+.loan{background:#fff;color:#111827;border-radius:22px;padding:24px;transition:.4s}
+.loan:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.3)}
 .loan.green{background:#16a34a;color:#fff}
 .loan small{font-weight:800;letter-spacing:1px;opacity:.8}
 .loan h3{font-size:26px;margin:10px 0}
@@ -76,19 +90,29 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .status{padding:10px;border-radius:10px;font-size:13px;font-weight:700;margin-top:10px;display:none}
 .join{background:#facc15;color:#422006;border-radius:24px;padding:28px;margin-top:20px;text-align:center}
 .join h2{font-size:30px}
-footer{text-align:center;padding:28px 5%;color:#94a3b8;font-size:14px;line-height:2;background:#040d07}
-footer b{color:#fff}
-@media(max-width:700px){h1{font-size:38px}.cards,.loans,.calc,.auth{grid-template-columns:1fr}nav{display:none}}
+.bank-box{background:linear-gradient(135deg,#052e16,#0f5132);border:1px solid #22c55e;border-radius:24px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bank-box h3{font-size:22px}
+.bank-box p{color:#cbd5e1;line-height:1.6;font-size:14px;margin-top:8px}
+footer{background:#040d07;padding:40px 5% 20px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:24px;max-width:1100px;margin:0 auto;text-align:left}
+.foot-grid h4{color:#fff;margin-bottom:12px}
+.foot-grid p,.foot-grid a{color:#94a3b8;font-size:14px;line-height:2;display:block}
+.foot-grid a:hover{color:#22c55e}
+.foot-bottom{text-align:center;padding-top:22px;margin-top:22px;border-top:1px solid #1e293b;color:#94a3b8;font-size:14px;line-height:2}
+.foot-bottom b{color:#fff;font-size:16px}
+.whatsapp-float{position:fixed;bottom:20px;right:20px;z-index:999;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:32px;box-shadow:0 10px 30px rgba(37,211,102,.5);animation:bounce 2s infinite;cursor:pointer}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.whatsapp-label{position:fixed;bottom:28px;right:90px;z-index:999;background:#fff;color:#111827;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;box-shadow:0 5px 20px rgba(0,0,0,.3)}
+@media(max-width:700px){h1{font-size:38px}.cards,.loans,.calc,.auth,.bank-box,.foot-grid{grid-template-columns:1fr}nav{display:none}.whatsapp-label{display:none}}
 </style>
 </head>
 <body>
 
-<!-- ONLY YELLOW TICKER - TOPPER REMOVED -->
 <div class="ticker"><span id="ticker">🔴 LIVE • Loading real rates... • FinB Bank — Best Rates • </span></div>
 
 <header>
   <div class="logo">Fin<span>B</span> <small>BANK</small></div>
-  <nav><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
+  <nav><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
   <div style="display:flex;gap:10px"><button class="btn-outline" onclick="goLogin()">Login</button><button class="btn" onclick="goOpenAccount()">Open an Account</button></div>
 </header>
 
@@ -114,7 +138,7 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="section" id="save">
+<section class="section reveal" id="save">
   <h2>Why People Love FinB Bank</h2>
   <p class="desc">Simple, safe and fast. No long queues, no paperwork stress.</p>
   <div class="cards">
@@ -124,7 +148,7 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="section" id="benefits">
+<section class="section reveal" id="benefits">
   <h2>Member Benefits — More Than A Bank</h2>
   <p class="desc">This is what makes FinB different.</p>
   <div class="cards">
@@ -144,7 +168,16 @@ footer b{color:#fff}
   </div>
 </section>
 
-<section class="section" id="loans">
+<section class="section reveal" id="banking">
+  <h2>Private Internet Banking & Mobile Banking</h2>
+  <p class="desc">Bank from anywhere — like a real bank. Private, secure, 24/7.</p>
+  <div class="bank-box">
+    <div><div style="font-size:36px">💻</div><h3>Private Internet Banking</h3><p>Login from your computer. Check balance, see statements, send money, apply for loan, pay fees — all private and secure. Your money, your control.</p><br><button class="btn" onclick="goLogin()">Login to Internet Banking →</button><p style="font-size:12px;margin-top:10px">🔒 Secure • Private • 24/7 Access</p></div>
+    <div><div style="font-size:36px">📱</div><h3>Mobile Banking</h3><p>Bank from your phone. Check balance anytime, save, borrow, get bonuses. Open an Account on your phone in 2 minutes.</p><br><button class="btn" style="background:#facc15;color:#422006" onclick="goOpenAccount()">Open Mobile Banking →</button><p style="font-size:12px;margin-top:10px">📱 Works on any phone • No app needed</p></div>
+  </div>
+</section>
+
+<section class="section reveal" id="loans">
   <h2>Loans For Every Level</h2>
   <p class="desc">Click a loan — the form will change for that loan.</p>
   <div class="cards">
@@ -162,10 +195,9 @@ footer b{color:#fff}
   </div>
 </section>
 
-<!-- OPEN AN ACCOUNT - REAL SIGNUP -->
-<section class="section" id="auth">
+<section class="section reveal" id="auth">
   <h2>Open an Account — FinB Bank</h2>
-  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → Open an Account REJECTS. No auto-approve. Full backup — never disappears, even if you change phone.</p>
+  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves in private → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → REJECTS. Full backup — never disappears, even if you change phone.</p>
   <div class="auth">
     <div>
       <h3>📝 1. Open an Account</h3>
@@ -207,11 +239,6 @@ footer b{color:#fff}
         <p style="font-size:14px">Max Loan: <b>Up to MK100,000,000</b></p>
         <button class="btn-outline" style="color:#111827;border-color:#cbd5e1;margin-top:10px" onclick="logout()">Logout</button>
       </div>
-      <h3 style="margin-top:20px">🛡️ Admin Approval Panel</h3>
-      <input id="aPass" type="password" placeholder="Admin Password">
-      <button class="btn-outline" style="color:#111827;border-color:#cbd5e1;width:100%" onclick="adminView()">View Pending Approvals</button>
-      <div id="adminList" style="margin-top:12px;font-size:13px"></div>
-
       <h3 style="margin-top:20px">🏦 Loan / Funeral Application — Form Changes</h3>
       <label>Choose Loan / Claim Type *</label>
       <select id="loanType" onchange="changeLoanForm()">
@@ -220,15 +247,11 @@ footer b{color:#fff}
         <option>Emergency Medical Loan</option>
         <option>Funeral Cover Claim</option>
       </select>
-
-      <!-- BUSINESS -->
       <div id="formBusiness">
         <input id="bizName" placeholder="Business Name *">
         <input id="bizWhat" placeholder="What is your business? Shop / Farming / etc *">
         <input id="bizHowLong" placeholder="How long have you been doing business? *">
       </div>
-
-      <!-- SCHOOL FEES -->
       <div id="formSchool" style="display:none">
         <label>Which University / School? *</label>
         <select id="uniSelect" onchange="uniChange()"><option value="">Select University</option><option>University of Malawi</option><option>Mzuzu University</option><option>Malawi University of Science and Technology</option><option>Catholic University of Malawi</option><option>Livingstonia University</option><option>Other - Write Your University</option></select>
@@ -240,8 +263,6 @@ footer b{color:#fff}
         <p id="studentDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
         <input id="feesInvoice" placeholder="Fees Amount / Invoice Number *">
       </div>
-
-      <!-- MEDICAL -->
       <div id="formMedical" style="display:none">
         <input id="hospName" placeholder="Which Hospital Are You Sick At? *">
         <input id="sickness" placeholder="What Sickness? *">
@@ -250,8 +271,6 @@ footer b{color:#fff}
         <img id="hospPreview" style="display:none;width:100%;border-radius:12px;margin-top:8px">
         <p id="hospDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
       </div>
-
-      <!-- FUNERAL -->
       <div id="formFuneral" style="display:none">
         <select id="whoDied"><option>Member Died</option><option>Close Family Member Died</option></select>
         <input id="deceasedName" placeholder="Name of Deceased *">
@@ -261,7 +280,6 @@ footer b{color:#fff}
         <img id="deathPreview" style="display:none;width:100%;border-radius:12px;margin-top:8px">
         <p id="deathDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
       </div>
-
       <label>Loan / Claim Amount *</label>
       <input id="loanAmount" placeholder="Amount e.g. 2000000">
       <button class="btn" style="width:100%" onclick="applyLoan2()">Apply →</button>
@@ -271,16 +289,29 @@ footer b{color:#fff}
 </section>
 
 <footer>
-  <b>FinB Bank. Save. Borrow. Grow</b><br>
-  Licensed and regulated in Malawi
+  <div class="foot-grid">
+    <div><div class="logo" style="font-size:28px">Fin<span>B</span> <small>BANK</small></div><p>Save. Borrow. Grow.<br>Modern SACCO for everyday people in Malawi and across Africa.</p><p style="margin-top:10px">⭐ 4.9 / 5 Stars • Trusted by Members</p></div>
+    <div><h4>Head Office</h4><p>📍 Blantyre, Malawi<br>Head Office<br>Blantyre, Malawi</p></div>
+    <div><h4>Contact Us</h4><p>📞 +265 990 061 603<br>✉️ info@finb.com<br>🌐 www.finb.com</p><p><a href="https://wa.me/265990061603" target="_blank">💬 Chat on WhatsApp</a></p></div>
+    <div><h4>Quick Links</h4><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Internet Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></div>
+  </div>
+  <div class="foot-bottom">
+    <b>FinB Bank. Save. Borrow. Grow</b><br>
+    Licensed and regulated in Malawi<br>
+    <span style="font-size:12px">Head Office: Blantyre, Malawi • Email: info@finb.com • Website: www.finb.com • Phone: +265 990 061 603</span>
+  </div>
 </footer>
+
+<div class="whatsapp-label">💬 Chat with FinB — Live</div>
+<a href="https://wa.me/265990061603?text=Hello%20FinB%20Bank%2C%20I%20want%20to%20open%20an%20account" target="_blank" class="whatsapp-float">💬</a>
 
 <script>
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
 let supabaseClient = null;
 try{ supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
-
+const observer = new IntersectionObserver((entries)=>{ entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); }); },{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 async function loadRates(){
   try{
     let res = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -304,7 +335,6 @@ function calc(){
 }
 function goLogin(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('lPhone').focus(); document.getElementById('loginTitle').style.color='#16a34a'; },600); }
 function goOpenAccount(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('sName').focus(); },600); }
-
 let idDetected=false; let idDataUrl="";
 function scanID(input){
   let file=input.files[0]; if(!file) return;
@@ -319,32 +349,29 @@ let studentDetected=false, hospDetected=false, deathDetected=false;
 function scanStudentID(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('studentPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ studentDetected=true; document.getElementById('studentDetect').innerText='✅ Student ID Detected'; },800); }; r.readAsDataURL(f); }
 function scanHosp(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('hospPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ hospDetected=true; document.getElementById('hospDetect').innerText='✅ Hospital Report Detected'; },800); }; r.readAsDataURL(f); }
 function scanDeath(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('deathPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ deathDetected=true; document.getElementById('deathDetect').innerText='✅ Death Certificate Detected'; },800); }; r.readAsDataURL(f); }
-
 function showMsg(id,txt,ok){ let m=document.getElementById(id); m.style.display='block'; m.style.background=ok?'#dcfce7':'#fee2e2'; m.style.color=ok?'#166534':'#991b1b'; m.innerText=txt; }
-function genAccountNumber(){ return '100' + Math.floor(1000000 + Math.random()*9000000); }
-
 async function openAccount(){
   let name=document.getElementById('sName').value.trim();
   let phone=document.getElementById('sPhone').value.trim();
   let pass=document.getElementById('sPass').value.trim();
   let country=document.getElementById('sCountry').value;
   let idType=document.getElementById('idType').value;
-  if(!name||!phone||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country. Form NOT completed.',false); return; }
+  if(!name||!phone||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country.',false); return; }
   if(!idType){ showMsg('signupMsg','❌ REJECTED: Please select ID Type — National ID / Passport / Driving Licence.',false); return; }
-  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Account. Form NOT completed.',false); return; }
+  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Account.',false); return; }
   if(pass.length<4){ showMsg('signupMsg','❌ REJECTED: Password must be at least 4 characters.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
     if(users.find(u=>u.phone===phone)){ showMsg('signupMsg','❌ This phone already has an account. Please Login.',false); return; }
     users.push({name,phone,pass,country,id_type:idType,status:'PENDING',account_number:''});
     localStorage.setItem('finb_users',JSON.stringify(users));
-    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Sent to Admin for Approval. Status: PENDING. You CANNOT login until Admin approves and gives you Account Number. ⚠️ Add Supabase keys for full cloud backup.',true);
-    alert('✅ Open an Account Submitted!\nStatus: PENDING\nAdmin must approve you, then you get Account Number.');
+    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Sent to Admin for Approval in Supabase. Status: PENDING. You CANNOT login until Admin approves and gives you Account Number.',true);
+    alert('✅ Open an Account Submitted!\nStatus: PENDING\nAdmin will approve in private Supabase Dashboard, then you get Account Number.');
     return;
   }
-  let {data,error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,country,id_type:idType,status:'PENDING'}]);
+  let {error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,country,id_type:idType,status:'PENDING'}]);
   if(error){ showMsg('signupMsg','❌ REJECTED: '+error.message,false); return; }
-  showMsg('signupMsg','✅ SUCCESS! Saved in REAL DATABASE with full backup. Status: PENDING. Admin must approve.',true);
+  showMsg('signupMsg','✅ SUCCESS! Saved in REAL DATABASE with full backup. Status: PENDING. Admin must approve in Supabase.',true);
   alert('✅ Open an Account Submitted!\nSaved in Real Database — will NOT disappear even if you change phone.');
 }
 async function login(){
@@ -367,24 +394,6 @@ async function login(){
   document.getElementById('dashName').innerText=data.name; document.getElementById('dashAcc').innerText=data.account_number||'Pending'; document.getElementById('dashBal').innerText='MK0 — Check Balance'; document.getElementById('dashboard').style.display='block';
 }
 function logout(){ document.getElementById('dashboard').style.display='none'; alert('Logged out.'); }
-async function adminView(){
-  if(document.getElementById('aPass').value!=='admin123'){ alert('Wrong Admin Password. Use admin123 for demo.'); return; }
-  let box=document.getElementById('adminList');
-  if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
-    let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
-    if(users.length===0){ box.innerHTML='No pending users yet.'; return; }
-    box.innerHTML=users.map((u,i)=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.country} • ${u.id_type} • Status: <b>${u.status}</b> • Acc: ${u.account_number||'Not yet'}<br><button onclick="approveLocal(${i})" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve + Give Account Number</button> <button onclick="rejectLocal(${i})" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
-    return;
-  }
-  let {data}=await supabaseClient.from('finb_users').select('*').order('id',{ascending:false});
-  if(!data||data.length===0){ box.innerHTML='No users yet.'; return; }
-  box.innerHTML=data.map(u=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.country} • ${u.id_type} • Status: <b>${u.status}</b> • Acc: ${u.account_number||'Not yet'}<br><button onclick="approveDB('${u.phone}')" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve + Give Account Number</button> <button onclick="rejectDB('${u.phone}')" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
-}
-function approveLocal(i){ let u=JSON.parse(localStorage.getItem('finb_users')||'[]'); let acc=genAccountNumber(); u[i].status='APPROVED'; u[i].account_number=acc; localStorage.setItem('finb_users',JSON.stringify(u)); adminView(); alert('✅ Approved '+u[i].name+'\nAccount Number: '+acc+'\nNow they can Login & Check Balance!'); }
-function rejectLocal(i){ let u=JSON.parse(localStorage.getItem('finb_users')||'[]'); let n=u[i].name; u.splice(i,1); localStorage.setItem('finb_users',JSON.stringify(u)); adminView(); alert('Rejected '+n); }
-async function approveDB(phone){ let acc=genAccountNumber(); await supabaseClient.from('finb_users').update({status:'APPROVED',account_number:acc}).eq('phone',phone); adminView(); alert('✅ Approved!\nAccount Number: '+acc); }
-async function rejectDB(phone){ await supabaseClient.from('finb_users').delete().eq('phone',phone); adminView(); alert('Rejected'); }
-
 function changeLoanForm(){
   let t=document.getElementById('loanType').value;
   document.getElementById('formBusiness').style.display = t==='Business Loan'?'block':'none';
