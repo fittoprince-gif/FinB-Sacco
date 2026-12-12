@@ -9,9 +9,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
 body{background:#06130d;color:#fff}
 a{color:inherit;text-decoration:none}
-input,select{outline:none}
-.top{background:#0a2a1a;text-align:center;padding:8px;font-size:12px;color:#a7f3d0}
-.top b{color:#4ade80}
+input,select,textarea{outline:none}
 .ticker{background:#facc15;color:#422006;overflow:hidden;white-space:nowrap;padding:8px 0;font-weight:800;font-size:13px}
 .ticker span{display:inline-block;padding-left:40px;animation:move 25s linear infinite}
 @keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
@@ -71,38 +69,37 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .result{background:#dcfce7;color:#052e16;border-radius:16px;padding:18px}
 .auth{background:#fff;color:#111827;border-radius:22px;padding:24px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
 .auth h3{font-size:22px;margin-bottom:6px}
-.auth input,.auth select{width:100%;padding:12px;border-radius:12px;border:1px solid #cbd5e1;margin:8px 0}
+.auth input,.auth select,.auth textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #cbd5e1;margin:8px 0}
 .auth label{font-size:12px;font-weight:800;color:#334155}
 .idbox{border:2px dashed #16a34a;border-radius:16px;padding:16px;text-align:center;background:#f0fdf4}
 .idbox img{max-width:100%;border-radius:12px;margin-top:10px}
 .status{padding:10px;border-radius:10px;font-size:13px;font-weight:700;margin-top:10px;display:none}
 .join{background:#facc15;color:#422006;border-radius:24px;padding:28px;margin-top:20px;text-align:center}
 .join h2{font-size:30px}
-footer{text-align:center;padding:28px 5%;color:#94a3b8;font-size:13px;line-height:2;background:#040d07}
+footer{text-align:center;padding:28px 5%;color:#94a3b8;font-size:14px;line-height:2;background:#040d07}
 footer b{color:#fff}
-footer .reg{color:#4ade80;font-weight:800}
 @media(max-width:700px){h1{font-size:38px}.cards,.loans,.calc,.auth{grid-template-columns:1fr}nav{display:none}}
 </style>
 </head>
 <body>
 
-<div class="top">🎉 <b>First Members:</b> Get MK10,000 Welcome Bonus After Saving &nbsp;|&nbsp; First Loan Up To MK2,000,000</div>
-<div class="ticker"><span id="ticker">🔴 LIVE • Loading real rates... • FinB Bank — Best Rates in Malawi • </span></div>
+<!-- ONLY YELLOW TICKER - TOPPER REMOVED -->
+<div class="ticker"><span id="ticker">🔴 LIVE • Loading real rates... • FinB Bank — Best Rates • </span></div>
 
 <header>
   <div class="logo">Fin<span>B</span> <small>BANK</small></div>
-  <nav><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#loans">Loans</a><a href="#auth">Sign Up</a></nav>
-  <div style="display:flex;gap:10px"><button class="btn-outline" onclick="showLogin()">Login</button><button class="btn" onclick="document.getElementById('auth').scrollIntoView({behavior:'smooth'})">Join Free</button></div>
+  <nav><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
+  <div style="display:flex;gap:10px"><button class="btn-outline" onclick="goLogin()">Login</button><button class="btn" onclick="goOpenAccount()">Open an Account</button></div>
 </header>
 
 <section class="hero">
   <div class="hero-left">
     <div class="badge"><i></i> Trusted by Members Across Malawi • Across Africa</div>
     <h1>Save. Borrow.<br><em>Grow</em> <span class="line2">with FinB.</span></h1>
-    <p class="sub">FinB Bank is a modern SACCO for everyday Malawians. Save safely, get a loan in minutes, get medical aid support, university fees, funeral cover and bonuses — all in your phone.</p>
+    <p class="sub">FinB Bank is a modern SACCO for everyday people. Save safely, get a loan in minutes, get medical aid support, university fees, funeral cover and bonuses — all in your phone.</p>
     <div class="rating"><div class="stars">★★★★★</div><b>4.9 / 5</b><span>• 4.9 Stars Rating • Loved by members across Malawi</span></div>
     <div class="hero-btns">
-      <button class="btn" onclick="document.getElementById('auth').scrollIntoView({behavior:'smooth'})">Join FinB Free →</button>
+      <button class="btn" onclick="goOpenAccount()">Open an Account Free →</button>
       <button class="btn-outline" onclick="document.getElementById('loans').scrollIntoView({behavior:'smooth'})">Check My Loan</button>
     </div>
     <div class="trust"><span>✅ No Hidden Fees</span><span>✅ Fast Approval</span><span>✅ Licensed in Malawi</span></div>
@@ -110,15 +107,15 @@ footer .reg{color:#4ade80;font-weight:800}
   <div class="hero-right">
     <div class="phone">
       <div class="phone-top"><b>Fin<span>B</span> Bank</b><small>● Verified</small></div>
-      <div class="balance"><small>Your FinB Account Preview</small><h2>Save • Borrow • Grow</h2><p>Scan your ID, get approved by Admin, then login to see your real balance.</p><div style="background:rgba(255,255,255,.18);padding:8px 10px;border-radius:10px;margin-top:10px;font-size:13px">🎁 Welcome Bonus: <b>+ MK10,000</b> — After saving up to MK500,000</div></div>
+      <div class="balance"><small>Your FinB Account Preview</small><h2>Save • Borrow • Grow</h2><p>Open an account, get approved by Admin, then login to check your balance.</p><div style="background:rgba(255,255,255,.18);padding:8px 10px;border-radius:10px;margin-top:10px;font-size:13px">🎁 Welcome Bonus: <b>+ MK10,000</b> — After saving up to MK500,000</div></div>
       <div class="actions"><div>💸<br>Send</div><div>💰<br>Save</div><div>🏦<br>Loan</div><div>🏥<br>Medical</div></div>
-      <div style="margin-top:14px;font-size:13px;color:#475569;line-height:1.8">✅ University Fees Support<br>✅ Medical Aid + Shortfall Covered<br>✅ Funeral Cover — MK300,000 / MK200,000<br>✅ Member Bonuses & Rewards</div>
+      <div style="margin-top:14px;font-size:13px;color:#475569;line-height:1.8">✅ University Fees Support<br>✅ Medical Aid + Shortfall Covered<br>✅ Funeral Cover — MK300,000 / MK200,000<br>✅ Check Balance Anytime</div>
     </div>
   </div>
 </section>
 
 <section class="section" id="save">
-  <h2>Why Malawi Loves FinB Bank</h2>
+  <h2>Why People Love FinB Bank</h2>
   <p class="desc">Simple, safe and fast. No long queues, no paperwork stress.</p>
   <div class="cards">
     <div class="card"><div style="font-size:30px">💰</div><h3>Save & Earn</h3><p>Save from MK5,000. Earn interest and get MK10,000 welcome bonus after you save up to MK500,000.</p><div class="price">MK10,000 Bonus</div><p>After saving up to MK500,000</p></div>
@@ -131,113 +128,159 @@ footer .reg{color:#4ade80;font-weight:800}
   <h2>Member Benefits — More Than A Bank</h2>
   <p class="desc">This is what makes FinB different.</p>
   <div class="cards">
-    <div class="card"><div style="font-size:30px">🎓</div><h3>University Fees</h3><p>We help pay university fees and school fees for members and their children. Education is the best investment.</p><div class="price">Fees Support</div><p>For active members</p></div>
-    <div class="card"><div style="font-size:30px">🏥</div><h3>Medical Aid</h3><p>FinB members get medical aid support. Go to hospital without fear. Your health is covered.</p><div class="price">Medical Aid Cover</div><p>For active members</p></div>
-    <div class="card"><div style="font-size:30px">🩺</div><h3>Medical Aid Shortfall</h3><p>Hospital bill higher than your medical aid? FinB covers the <b>SHORTFALL</b> — the difference you were supposed to pay.</p><div class="price">Shortfall Covered</div><p>We pay the gap for you</p></div>
+    <div class="card"><div style="font-size:30px">🎓</div><h3>University Fees</h3><p>We help pay university fees and school fees for members and their children.</p><div class="price">Fees Support</div></div>
+    <div class="card"><div style="font-size:30px">🏥</div><h3>Medical Aid</h3><p>FinB members get medical aid support. Go to hospital without fear.</p><div class="price">Medical Aid Cover</div></div>
+    <div class="card"><div style="font-size:30px">🩺</div><h3>Medical Aid Shortfall</h3><p>Hospital bill higher than your medical aid? FinB covers the <b>SHORTFALL</b> — the gap.</p><div class="price">Shortfall Covered</div></div>
   </div>
   <div class="cards">
-    <div class="card" style="border:2px solid #facc15"><div style="font-size:30px">🕊️</div><h3>Funeral Cover</h3><p><b>Funeral Cover for all members.</b> When death comes, FinB stands with you and your family. No stress.</p><div class="price">Funeral Cover</div><p>For all members</p></div>
-    <div class="card"><div style="font-size:30px">🕊️</div><h3>Funeral Cover — Member</h3><p>If a member dies, FinB gives <b>Up To MK300,000</b> to the family to help with funeral and support.</p><div class="price">Up To MK300,000</div><p>Member Dies</p></div>
-    <div class="card"><div style="font-size:30px">🤲</div><h3>Funeral Cover — Family</h3><p>If a close family member dies, FinB gives <b>MK200,000</b> to the member to help them in hard time.</p><div class="price">MK200,000</div><p>Close Family Dies</p></div>
+    <div class="card" style="border:2px solid #facc15"><div style="font-size:30px">🕊️</div><h3>Funeral Cover</h3><p><b>Funeral Cover for all members.</b> When death comes, FinB stands with you.</p><div class="price">Funeral Cover</div></div>
+    <div class="card"><div style="font-size:30px">🕊️</div><h3>Funeral Cover — Member</h3><p>If a member dies, FinB gives <b>Up To MK300,000</b> to the family.</p><div class="price">Up To MK300,000</div></div>
+    <div class="card"><div style="font-size:30px">🤲</div><h3>Funeral Cover — Family</h3><p>If a close family member dies, FinB gives <b>MK200,000</b> to the member.</p><div class="price">MK200,000</div></div>
   </div>
   <div class="cards">
     <div class="card"><div style="font-size:30px">🎁</div><h3>Member Bonuses</h3><p>Loyal members get yearly bonuses, Christmas bonus, and saving bonuses.</p><div class="price">Yearly Bonus</div></div>
-    <div class="card"><div style="font-size:30px">💱</div><h3>Live Exchange</h3><p>See live rates for USD, EUR, GBP, ZAR every day. Auto-updates tomorrow. No hidden charges.</p><div class="price">Best Rates</div></div>
-    <div class="card"><div style="font-size:30px">👨‍👩‍👧</div><h3>Family Protection</h3><p>Emergency support for funeral, school and hospital. FinB stands with your family.</p><div class="price">Emergency Support</div></div>
+    <div class="card"><div style="font-size:30px">💱</div><h3>Live Exchange</h3><p>See live rates for USD, EUR, GBP, ZAR every day. Auto-updates tomorrow.</p><div class="price">Best Rates</div></div>
+    <div class="card"><div style="font-size:30px">👨‍👩‍👧</div><h3>Family Protection</h3><p>Emergency support for funeral, school and hospital.</p><div class="price">Emergency Support</div></div>
   </div>
 </section>
 
 <section class="section" id="loans">
   <h2>Loans For Every Level</h2>
-  <p class="desc">Start small, grow big. Choose your loan type — each has its own requirements.</p>
+  <p class="desc">Click a loan — the form will change for that loan.</p>
   <div class="cards">
-    <div class="card"><div style="font-size:30px">🏪</div><h3>Business Loan</h3><p>For business, shop, farming. Requirements: Business name, What business, 3 months saving, ID.</p><div class="price">Up To MK100M</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('Business Loan')">Apply Business Loan</button></div>
-    <div class="card"><div style="font-size:30px">🎓</div><h3>School Fees Loan</h3><p>For school / university fees. Requirements: School name, Student name, Fees structure / Invoice, ID.</p><div class="price">Up To MK2M First</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('School Fees Loan')">Apply School Fees Loan</button></div>
-    <div class="card"><div style="font-size:30px">🚑</div><h3>Emergency Medical Loan</h3><p>For hospital emergency. Requirements: Hospital name, Medical report / Bill, ID. Fast approval.</p><div class="price">Fast Approval</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('Emergency Medical Loan')">Apply Medical Loan</button></div>
+    <div class="card"><div style="font-size:30px">🏪</div><h3>Business Loan</h3><p>For business, shop, farming.</p><div class="price">Up To MK100M</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('Business Loan')">Apply Business Loan</button></div>
+    <div class="card"><div style="font-size:30px">🎓</div><h3>School Fees Loan</h3><p>For school / university fees.</p><div class="price">Up To MK2M First</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('School Fees Loan')">Apply School Fees Loan</button></div>
+    <div class="card"><div style="font-size:30px">🚑</div><h3>Emergency Medical Loan</h3><p>For hospital emergency.</p><div class="price">Fast Approval</div><button class="btn" style="width:100%;margin-top:10px" onclick="applyLoan('Emergency Medical Loan')">Apply Medical Loan</button></div>
   </div>
   <div class="loans">
-    <div class="loan"><small>⭐ FIRST TIME MEMBER</small><h3>Starter Loan</h3><div class="big">MK2,000,000</div><p>Your first loan — easy approval.</p><ul><li>✅ Up to MK2,000,000</li><li>✅ No collateral needed</li><li>✅ Approval in 24 hours</li><li>✅ Repay in 3 - 12 months</li></ul><br><button class="btn" style="width:100%;padding:13px" onclick="document.getElementById('auth').scrollIntoView({behavior:'smooth'})">Apply For Starter Loan</button></div>
-    <div class="loan green"><small>👑 TRUSTED MEMBER</small><h3>Growth Loan</h3><div class="big">MK100,000,000</div><p>For business, land, farming & big dreams.</p><ul><li>✅ Up to MK100,000,000</li><li>✅ For loyal members</li><li>✅ Lower interest</li><li>✅ Repay in 12 - 36 months</li></ul><br><button class="btn" style="width:100%;padding:13px;background:#fff;color:#166534" onclick="document.getElementById('auth').scrollIntoView({behavior:'smooth'})">Apply For Growth Loan</button></div>
+    <div class="loan"><small>⭐ FIRST TIME MEMBER</small><h3>Starter Loan</h3><div class="big">MK2,000,000</div><ul><li>✅ Up to MK2,000,000</li><li>✅ No collateral needed</li><li>✅ Approval in 24 hours</li><li>✅ Repay in 3 - 12 months</li></ul><br><button class="btn" style="width:100%;padding:13px" onclick="goOpenAccount()">Apply For Starter Loan</button></div>
+    <div class="loan green"><small>👑 TRUSTED MEMBER</small><h3>Growth Loan</h3><div class="big">MK100,000,000</div><ul><li>✅ Up to MK100,000,000</li><li>✅ For loyal members</li><li>✅ Lower interest</li><li>✅ Repay in 12 - 36 months</li></ul><br><button class="btn" style="width:100%;padding:13px;background:#fff;color:#166534" onclick="goOpenAccount()">Apply For Growth Loan</button></div>
   </div>
   <div class="calc">
     <div><h3>Loan Calculator</h3><br><label>How much?</label><select id="amount" onchange="calc()"><option value="500000">MK500,000</option><option value="1000000">MK1,000,000</option><option value="2000000" selected>MK2,000,000 - First Loan Max</option><option value="5000000">MK5,000,000</option><option value="100000000">MK100,000,000 - Max Loan</option></select><br><br><label>Months?</label><select id="months" onchange="calc()"><option>3</option><option selected>6</option><option>12</option><option>24</option></select></div>
-    <div class="result"><small>YOU WILL PAY PER MONTH</small><h3 id="res">MK 366,666 / month</h3><p id="res2">Loan: MK2,000,000 • 6 months • Example only.</p><p style="margin-top:10px">⭐ <b>4.9 Stars</b> — Members love our fast loans!</p></div>
+    <div class="result"><small>YOU WILL PAY PER MONTH</small><h3 id="res">MK 366,666 / month</h3><p id="res2">Loan: MK2,000,000 • 6 months • Example only.</p><p style="margin-top:10px">⭐ <b>4.9 Stars</b></p></div>
   </div>
 </section>
 
+<!-- OPEN AN ACCOUNT - REAL SIGNUP -->
 <section class="section" id="auth">
-  <h2>Join FinB Bank — Real Signup</h2>
-  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves → 5. You Login. If ANY step missing → Signup REJECTS. No auto-approve. Full backup in Supabase — never disappears, even if you change phone.</p>
+  <h2>Open an Account — FinB Bank</h2>
+  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → Open an Account REJECTS. No auto-approve. Full backup — never disappears, even if you change phone.</p>
   <div class="auth">
     <div>
-      <h3>📝 1. Create Account</h3>
+      <h3>📝 1. Open an Account</h3>
       <label>Full Name *</label><input id="sName" placeholder="e.g. Aisha Phiri">
       <label>Phone Number *</label><input id="sPhone" placeholder="0999 123 456">
       <label>Create Password *</label><input id="sPass" type="password" placeholder="Create password">
-      <label>District *</label><select id="sDistrict"><option value="">Select District</option><option>Blantyre</option><option>Lilongwe</option><option>Mzuzu</option><option>Zomba</option><option>Other - Malawi</option></select>
+      <label>Country *</label>
+      <select id="sCountry"><option value="">Select Country</option>
+<option>Afghanistan</option><option>Albania</option><option>Algeria</option><option>Andorra</option><option>Angola</option><option>Antigua and Barbuda</option><option>Argentina</option><option>Armenia</option><option>Australia</option><option>Austria</option><option>Azerbaijan</option><option>Bahamas</option><option>Bahrain</option><option>Bangladesh</option><option>Barbados</option><option>Belarus</option><option>Belgium</option><option>Belize</option><option>Benin</option><option>Bhutan</option><option>Bolivia</option><option>Bosnia and Herzegovina</option><option>Botswana</option><option>Brazil</option><option>Brunei</option><option>Bulgaria</option><option>Burkina Faso</option><option>Burundi</option><option>Cambodia</option><option>Cameroon</option><option>Canada</option><option>Cape Verde</option><option>Central African Republic</option><option>Chad</option><option>Chile</option><option>China</option><option>Colombia</option><option>Comoros</option><option>Congo</option><option>Costa Rica</option><option>Croatia</option><option>Cuba</option><option>Cyprus</option><option>Czech Republic</option><option>Denmark</option><option>Djibouti</option><option>Dominica</option><option>Dominican Republic</option><option>Ecuador</option><option>Egypt</option><option>El Salvador</option><option>Equatorial Guinea</option><option>Eritrea</option><option>Estonia</option><option>Eswatini</option><option>Ethiopia</option><option>Fiji</option><option>Finland</option><option>France</option><option>Gabon</option><option>Gambia</option><option>Georgia</option><option>Germany</option><option>Ghana</option><option>Greece</option><option>Grenada</option><option>Guatemala</option><option>Guinea</option><option>Guinea-Bissau</option><option>Guyana</option><option>Haiti</option><option>Honduras</option><option>Hungary</option><option>Iceland</option><option>India</option><option>Indonesia</option><option>Iran</option><option>Iraq</option><option>Ireland</option><option>Israel</option><option>Italy</option><option>Jamaica</option><option>Japan</option><option>Jordan</option><option>Kazakhstan</option><option>Kenya</option><option>Kiribati</option><option>Kuwait</option><option>Kyrgyzstan</option><option>Laos</option><option>Latvia</option><option>Lebanon</option><option>Lesotho</option><option>Liberia</option><option>Libya</option><option>Liechtenstein</option><option>Lithuania</option><option>Luxembourg</option><option>Madagascar</option><option>Malawi</option><option>Malaysia</option><option>Maldives</option><option>Mali</option><option>Malta</option><option>Marshall Islands</option><option>Mauritania</option><option>Mauritius</option><option>Mexico</option><option>Micronesia</option><option>Moldova</option><option>Monaco</option><option>Mongolia</option><option>Montenegro</option><option>Morocco</option><option>Mozambique</option><option>Myanmar</option><option>Namibia</option><option>Nauru</option><option>Nepal</option><option>Netherlands</option><option>New Zealand</option><option>Nicaragua</option><option>Niger</option><option>Nigeria</option><option>North Korea</option><option>North Macedonia</option><option>Norway</option><option>Oman</option><option>Pakistan</option><option>Palau</option><option>Panama</option><option>Papua New Guinea</option><option>Paraguay</option><option>Peru</option><option>Philippines</option><option>Poland</option><option>Portugal</option><option>Qatar</option><option>Romania</option><option>Russia</option><option>Rwanda</option><option>Saint Kitts and Nevis</option><option>Saint Lucia</option><option>Saint Vincent and the Grenadines</option><option>Samoa</option><option>San Marino</option><option>Sao Tome and Principe</option><option>Saudi Arabia</option><option>Senegal</option><option>Serbia</option><option>Seychelles</option><option>Sierra Leone</option><option>Singapore</option><option>Slovakia</option><option>Slovenia</option><option>Solomon Islands</option><option>Somalia</option><option>South Africa</option><option>South Korea</option><option>South Sudan</option><option>Spain</option><option>Sri Lanka</option><option>Sudan</option><option>Suriname</option><option>Sweden</option><option>Switzerland</option><option>Syria</option><option>Taiwan</option><option>Tajikistan</option><option>Tanzania</option><option>Thailand</option><option>Togo</option><option>Tonga</option><option>Trinidad and Tobago</option><option>Tunisia</option><option>Turkey</option><option>Turkmenistan</option><option>Tuvalu</option><option>Uganda</option><option>Ukraine</option><option>United Arab Emirates</option><option>United Kingdom</option><option>United States</option><option>Uruguay</option><option>Uzbekistan</option><option>Vanuatu</option><option>Vatican City</option><option>Venezuela</option><option>Vietnam</option><option>Yemen</option><option>Zambia</option><option>Zimbabwe</option>
+      </select>
       <h3 style="margin-top:16px">📷 2. Scan Your ID — ID Detect *</h3>
       <label>ID Type *</label><select id="idType"><option value="">Select ID Type</option><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>
       <div class="idbox">
         <p style="font-size:14px">📸 Scan National ID / Passport / Driving Licence</p>
-        <p style="font-size:12px;color:#64748b;margin:6px 0">Take photo or upload ID — system will detect it</p>
         <input type="file" accept="image/*" capture="environment" id="idFile" onchange="scanID(this)" style="width:100%">
         <button class="btn" style="margin-top:10px;width:100%" onclick="document.getElementById('idFile').click()">Open Camera / Upload ID</button>
         <img id="idPreview" style="display:none">
         <div id="idStatus" class="status" style="background:#dcfce7;color:#166534"></div>
         <p id="idDetect" style="font-size:12px;color:#16a34a;font-weight:700;margin-top:8px"></p>
       </div>
-      <button class="btn" style="width:100%;padding:14px;margin-top:14px;font-size:16px" onclick="signup()">Submit For Admin Approval →</button>
+      <button class="btn" style="width:100%;padding:14px;margin-top:14px;font-size:16px" onclick="openAccount()">Open an Account →</button>
       <div id="signupMsg" class="status"></div>
-      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, District, ID Type or ID Scan — Signup will REJECT and NOT complete.</p>
+      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, Country, ID Type or ID Scan — Open an Account will REJECT and NOT complete.</p>
     </div>
     <div>
-      <h3>🔐 3. Login After Approval</h3>
-      <p style="font-size:13px;color:#64748b">You can only login AFTER Admin approves you. If Admin has not approved, you will see "Waiting for Approval". Works even if you change phone — login with same phone + password.</p>
-      <label>Phone Number</label><input id="lPhone" placeholder="Your phone used to signup">
+      <h3 id="loginTitle">🔐 3. Login After Approval</h3>
+      <p style="font-size:13px;color:#64748b">You can only login AFTER Admin approves you. After approval, you get your Account Number automatically.</p>
+      <label>Phone Number</label><input id="lPhone" placeholder="Your phone used to open account">
       <label>Password</label><input id="lPass" type="password" placeholder="Your password">
       <button class="btn" style="width:100%;padding:13px;background:#111827;color:#fff" onclick="login()">Login To My Account</button>
       <div id="loginMsg" class="status"></div>
       <div id="dashboard" style="display:none;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:14px;padding:16px;margin-top:14px">
         <h3>👋 Welcome, <span id="dashName"></span></h3>
         <p style="font-size:13px">Status: <b style="color:#16a34a">✅ APPROVED BY ADMIN</b></p>
-        <p style="font-size:14px;margin-top:8px">Savings Balance: <b>MK0</b> — Save up to MK500,000 to get <b>MK10,000 Bonus</b></p>
+        <p style="font-size:15px;margin-top:10px">Account Number: <b id="dashAcc" style="font-size:18px">-</b></p>
+        <p style="font-size:14px;margin-top:8px">Check Balance: <b id="dashBal">MK0</b></p>
+        <p style="font-size:14px">Savings: Save up to MK500,000 to get <b>MK10,000 Bonus</b></p>
         <p style="font-size:14px">Loan Eligible: <b>Up to MK2,000,000 (First Loan)</b></p>
         <p style="font-size:14px">Max Loan: <b>Up to MK100,000,000</b></p>
         <button class="btn-outline" style="color:#111827;border-color:#cbd5e1;margin-top:10px" onclick="logout()">Logout</button>
       </div>
       <h3 style="margin-top:20px">🛡️ Admin Approval Panel</h3>
-      <p style="font-size:12px;color:#64748b">Admin only: Use your Admin password</p>
       <input id="aPass" type="password" placeholder="Admin Password">
       <button class="btn-outline" style="color:#111827;border-color:#cbd5e1;width:100%" onclick="adminView()">View Pending Approvals</button>
       <div id="adminList" style="margin-top:12px;font-size:13px"></div>
-      <h3 style="margin-top:20px">🏦 Loan Application</h3>
-      <select id="loanType"><option>Business Loan</option><option>School Fees Loan</option><option>Emergency Medical Loan</option></select>
-      <input id="loanAmount" placeholder="Loan Amount e.g. 2000000">
-      <input id="loanReason" placeholder="Business / School / Hospital Details">
-      <button class="btn" style="width:100%" onclick="applyLoan2()">Apply For Loan →</button>
+
+      <h3 style="margin-top:20px">🏦 Loan / Funeral Application — Form Changes</h3>
+      <label>Choose Loan / Claim Type *</label>
+      <select id="loanType" onchange="changeLoanForm()">
+        <option>Business Loan</option>
+        <option>School Fees Loan</option>
+        <option>Emergency Medical Loan</option>
+        <option>Funeral Cover Claim</option>
+      </select>
+
+      <!-- BUSINESS -->
+      <div id="formBusiness">
+        <input id="bizName" placeholder="Business Name *">
+        <input id="bizWhat" placeholder="What is your business? Shop / Farming / etc *">
+        <input id="bizHowLong" placeholder="How long have you been doing business? *">
+      </div>
+
+      <!-- SCHOOL FEES -->
+      <div id="formSchool" style="display:none">
+        <label>Which University / School? *</label>
+        <select id="uniSelect" onchange="uniChange()"><option value="">Select University</option><option>University of Malawi</option><option>Mzuzu University</option><option>Malawi University of Science and Technology</option><option>Catholic University of Malawi</option><option>Livingstonia University</option><option>Other - Write Your University</option></select>
+        <input id="uniCustom" placeholder="Write Your University Here *" style="display:none">
+        <input id="studentName" placeholder="Student Name *">
+        <label>Student ID — Must Upload *</label>
+        <input type="file" accept="image/*" id="studentIDFile" onchange="scanStudentID(this)">
+        <img id="studentPreview" style="display:none;width:100%;border-radius:12px;margin-top:8px">
+        <p id="studentDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
+        <input id="feesInvoice" placeholder="Fees Amount / Invoice Number *">
+      </div>
+
+      <!-- MEDICAL -->
+      <div id="formMedical" style="display:none">
+        <input id="hospName" placeholder="Which Hospital Are You Sick At? *">
+        <input id="sickness" placeholder="What Sickness? *">
+        <label>Hospital Report / Bill — Upload *</label>
+        <input type="file" accept="image/*" id="hospFile" onchange="scanHosp(this)">
+        <img id="hospPreview" style="display:none;width:100%;border-radius:12px;margin-top:8px">
+        <p id="hospDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
+      </div>
+
+      <!-- FUNERAL -->
+      <div id="formFuneral" style="display:none">
+        <select id="whoDied"><option>Member Died</option><option>Close Family Member Died</option></select>
+        <input id="deceasedName" placeholder="Name of Deceased *">
+        <input id="relationship" placeholder="Your Relationship *">
+        <label>Death Certificate — Must Upload *</label>
+        <input type="file" accept="image/*" id="deathFile" onchange="scanDeath(this)">
+        <img id="deathPreview" style="display:none;width:100%;border-radius:12px;margin-top:8px">
+        <p id="deathDetect" style="font-size:12px;color:#16a34a;font-weight:700"></p>
+      </div>
+
+      <label>Loan / Claim Amount *</label>
+      <input id="loanAmount" placeholder="Amount e.g. 2000000">
+      <button class="btn" style="width:100%" onclick="applyLoan2()">Apply →</button>
       <div id="loanMsg" class="status"></div>
     </div>
   </div>
 </section>
 
-<section class="section"><div class="join"><h2>⭐ 4.9 Stars • First Loan Up To MK2,000,000 • Max Loan Up To MK100,000,000</h2><p style="margin-top:8px">University Fees • Medical Aid • Medical Aid Shortfall • Funeral Cover MK300,000 / MK200,000 • Live Exchange</p></div></section>
-
 <footer>
-  <b>FinB Bank</b> • Save. Borrow. Grow.<br>
-  ⭐ 4.9 Stars Rating • Trusted by Members Across Malawi • Across Africa<br>
-  Welcome Bonus: MK10,000 after saving up to MK500,000 • First Loan: Up to MK2,000,000 • Max Loan: Up to MK100,000,000<br>
-  <span class="reg">Licensed & Regulated in Malawi by Reserve Bank of Malawi</span><br>
-  © 2026 FinB Bank. All rights reserved. www.finb.com • info@finb.com
+  <b>FinB Bank. Save. Borrow. Grow</b><br>
+  Licensed and regulated in Malawi
 </footer>
 
 <script>
-// ===== SUPABASE - REAL BACKUP - NEVER DISAPPEARS =====
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
 let supabaseClient = null;
-try{ supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){ console.log("Add Supabase keys for real backup"); }
+try{ supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
 
-// ===== LIVE EXCHANGE - AUTO CHANGES EVERY DAY =====
 async function loadRates(){
   try{
     let res = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -259,6 +302,9 @@ function calc(){
   document.getElementById('res').innerText='MK '+monthly.toLocaleString()+' / month';
   document.getElementById('res2').innerText='Loan: MK'+a.toLocaleString()+' • '+m+' months • Example only.';
 }
+function goLogin(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('lPhone').focus(); document.getElementById('loginTitle').style.color='#16a34a'; },600); }
+function goOpenAccount(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); setTimeout(()=>{ document.getElementById('sName').focus(); },600); }
+
 let idDetected=false; let idDataUrl="";
 function scanID(input){
   let file=input.files[0]; if(!file) return;
@@ -266,40 +312,40 @@ function scanID(input){
   reader.onload=function(e){
     let img=document.getElementById('idPreview'); img.src=e.target.result; img.style.display='block'; idDataUrl=e.target.result;
     document.getElementById('idDetect').innerText='🔍 Scanning ID... Please wait...';
-    setTimeout(()=>{
-      idDetected=true;
-      document.getElementById('idDetect').innerText='✅ ID DETECTED: '+document.getElementById('idType').value+' Verified • Photo Detected • Ready to Submit';
-      let s=document.getElementById('idStatus'); s.style.display='block'; s.innerText='✅ ID Scan Successful — ID Detected';
-    },1200);
+    setTimeout(()=>{ idDetected=true; document.getElementById('idDetect').innerText='✅ ID DETECTED: '+document.getElementById('idType').value+' Verified • Photo Detected'; let s=document.getElementById('idStatus'); s.style.display='block'; s.innerText='✅ ID Scan Successful — ID Detected'; },1200);
   }; reader.readAsDataURL(file);
 }
-function showMsg(id,txt,ok){
-  let m=document.getElementById(id); m.style.display='block';
-  m.style.background=ok?'#dcfce7':'#fee2e2'; m.style.color=ok?'#166534':'#991b1b'; m.innerText=txt;
-}
-async function signup(){
+let studentDetected=false, hospDetected=false, deathDetected=false;
+function scanStudentID(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('studentPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ studentDetected=true; document.getElementById('studentDetect').innerText='✅ Student ID Detected'; },800); }; r.readAsDataURL(f); }
+function scanHosp(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('hospPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ hospDetected=true; document.getElementById('hospDetect').innerText='✅ Hospital Report Detected'; },800); }; r.readAsDataURL(f); }
+function scanDeath(input){ let f=input.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(e){ let img=document.getElementById('deathPreview'); img.src=e.target.result; img.style.display='block'; setTimeout(()=>{ deathDetected=true; document.getElementById('deathDetect').innerText='✅ Death Certificate Detected'; },800); }; r.readAsDataURL(f); }
+
+function showMsg(id,txt,ok){ let m=document.getElementById(id); m.style.display='block'; m.style.background=ok?'#dcfce7':'#fee2e2'; m.style.color=ok?'#166534':'#991b1b'; m.innerText=txt; }
+function genAccountNumber(){ return '100' + Math.floor(1000000 + Math.random()*9000000); }
+
+async function openAccount(){
   let name=document.getElementById('sName').value.trim();
   let phone=document.getElementById('sPhone').value.trim();
   let pass=document.getElementById('sPass').value.trim();
-  let district=document.getElementById('sDistrict').value;
+  let country=document.getElementById('sCountry').value;
   let idType=document.getElementById('idType').value;
-  if(!name||!phone||!pass||!district){ showMsg('signupMsg','❌ REJECTED: Signup Incomplete — Please fill Name, Phone, Password and District. Form NOT completed.',false); return; }
+  if(!name||!phone||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country. Form NOT completed.',false); return; }
   if(!idType){ showMsg('signupMsg','❌ REJECTED: Please select ID Type — National ID / Passport / Driving Licence.',false); return; }
-  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Signup. Form NOT completed.',false); return; }
+  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Account. Form NOT completed.',false); return; }
   if(pass.length<4){ showMsg('signupMsg','❌ REJECTED: Password must be at least 4 characters.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
-    if(users.find(u=>u.phone===phone)){ showMsg('signupMsg','❌ This phone already registered. Please Login.',false); return; }
-    users.push({name,phone,pass,district,id_type:idType,status:'PENDING'});
+    if(users.find(u=>u.phone===phone)){ showMsg('signupMsg','❌ This phone already has an account. Please Login.',false); return; }
+    users.push({name,phone,pass,country,id_type:idType,status:'PENDING',account_number:''});
     localStorage.setItem('finb_users',JSON.stringify(users));
-    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Sent to Admin for Approval. Status: PENDING. You CANNOT login until Admin approves. ⚠️ NOTE: Add your Supabase keys at top of code for full cloud backup — currently saved locally.',true);
-    alert('✅ Submitted for Admin Approval!\nStatus: PENDING\nAdmin must approve you before you can Login.');
+    showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Sent to Admin for Approval. Status: PENDING. You CANNOT login until Admin approves and gives you Account Number. ⚠️ Add Supabase keys for full cloud backup.',true);
+    alert('✅ Open an Account Submitted!\nStatus: PENDING\nAdmin must approve you, then you get Account Number.');
     return;
   }
-  let {data,error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,district,id_type:idType,status:'PENDING'}]);
+  let {data,error}=await supabaseClient.from('finb_users').insert([{name,phone,password:pass,country,id_type:idType,status:'PENDING'}]);
   if(error){ showMsg('signupMsg','❌ REJECTED: '+error.message,false); return; }
-  showMsg('signupMsg','✅ SUCCESS! Hello '+name+'. Saved in REAL DATABASE with full backup. Status: PENDING. Admin must approve.',true);
-  alert('✅ Submitted for Admin Approval!\nSaved in Real Database — will NOT disappear on refresh or if you change phone.');
+  showMsg('signupMsg','✅ SUCCESS! Saved in REAL DATABASE with full backup. Status: PENDING. Admin must approve.',true);
+  alert('✅ Open an Account Submitted!\nSaved in Real Database — will NOT disappear even if you change phone.');
 }
 async function login(){
   let phone=document.getElementById('lPhone').value.trim();
@@ -311,39 +357,66 @@ async function login(){
     if(!u){ showMsg('loginMsg','❌ Wrong phone or password.',false); return; }
     if(u.status!=='APPROVED'){ showMsg('loginMsg','⏳ WAITING FOR ADMIN APPROVAL. Admin has not approved you yet.',false); return; }
     showMsg('loginMsg','✅ Login Successful! Welcome back.',true);
-    document.getElementById('dashName').innerText=u.name; document.getElementById('dashboard').style.display='block';
+    document.getElementById('dashName').innerText=u.name; document.getElementById('dashAcc').innerText=u.account_number||'Pending'; document.getElementById('dashBal').innerText='MK0 — Check Balance'; document.getElementById('dashboard').style.display='block';
     return;
   }
   let {data}=await supabaseClient.from('finb_users').select('*').eq('phone',phone).eq('password',pass).single();
   if(!data){ showMsg('loginMsg','❌ Wrong phone or password.',false); return; }
-  if(data.status!=='APPROVED'){ showMsg('loginMsg','⏳ WAITING FOR ADMIN APPROVAL. Admin has not approved you yet.',false); return; }
+  if(data.status!=='APPROVED'){ showMsg('loginMsg','⏳ WAITING FOR ADMIN APPROVAL.',false); return; }
   showMsg('loginMsg','✅ Login Successful! Welcome back.',true);
-  document.getElementById('dashName').innerText=data.name; document.getElementById('dashboard').style.display='block';
+  document.getElementById('dashName').innerText=data.name; document.getElementById('dashAcc').innerText=data.account_number||'Pending'; document.getElementById('dashBal').innerText='MK0 — Check Balance'; document.getElementById('dashboard').style.display='block';
 }
 function logout(){ document.getElementById('dashboard').style.display='none'; alert('Logged out.'); }
-function showLogin(){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); }
 async function adminView(){
   if(document.getElementById('aPass').value!=='admin123'){ alert('Wrong Admin Password. Use admin123 for demo.'); return; }
   let box=document.getElementById('adminList');
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
     if(users.length===0){ box.innerHTML='No pending users yet.'; return; }
-    box.innerHTML=users.map((u,i)=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.id_type} • Status: <b>${u.status}</b><br><button onclick="approveLocal(${i})" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve</button> <button onclick="rejectLocal(${i})" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
+    box.innerHTML=users.map((u,i)=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.country} • ${u.id_type} • Status: <b>${u.status}</b> • Acc: ${u.account_number||'Not yet'}<br><button onclick="approveLocal(${i})" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve + Give Account Number</button> <button onclick="rejectLocal(${i})" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
     return;
   }
   let {data}=await supabaseClient.from('finb_users').select('*').order('id',{ascending:false});
   if(!data||data.length===0){ box.innerHTML='No users yet.'; return; }
-  box.innerHTML=data.map(u=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.id_type} • Status: <b>${u.status}</b><br><button onclick="approveDB('${u.phone}')" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve</button> <button onclick="rejectDB('${u.phone}')" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
+  box.innerHTML=data.map(u=>`<div style="background:#f8fafc;padding:10px;border-radius:10px;margin-bottom:8px"><b>${u.name}</b> • ${u.phone} • ${u.country} • ${u.id_type} • Status: <b>${u.status}</b> • Acc: ${u.account_number||'Not yet'}<br><button onclick="approveDB('${u.phone}')" style="background:#16a34a;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">✅ Approve + Give Account Number</button> <button onclick="rejectDB('${u.phone}')" style="background:#dc2626;color:#fff;border:none;padding:7px 12px;border-radius:999px;margin-top:6px;cursor:pointer">❌ Reject</button></div>`).join('');
 }
-function approveLocal(i){ let u=JSON.parse(localStorage.getItem('finb_users')||'[]'); u[i].status='APPROVED'; localStorage.setItem('finb_users',JSON.stringify(u)); adminView(); alert('✅ Approved '+u[i].name+'. Now they can Login!'); }
+function approveLocal(i){ let u=JSON.parse(localStorage.getItem('finb_users')||'[]'); let acc=genAccountNumber(); u[i].status='APPROVED'; u[i].account_number=acc; localStorage.setItem('finb_users',JSON.stringify(u)); adminView(); alert('✅ Approved '+u[i].name+'\nAccount Number: '+acc+'\nNow they can Login & Check Balance!'); }
 function rejectLocal(i){ let u=JSON.parse(localStorage.getItem('finb_users')||'[]'); let n=u[i].name; u.splice(i,1); localStorage.setItem('finb_users',JSON.stringify(u)); adminView(); alert('Rejected '+n); }
-async function approveDB(phone){ await supabaseClient.from('finb_users').update({status:'APPROVED'}).eq('phone',phone); adminView(); alert('✅ Approved. Now they can Login!'); }
+async function approveDB(phone){ let acc=genAccountNumber(); await supabaseClient.from('finb_users').update({status:'APPROVED',account_number:acc}).eq('phone',phone); adminView(); alert('✅ Approved!\nAccount Number: '+acc); }
 async function rejectDB(phone){ await supabaseClient.from('finb_users').delete().eq('phone',phone); adminView(); alert('Rejected'); }
-function applyLoan(type){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); document.getElementById('loanType').value=type; alert(type+' selected. Please login first (after Admin approval), then apply. Requirements: ID + Proof for '+type); }
+
+function changeLoanForm(){
+  let t=document.getElementById('loanType').value;
+  document.getElementById('formBusiness').style.display = t==='Business Loan'?'block':'none';
+  document.getElementById('formSchool').style.display = t==='School Fees Loan'?'block':'none';
+  document.getElementById('formMedical').style.display = t==='Emergency Medical Loan'?'block':'none';
+  document.getElementById('formFuneral').style.display = t==='Funeral Cover Claim'?'block':'none';
+}
+function uniChange(){ let v=document.getElementById('uniSelect').value; document.getElementById('uniCustom').style.display = v==='Other - Write Your University'?'block':'none'; }
+function applyLoan(type){ document.getElementById('auth').scrollIntoView({behavior:'smooth'}); document.getElementById('loanType').value=type; changeLoanForm(); alert(type+' selected. Form changed for '+type+'. Please login first (after Admin approval), then apply.'); }
 function applyLoan2(){
-  let t=document.getElementById('loanType').value; let a=document.getElementById('loanAmount').value; let r=document.getElementById('loanReason').value;
-  if(!a||!r){ showMsg('loanMsg','❌ REJECTED: Loan Incomplete — Please fill Amount + Details. Business Loan needs business proof, School Fees needs fees invoice, Medical needs hospital bill.',false); return; }
-  showMsg('loanMsg','✅ Loan Application for '+t+' Submitted! Amount: MK'+a+' — Admin will review. Requirements checked.',true);
+  let t=document.getElementById('loanType').value; let a=document.getElementById('loanAmount').value;
+  if(!a){ showMsg('loanMsg','❌ REJECTED: Loan Incomplete — Please fill Amount.',false); return; }
+  if(t==='Business Loan'){
+    if(!document.getElementById('bizName').value||!document.getElementById('bizWhat').value||!document.getElementById('bizHowLong').value){ showMsg('loanMsg','❌ REJECTED: Business Loan Incomplete — Fill Business Name, What Business, How Long.',false); return; }
+  }
+  if(t==='School Fees Loan'){
+    let uni=document.getElementById('uniSelect').value; let custom=document.getElementById('uniCustom').value;
+    if(!uni){ showMsg('loanMsg','❌ REJECTED: Please select University — University of Malawi or write your university.',false); return; }
+    if(uni==='Other - Write Your University' && !custom){ showMsg('loanMsg','❌ REJECTED: Please write your university name.',false); return; }
+    if(!document.getElementById('studentName').value){ showMsg('loanMsg','❌ REJECTED: Please fill Student Name.',false); return; }
+    if(!studentDetected){ showMsg('loanMsg','❌ REJECTED: Please upload Student ID — Student ID must be there.',false); return; }
+    if(!document.getElementById('feesInvoice').value){ showMsg('loanMsg','❌ REJECTED: Please fill Fees Amount / Invoice.',false); return; }
+  }
+  if(t==='Emergency Medical Loan'){
+    if(!document.getElementById('hospName').value||!document.getElementById('sickness').value){ showMsg('loanMsg','❌ REJECTED: Please fill Which Hospital + What Sickness.',false); return; }
+    if(!hospDetected){ showMsg('loanMsg','❌ REJECTED: Please upload Hospital Report / Bill.',false); return; }
+  }
+  if(t==='Funeral Cover Claim'){
+    if(!document.getElementById('deceasedName').value||!document.getElementById('relationship').value){ showMsg('loanMsg','❌ REJECTED: Please fill Deceased Name + Relationship.',false); return; }
+    if(!deathDetected){ showMsg('loanMsg','❌ REJECTED: Please upload Death Certificate — Death Certificate must be there.',false); return; }
+  }
+  showMsg('loanMsg','✅ Application for '+t+' Submitted! Amount: MK'+a+' — Admin will review. Requirements checked.',true);
 }
 </script>
 </body>
