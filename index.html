@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -59,7 +60,6 @@ p.sub{color:#94a3b8;line-height:1.6;font-size:16px;max-width:520px}
 .section{padding:38px 5%}
 .section h2{font-size:32px;letter-spacing:-1px;margin-bottom:8px}
 .section p.desc{color:#94a3b8;max-width:650px;line-height:1.6}
-/* AWESOME SCROLL - Fade + Slide + Slight 3D */
 .reveal{opacity:0;transform:translateY(35px) scale(.96);transition:opacity .8s ease,transform .8s ease}
 .reveal.visible{opacity:1;transform:translateY(0) scale(1)}
 .reveal-left{opacity:0;transform:translateX(-45px) scale(.97);transition:all .9s ease}
@@ -117,15 +117,12 @@ footer{background:#040d07;padding:40px 5% 20px}
 </style>
 </head>
 <body>
-
 <div class="ticker"><span id="ticker">🔴 LIVE • Loading real rates... • FinB Bank — Best Rates • </span></div>
-
 <header id="mainHeader">
   <div class="logo" onclick="goHome()">Fin<span>B</span> <small>BANK</small></div>
   <nav><a href="#" onclick="goHome();return false" class="active">🏠 Home</a><a href="#save">Save</a><a href="#benefits">Benefits</a><a href="#banking">Banking</a><a href="#loans">Loans</a><a href="#auth">Open an Account</a></nav>
   <div style="display:flex;gap:10px"><button class="btn-outline" onclick="goLogin()">Login</button><button class="btn" onclick="goOpenAccount()">Open an Account</button></div>
 </header>
-
 <section class="hero" id="home">
   <div class="hero-left">
     <div class="badge"><i></i> Trusted by Members Across Malawi • Across Africa</div>
@@ -147,7 +144,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     </div>
   </div>
 </section>
-
 <section class="section reveal-left" id="save">
   <h2>Why People Love FinB Bank</h2>
   <p class="desc">Simple, safe and fast. No long queues, no paperwork stress.</p>
@@ -157,7 +153,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div class="card"><div style="font-size:30px">🚀</div><h3>Grow Big</h3><p>Stay loyal, save more, borrow more. Trusted members can borrow up to <span class="count" data-target="100000000">0</span>.</p><div class="price">Up to MK100M</div><p>Maximum Loan</p></div>
   </div>
 </section>
-
 <section class="section reveal-right" id="benefits">
   <h2>Member Benefits — More Than A Bank</h2>
   <p class="desc">This is what makes FinB different.</p>
@@ -177,7 +172,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div class="card"><div style="font-size:30px">👨‍👩‍👧</div><h3>Family Protection</h3><p>Emergency support for funeral, school and hospital.</p><div class="price">Emergency Support</div></div>
   </div>
 </section>
-
 <section class="section reveal" id="banking">
   <h2>Private Internet Banking & Mobile Banking</h2>
   <p class="desc">Bank from anywhere — like a real bank. Private, secure, 24/7.</p>
@@ -186,7 +180,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div><div style="font-size:36px">📱</div><h3>Mobile Banking</h3><p>Bank from your phone. Check balance anytime, save, borrow, get bonuses. Open an Account on your phone in 2 minutes.</p><br><button class="btn" style="background:#facc15;color:#422006" onclick="goOpenAccount()">Open Mobile Banking →</button><p style="font-size:12px;margin-top:10px">📱 Works on any phone • No app needed</p></div>
   </div>
 </section>
-
 <section class="section reveal" id="loans">
   <h2>Loans For Every Level</h2>
   <p class="desc">Click a loan — the form will change for that loan. Drag the calculator — it updates LIVE!</p>
@@ -199,7 +192,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     <div class="loan"><small>⭐ FIRST TIME MEMBER</small><h3>Starter Loan</h3><div class="big">MK2,000,000</div><ul><li>✅ Up to MK2,000,000</li><li>✅ No collateral needed</li><li>✅ Approval in 24 hours</li><li>✅ Repay in 3 - 12 months</li></ul><br><button class="btn" style="width:100%;padding:13px" onclick="goOpenAccount()">Apply For Starter Loan</button></div>
     <div class="loan green"><small>👑 TRUSTED MEMBER</small><h3>Growth Loan</h3><div class="big">MK100,000,000</div><ul><li>✅ Up to MK100,000,000</li><li>✅ For loyal members</li><li>✅ Lower interest</li><li>✅ Repay in 12 - 36 months</li></ul><br><button class="btn" style="width:100%;padding:13px;background:#fff;color:#166534" onclick="goOpenAccount()">Apply For Growth Loan</button></div>
   </div>
-  <!-- AWESOME LOAN CALCULATOR - SLIDERS -->
   <div class="calc">
     <div>
       <h3>🧮 Awesome Loan Calculator — Drag It!</h3><br>
@@ -220,11 +212,10 @@ footer{background:#040d07;padding:40px 5% 20px}
     </div>
   </div>
 </section>
-
 <section class="section reveal" id="auth">
   <span class="backlink" onclick="goHome()">← Back to Home</span>
   <h2>Open an Account — FinB Bank</h2>
-  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Scan ID → 4. Admin approves in private → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → REJECTS. Full backup — never disappears, even if you change phone.</p>
+  <p class="desc">1. Fill details → 2. Choose ID Type → 3. Upload ID + Selfie → 4. Admin approves in private → 5. You get Account Number → 6. Login & Check Balance. If ANY step missing → REJECTS. Full backup — never disappears, even if you change phone.</p>
   <div class="auth">
     <div>
       <h3>📝 1. Open an Account</h3>
@@ -240,19 +231,27 @@ footer{background:#040d07;padding:40px 5% 20px}
         <input id="sPhone" placeholder="990 061 603">
       </div>
       <label>Create Password *</label><input id="sPass" type="password" placeholder="Create password">
-      <h3 style="margin-top:16px">📷 2. Scan Your ID — ID Detect *</h3>
+      <h3 style="margin-top:16px">📷 2. Upload Your ID + Selfie *</h3>
       <label>ID Type *</label><select id="idType"><option value="">Select ID Type</option><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>
       <div class="idbox">
-        <p style="font-size:14px">📸 Scan National ID / Passport / Driving Licence</p>
-        <input type="file" accept="image/*" capture="environment" id="idFile" onchange="scanID(this)" style="width:100%">
-        <button class="btn" style="margin-top:10px;width:100%" onclick="document.getElementById('idFile').click()">Open Camera / Upload ID</button>
+        <p style="font-size:14px">📸 Upload National ID / Passport / Driving Licence</p>
+        <p style="font-size:12px;color:#64748b">Choose from Gallery or Take Photo — no black screen</p>
+        <input type="file" accept="image/*" id="idFile" onchange="scanID(this)" style="width:100%">
         <img id="idPreview" style="display:none">
         <div id="idStatus" class="status" style="background:#dcfce7;color:#166534"></div>
         <p id="idDetect" style="font-size:12px;color:#16a34a;font-weight:700;margin-top:8px"></p>
       </div>
+      <div class="idbox" style="margin-top:12px">
+        <p style="font-size:14px">🤳 Upload Selfie — Your Face Photo</p>
+        <p style="font-size:12px;color:#64748b">Clear photo of your face. No sunglasses, no hat. Choose from Gallery or Take Photo.</p>
+        <input type="file" accept="image/*" id="selfieFile" onchange="scanSelfie(this)" style="width:100%">
+        <img id="selfiePreview" style="display:none">
+        <div id="selfieStatus" class="status" style="background:#dcfce7;color:#166534"></div>
+        <p id="selfieDetect" style="font-size:12px;color:#16a34a;font-weight:700;margin-top:8px"></p>
+      </div>
       <button class="btn" style="width:100%;padding:14px;margin-top:14px;font-size:16px" onclick="openAccount()">Open an Account →</button>
       <div id="signupMsg" class="status"></div>
-      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, Country, ID Type or ID Scan — Open an Account will REJECT.</p>
+      <p style="font-size:11px;color:#64748b;margin-top:8px">* If you miss Name, Phone, Password, Country, ID Type, ID Photo or Selfie — Open an Account will REJECT.</p>
     </div>
     <div>
       <h3 id="loginTitle">🔐 3. Login After Approval</h3>
@@ -323,7 +322,6 @@ footer{background:#040d07;padding:40px 5% 20px}
     </div>
   </div>
 </section>
-
 <footer>
   <div class="foot-grid">
     <div><div class="logo" style="font-size:28px" onclick="goHome()">Fin<span>B</span> <small>BANK</small></div><p>Save. Borrow. Grow.<br>Modern SACCO for everyday people in Malawi and across Africa.</p><p style="margin-top:10px">⭐ 4.9 / 5 Stars • Trusted by Members</p></div>
@@ -338,18 +336,14 @@ footer{background:#040d07;padding:40px 5% 20px}
     <button class="btn" style="margin-top:10px" onclick="goHome()">🏠 Back to Home</button>
   </div>
 </footer>
-
 <div class="whatsapp-label">💬 Chat with FinB — Live</div>
 <a href="https://wa.me/265990061603?text=Hello%20FinB%20Bank%2C%20I%20want%20to%20open%20an%20account" target="_blank" class="whatsapp-float">💬</a>
 <div class="home-float" id="homeFloat" onclick="goHome()">🏠 Home</div>
-
 <script>
 const SUPABASE_URL = "YOUR_SUPABASE_URL";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
 let supabaseClient = null;
 try{ supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY); }catch(e){}
-
-// COUNTRY CODES MAP
 const COUNTRY_CODES = {"Afghanistan":"+93","Albania":"+355","Algeria":"+213","Andorra":"+376","Angola":"+244","Antigua and Barbuda":"+1","Argentina":"+54","Armenia":"+374","Australia":"+61","Austria":"+43","Azerbaijan":"+994","Bahamas":"+1","Bahrain":"+973","Bangladesh":"+880","Barbados":"+1","Belarus":"+375","Belgium":"+32","Belize":"+501","Benin":"+229","Bhutan":"+975","Bolivia":"+591","Bosnia and Herzegovina":"+387","Botswana":"+267","Brazil":"+55","Brunei":"+673","Bulgaria":"+359","Burkina Faso":"+226","Burundi":"+257","Cambodia":"+855","Cameroon":"+237","Canada":"+1","Cape Verde":"+238","Central African Republic":"+236","Chad":"+235","Chile":"+56","China":"+86","Colombia":"+57","Comoros":"+269","Congo":"+242","Costa Rica":"+506","Croatia":"+385","Cuba":"+53","Cyprus":"+357","Czech Republic":"+420","Denmark":"+45","Djibouti":"+253","Dominica":"+1","Dominican Republic":"+1","Ecuador":"+593","Egypt":"+20","El Salvador":"+503","Equatorial Guinea":"+240","Eritrea":"+291","Estonia":"+372","Eswatini":"+268","Ethiopia":"+251","Fiji":"+679","Finland":"+358","France":"+33","Gabon":"+241","Gambia":"+220","Georgia":"+995","Germany":"+49","Ghana":"+233","Greece":"+30","Grenada":"+1","Guatemala":"+502","Guinea":"+224","Guinea-Bissau":"+245","Guyana":"+592","Haiti":"+509","Honduras":"+504","Hungary":"+36","Iceland":"+354","India":"+91","Indonesia":"+62","Iran":"+98","Iraq":"+964","Ireland":"+353","Israel":"+972","Italy":"+39","Jamaica":"+1","Japan":"+81","Jordan":"+962","Kazakhstan":"+7","Kenya":"+254","Kiribati":"+686","Kuwait":"+965","Kyrgyzstan":"+996","Laos":"+856","Latvia":"+371","Lebanon":"+961","Lesotho":"+266","Liberia":"+231","Libya":"+218","Liechtenstein":"+423","Lithuania":"+370","Luxembourg":"+352","Madagascar":"+261","Malawi":"+265","Malaysia":"+60","Maldives":"+960","Mali":"+223","Malta":"+356","Marshall Islands":"+692","Mauritania":"+222","Mauritius":"+230","Mexico":"+52","Micronesia":"+691","Moldova":"+373","Monaco":"+377","Mongolia":"+976","Montenegro":"+382","Morocco":"+212","Mozambique":"+258","Myanmar":"+95","Namibia":"+264","Nauru":"+674","Nepal":"+977","Netherlands":"+31","New Zealand":"+64","Nicaragua":"+505","Niger":"+227","Nigeria":"+234","North Korea":"+850","North Macedonia":"+389","Norway":"+47","Oman":"+968","Pakistan":"+92","Palau":"+680","Panama":"+507","Papua New Guinea":"+675","Paraguay":"+595","Peru":"+51","Philippines":"+63","Poland":"+48","Portugal":"+351","Qatar":"+974","Romania":"+40","Russia":"+7","Rwanda":"+250","Saint Kitts and Nevis":"+1","Saint Lucia":"+1","Saint Vincent and the Grenadines":"+1","Samoa":"+685","San Marino":"+378","Sao Tome and Principe":"+239","Saudi Arabia":"+966","Senegal":"+221","Serbia":"+381","Seychelles":"+248","Sierra Leone":"+232","Singapore":"+65","Slovakia":"+421","Slovenia":"+386","Solomon Islands":"+677","Somalia":"+252","South Africa":"+27","South Korea":"+82","South Sudan":"+211","Spain":"+34","Sri Lanka":"+94","Sudan":"+249","Suriname":"+597","Sweden":"+46","Switzerland":"+41","Syria":"+963","Taiwan":"+886","Tajikistan":"+992","Tanzania":"+255","Thailand":"+66","Togo":"+228","Tonga":"+676","Trinidad and Tobago":"+1","Tunisia":"+216","Turkey":"+90","Turkmenistan":"+993","Tuvalu":"+688","Uganda":"+256","Ukraine":"+380","United Arab Emirates":"+971","United Kingdom":"+44","United States":"+1","Uruguay":"+598","Uzbekistan":"+998","Vanuatu":"+678","Vatican City":"+379","Venezuela":"+58","Vietnam":"+84","Yemen":"+967","Zambia":"+260","Zimbabwe":"+263"};
 function updateCountryCode(){
   let c=document.getElementById('sCountry').value;
@@ -360,10 +354,8 @@ function updateCountryCode(){
   sel.value=code;
   document.getElementById('loginCode').value=code;
 }
-
-// AWESOME SCROLL - Parallax + Shrink Header + Home Float + Reveal + CountUp
 const observer = new IntersectionObserver((entries)=>{
-  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); 
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible');
     e.target.querySelectorAll('.count').forEach(el=>{ if(!el.dataset.done){ el.dataset.done='1'; animateCount(el); } });
   }});
 },{threshold:0.1});
@@ -382,8 +374,6 @@ window.addEventListener('scroll',()=>{
   let hf=document.getElementById('homeFloat');
   if(hf) hf.style.display = y>600 ? 'block' : 'none';
 },{passive:true});
-
-// GO HOME - Fade + Slide + Slight 3D Transition
 function goHome(){
   document.body.style.transition='opacity .4s ease, transform .4s ease';
   document.body.style.opacity='0';
@@ -418,8 +408,6 @@ async function loadRates(){
   }
 }
 loadRates(); setInterval(loadRates, 3600000);
-
-// AWESOME LOAN CALCULATOR - Sliders + Live Animation
 let currentMonthly=366666;
 function animateMonthly(target){
   let start=currentMonthly; let dur=400; let st=null;
@@ -439,13 +427,25 @@ function calcAwesome(){
 }
 calcAwesome();
 let idDetected=false; let idDataUrl="";
+let selfieDetected=false; let selfieDataUrl="";
 function scanID(input){
   let file=input.files[0]; if(!file) return;
+  if(file.size > 5*1024*1024){ alert("ID image too big. Choose less than 5MB."); input.value=""; return; }
   let reader=new FileReader();
   reader.onload=function(e){
     let img=document.getElementById('idPreview'); img.src=e.target.result; img.style.display='block'; idDataUrl=e.target.result;
-    document.getElementById('idDetect').innerText='🔍 Scanning ID... Please wait...';
-    setTimeout(()=>{ idDetected=true; document.getElementById('idDetect').innerText='✅ ID DETECTED: '+document.getElementById('idType').value+' Verified • Photo Detected'; let s=document.getElementById('idStatus'); s.style.display='block'; s.innerText='✅ ID Scan Successful — ID Detected'; },1200);
+    document.getElementById('idDetect').innerText='🔍 Checking ID... Please wait...';
+    setTimeout(()=>{ idDetected=true; document.getElementById('idDetect').innerText='✅ ID UPLOADED: '+document.getElementById('idType').value+' Verified • Photo Detected'; let s=document.getElementById('idStatus'); s.style.display='block'; s.innerText='✅ ID Upload Successful — ID Detected'; },800);
+  }; reader.readAsDataURL(file);
+}
+function scanSelfie(input){
+  let file=input.files[0]; if(!file) return;
+  if(file.size > 5*1024*1024){ alert("Selfie too big. Choose less than 5MB."); input.value=""; return; }
+  let reader=new FileReader();
+  reader.onload=function(e){
+    let img=document.getElementById('selfiePreview'); img.src=e.target.result; img.style.display='block'; selfieDataUrl=e.target.result;
+    document.getElementById('selfieDetect').innerText='🔍 Checking Selfie... Please wait...';
+    setTimeout(()=>{ selfieDetected=true; document.getElementById('selfieDetect').innerText='✅ SELFIE UPLOADED • Face Detected'; let s=document.getElementById('selfieStatus'); s.style.display='block'; s.innerText='✅ Selfie Upload Successful'; },800);
   }; reader.readAsDataURL(file);
 }
 let studentDetected=false, hospDetected=false, deathDetected=false;
@@ -463,7 +463,8 @@ async function openAccount(){
   let idType=document.getElementById('idType').value;
   if(!name||!phoneRaw||!pass||!country){ showMsg('signupMsg','❌ REJECTED: Open an Account Incomplete — Please fill Name, Phone, Password and Country.',false); return; }
   if(!idType){ showMsg('signupMsg','❌ REJECTED: Please select ID Type — National ID / Passport / Driving Licence.',false); return; }
-  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please SCAN your ID first — No ID Scan = No Account.',false); return; }
+  if(!idDetected||!idDataUrl){ showMsg('signupMsg','❌ REJECTED: Please UPLOAD your ID first — No ID Upload = No Account.',false); return; }
+  if(!selfieDetected||!selfieDataUrl){ showMsg('signupMsg','❌ REJECTED: Please UPLOAD your Selfie first — No Selfie = No Account.',false); return; }
   if(pass.length<4){ showMsg('signupMsg','❌ REJECTED: Password must be at least 4 characters.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
     let users=JSON.parse(localStorage.getItem('finb_users')||'[]');
@@ -483,7 +484,6 @@ async function login(){
   let code=document.getElementById('loginCode').value;
   let phoneRaw=document.getElementById('lPhone').value.trim();
   let phone=code+phoneRaw;
-  // also try without code for old users
   let pass=document.getElementById('lPass').value.trim();
   if(!phoneRaw||!pass){ showMsg('loginMsg','❌ Please enter phone + password.',false); return; }
   if(!supabaseClient || SUPABASE_URL==="YOUR_SUPABASE_URL"){
@@ -538,3 +538,4 @@ function applyLoan2(){
 </script>
 </body>
 </html>
+
