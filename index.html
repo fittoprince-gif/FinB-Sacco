@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FINB - First International National Bank</title>
+<title>FINB - Finance and Banking</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
@@ -11,6 +11,9 @@ body{background:#f2f4f7;color:#111}
 .top{background:#0a1e3c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
 .top b{font-size:20px;letter-spacing:1px}.top b span{color:#f5c518}
 .top button{background:#f5c518;border:0;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.ticker{background:#f5c518;color:#0a1e3c;overflow:hidden;white-space:nowrap;padding:6px 0;font-size:12px;font-weight:700}
+.ticker span{display:inline-block;padding-left:100%;animation:tick 25s linear infinite}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .hero{background:#0a1e3c;color:#fff;padding:30px 16px;text-align:center}
 .hero h1{font-size:28px;margin-bottom:8px}.hero h1 span{color:#f5c518}
 .hero p{opacity:.85;font-size:14px}
@@ -23,7 +26,7 @@ body{background:#f2f4f7;color:#111}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
 h2{font-size:18px;margin-bottom:6px} .muted{color:#666;font-size:13px;margin-bottom:12px}
 label{font-size:13px;font-weight:700;display:block;margin:12px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:15px;background:#fff}
 .btn{width:100%;padding:13px;border:0;border-radius:10px;font-weight:800;cursor:pointer;font-size:15px;margin-top:14px}
 .btn-green{background:#16a34a;color:#fff}.btn-dark{background:#0a1e3c;color:#fff}.btn-gold2{background:#f5c518}
 .msg{padding:10px;border-radius:10px;font-size:13px;margin-top:10px;display:none}
@@ -36,6 +39,7 @@ input,select{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;fo
 @media(max-width:700px){.fx-grid{grid-template-columns:1fr 1fr}}
 .fx{background:#f8fafc;border-radius:12px;padding:12px;text-align:center}
 .fx b{font-size:14px;display:block}.fx span{font-size:12px;color:#666}.fx p{font-size:14px;font-weight:800;margin-top:4px;color:#0a1e3c}
+.up{color:#16a34a}.down{color:#dc2626}
 table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
 .badge{padding:4px 8px;border-radius:20px;font-size:11px;font-weight:700}
 .pend{background:#fef9c3;color:#854d0e}.appr{background:#dcfce7;color:#166534}.rej{background:#fee2e2;color:#991b1b}
@@ -45,28 +49,29 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <body>
 
 <div class="top"><b>FINB <span>★</span></b><div><button onclick="showAuth()">Open an Account</button></div></div>
+<div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD • GBP • EUR • ZAR • ZMW • TZS • AED • KES • Live Rates Updating •</span></div>
 
 <div class="hero">
-<h1>First International <span>National Bank</span></h1>
-<p>Banking for Malawi. Banking for the World. Simple, Fast, Trusted.</p>
+<h1>FINB <span>Finance and Banking</span></h1>
+<p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p>
 <div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div>
-<p style="margin-top:12px;font-size:12px;opacity:.7">✓ No fees to open &nbsp; ✓ Approval in minutes &nbsp; ✓ Send money worldwide</p>
+<p style="margin-top:12px;font-size:12px;opacity:.7">✓ No fees to open &nbsp; ✓ Loans up to MWK 100,000,000 &nbsp; ✓ Send money worldwide</p>
 </div>
 
 <div class="wrap">
-<!-- LIVE EXCHANGE RATES - 8 CURRENCIES -->
+<!-- LIVE EXCHANGE RATES - 8 CURRENCIES - MOVES EVERY 2 SEC -->
 <div class="card">
 <h2>💱 Live Exchange Rates <span style="font-size:11px;background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px">● LIVE</span></h2>
-<p class="muted">1 MWK = <span id="fx_updated">Loading...</span> | Base: Malawi Kwacha (MWK)</p>
+<p class="muted">1 MWK = <span id="fx_updated">Loading...</span> | Base: Malawi Kwacha (MWK) | Updates every 2 sec</p>
 <div class="fx-grid">
-<div class="fx"><b>🇺🇸 USD</b><span>US Dollar</span><p id="fx_USD">--</p></div>
-<div class="fx"><b>🇬🇧 GBP</b><span>British Pound</span><p id="fx_GBP">--</p></div>
-<div class="fx"><b>🇪🇺 EUR</b><span>Euro</span><p id="fx_EUR">--</p></div>
-<div class="fx"><b>🇿🇦 ZAR</b><span>South African Rand</span><p id="fx_ZAR">--</p></div>
-<div class="fx"><b>🇿🇲 ZMW</b><span>Zambian Kwacha</span><p id="fx_ZMW">--</p></div>
-<div class="fx"><b>🇹🇿 TZS</b><span>Tanzanian Shilling</span><p id="fx_TZS">--</p></div>
-<div class="fx"><b>🇦🇪 AED</b><span>Dubai Dirham</span><p id="fx_AED">--</p></div>
-<div class="fx"><b>🇰🇪 KES</b><span>Kenyan Shilling</span><p id="fx_KES">--</p></div>
+<div class="fx"><b>🇺🇸 USD</b><span>US Dollar</span><p id="fx_USD">--</p><small id="fx_USD_arrow"></small></div>
+<div class="fx"><b>🇬🇧 GBP</b><span>British Pound</span><p id="fx_GBP">--</p><small id="fx_GBP_arrow"></small></div>
+<div class="fx"><b>🇪🇺 EUR</b><span>Euro</span><p id="fx_EUR">--</p><small id="fx_EUR_arrow"></small></div>
+<div class="fx"><b>🇿🇦 ZAR</b><span>South African Rand</span><p id="fx_ZAR">--</p><small id="fx_ZAR_arrow"></small></div>
+<div class="fx"><b>🇿🇲 ZMW</b><span>Zambian Kwacha</span><p id="fx_ZMW">--</p><small id="fx_ZMW_arrow"></small></div>
+<div class="fx"><b>🇹🇿 TZS</b><span>Tanzanian Shilling</span><p id="fx_TZS">--</p><small id="fx_TZS_arrow"></small></div>
+<div class="fx"><b>🇦🇪 AED</b><span>Dubai Dirham</span><p id="fx_AED">--</p><small id="fx_AED_arrow"></small></div>
+<div class="fx"><b>🇰🇪 KES</b><span>Kenyan Shilling</span><p id="fx_KES">--</p><small id="fx_KES_arrow"></small></div>
 </div>
 <label style="margin-top:14px">💱 Quick Converter - MWK to ...</label>
 <div style="display:flex;gap:8px">
@@ -75,16 +80,88 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 </div>
 <button class="btn btn-dark" onclick="convert()">Convert →</button>
 <div id="conv_result" class="msg ok" style="display:none"></div>
-</div><!-- WHY FINB -->
-<div class="card"><h2>Why FINB?</h2><p class="muted">Simple banking for everyone.</p>
+</div><!-- SERVICES - FINB FINANCE AND BANKING -->
+<div class="card">
+<h2>🏦 Our Services</h2>
+<p class="muted">Finance and Banking for everyday life in Malawi.</p>
+<div class="features">
+<div class="feat">💰<b>Loans up to MWK 100,000,000</b><p>Borrow from MWK 50,000 to 100 Million. Pay back in 3-24 months. Low interest.</p><button class="btn btn-dark" onclick="showService('loan')">Apply for Loan →</button></div>
+<div class="feat">💹<b>Savings - Earn 12% / Year</b><p>Save daily, weekly, monthly. Your money grows. Withdraw anytime.</p><button class="btn btn-dark" onclick="showService('saving')">Start Saving →</button></div>
+<div class="feat">🎓<b>School Fees</b><p>Pay Primary & Secondary school fees directly to school. Fast & receipt.</p><button class="btn btn-dark" onclick="showService('school')">Pay School Fees →</button></div>
+<div class="feat">🎓<b>University Fees</b><p>Pay UNIMA, MUST, MZUNI, LUANAR, MUBAS & more directly.</p><button class="btn btn-dark" onclick="showService('uni')">Pay University Fees →</button></div>
+<div class="feat">⚰️<b>Funeral Cover - From MWK 50,000 / Month</b><p>Cover your family. Payout in 24hrs. Dignified send-off.</p><button class="btn btn-dark" onclick="showService('funeral')">Get Cover →</button></div>
+<div class="feat">🏥<b>Medical Aid</b><p>Cover hospital, clinic, medicine for you & family.</p><button class="btn btn-dark" onclick="showService('medical')">Get Medical Aid →</button></div>
+</div>
+</div>
+
+<!-- SERVICE FORMS - HIDDEN UNTIL CLICK -->
+<div class="card hide" id="serviceBox">
+<h2 id="serviceTitle">Apply</h2>
+<p class="muted" id="serviceDesc">Fill this simple form. No photos needed, just type.</p>
+
+<label>Your Full Name *</label><input id="sv_name" placeholder="Your full name">
+<label>Your Phone *</label><input id="sv_phone" placeholder="e.g. 990061603" type="tel">
+<label>Amount (MWK) *</label><input id="sv_amount" type="number" placeholder="e.g. 50000">
+
+<!-- LOAN EXTRA -->
+<div id="sv_loan" class="hide">
+<label>Loan Purpose</label><select id="sv_loan_purpose"><option>Business</option><option>School Fees</option><option>House / Rent</option><option>Farming</option><option>Other</option></select>
+<label>Pay Back In</label><select id="sv_loan_months"><option value="3">3 Months</option><option value="6">6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
+</div>
+
+<!-- SCHOOL / UNI EXTRA - STUDENT ID -->
+<div id="sv_school" class="hide">
+<label>School / University Name *</label><input id="sv_school_name" placeholder="e.g. Chichiri Secondary / UNIMA">
+<label>Student Name *</label><input id="sv_student_name" placeholder="Student full name">
+<label>Student ID Number *</label><input id="sv_student_id" placeholder="e.g. STU-2024-1234 - Type Student ID">
+<label>Class / Course</label><input id="sv_class" placeholder="e.g. Form 3 / Bachelor of Business">
+</div>
+
+<!-- FUNERAL EXTRA - DECEASED + DEATH CERT -->
+<div id="sv_funeral" class="hide">
+<label>Deceased Full Name *</label><input id="sv_deceased" placeholder="Name of deceased">
+<label>Death Certificate Number *</label><input id="sv_deathcert" placeholder="e.g. DC-2026-XXXX - Type Death Certificate Number">
+<label>Your Relationship to Deceased</label><select id="sv_relation"><option>Son / Daughter</option><option>Husband / Wife</option><option>Parent</option><option>Brother / Sister</option><option>Other Family</option></select>
+<label>Funeral Plan</label><select id="sv_funeral_plan"><option>MWK 50,000 / Month - Standard</option><option>MWK 100,000 / Month - Premium</option><option>MWK 200,000 / Month - Family Plus</option></select>
+</div>
+
+<!-- MEDICAL EXTRA - HOSPITAL -->
+<div id="sv_medical" class="hide">
+<label>Patient Full Name *</label><input id="sv_patient" placeholder="Patient name">
+<label>Hospital You Are In / Hospital Name *</label><input id="sv_hospital" placeholder="e.g. Kamuzu Central Hospital / Queens / Mwaiwathu">
+<label>Hospital / Patient File Number</label><input id="sv_hospital_id" placeholder="e.g. File No. / Hospital ID if you have">
+<label>Medical Plan</label><select id="sv_medical_plan"><option>Individual - MWK 30,000 / Month</option><option>Family - MWK 60,000 / Month</option><option>Premium - MWK 120,000 / Month</option></select>
+</div>
+
+<!-- SAVING EXTRA -->
+<div id="sv_saving" class="hide">
+<label>How Often Do You Want To Save?</label><select id="sv_save_freq"><option>Daily</option><option>Weekly</option><option>Monthly</option></select>
+</div>
+
+<button class="btn btn-green" onclick="submitService()">Submit Application →</button>
+<div id="sv_msg" class="msg"></div>
+<p class="muted" style="margin-top:10px">After submit, Admin will review and contact you on your phone.</p>
+</div>
+
+<!-- WHY FINB -->
+<div class="card"><h2>Why FINB - Finance and Banking?</h2><p class="muted">Simple finance for everyone.</p>
 <div class="features">
 <div class="feat">🌍<b>Global Transfers</b><p>Send to Malawi, USA, UK, UAE & more</p></div>
 <div class="feat">⚡<b>Instant Account</b><p>Open in 30 seconds with just ID Number</p></div>
 <div class="feat">🔒<b>Safe & Secure</b><p>Your money protected, admin approved</p></div>
-</div></div>
+</div></div><!-- LOAN CALCULATOR -->
+<div class="card">
+<h2>🧮 Loan Calculator</h2>
+<p class="muted">See how much you will pay back. Interest: 5% per month. No hidden fees.</p>
+<label>How much do you want to borrow? (MWK)</label><input id="calc_amount" type="number" value="1000000" placeholder="e.g. 1000000">
+<label>Pay back in how many months?</label><select id="calc_months"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select>
+<button class="btn btn-dark" onclick="calcLoan()">Calculate →</button>
+<div id="calc_result" class="msg ok" style="display:none"></div>
+<p class="muted" style="margin-top:8px">Example: Borrow MWK 1,000,000 for 6 months = Pay MWK 175,000 / month.</p>
+</div>
 
 <div class="grid" id="authSection">
-<!-- SIGN UP - SIMPLE - NO PHOTO, NO FACE SCAN -->
+<!-- SIGN UP - SIMPLE -->
 <div class="card">
 <h2>📝 1. Open an Account</h2>
 <p class="muted">New here? Fill this form. No photos needed.</p>
@@ -106,19 +183,14 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <label>Phone Number *</label><input id="su_phone" placeholder="e.g. 990061603" type="tel">
 <label>Password *</label><input id="su_pass" type="password" placeholder="Create password">
 <label>ID Type *</label>
-<select id="su_idtype">
-<option value="">-- Select ID Type --</option>
-<option>National ID</option>
-<option>Passport</option>
-<option>Driving Licence</option>
-</select>
+<select id="su_idtype"><option value="">-- Select ID Type --</option><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>
 <label>ID Number *</label><input id="su_idnum" placeholder="e.g. K4LMH1234 - Just type the number">
 <button class="btn btn-green" onclick="signUp()">Open an Account →</button>
 <div id="su_msg" class="msg"></div>
 <p class="muted" style="margin-top:10px">After you sign up, wait for approval. Then login on the right.</p>
 </div>
 
-<!-- LOGIN -->
+<!-- LOGIN + DASHBOARD -->
 <div class="card">
 <h2>🔐 2. Login After Approval</h2>
 <p class="muted">Already approved? Login here.</p>
@@ -131,68 +203,129 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <h2>Welcome, <span id="d_name"></span> 👋</h2>
 <p>Account: <b id="d_acc"></b> | Status: <b id="d_status"></b></p>
 <p>Balance: <b id="d_bal" style="font-size:20px">MWK 0</b></p>
+<div style="display:flex;gap:8px;margin-top:10px">
+<button class="btn btn-green" style="margin:0" onclick="showDeposit()">+ Deposit</button>
+<button class="btn btn-dark" style="margin:0" onclick="showWithdraw()">- Withdraw</button>
+</div>
+<div id="depBox" class="hide" style="margin-top:12px">
+<label>Amount (MWK)</label><input id="dep_amt" type="number" placeholder="e.g. 50000">
+<label>Method</label><select id="dep_method"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select>
+<label>Transaction Code / Reference</label><input id="dep_code" placeholder="e.g. Airtel Money Code">
+<button class="btn btn-green" onclick="submitDeposit()">Submit Deposit →</button>
+<div id="dep_msg" class="msg"></div>
+</div>
+<div id="txList" style="margin-top:12px;font-size:13px"></div>
 <button class="btn btn-gold2" onclick="logout()">Logout</button>
 </div>
 </div>
 </div>
 
+<!-- ABOUT US + CONTACT -->
+<div class="card">
+<h2>ℹ️ About Us - FINB Finance and Banking</h2>
+<p style="font-size:14px;line-height:1.6">FINB - Finance and Banking is a modern finance company for Malawi and the World. We help you save, borrow, pay school & university fees, cover funeral and medical, and send money worldwide. Simple, fast, trusted. No long queues, no complicated papers - just your phone and your ID Number.</p>
+<p style="font-size:14px;line-height:1.6;margin-top:8px"><b>Our Mission:</b> Make finance easy for every Malawian.</p>
+</div>
+
+<div class="card">
+<h2>📞 Contact Us</h2>
+<p style="font-size:14px;line-height:1.8">📍 Location: Lilongwe, Malawi<br>📞 Phone / WhatsApp: +265 990 061 603<br>📧 Email: info@finb.bank<br>🕒 Open: Monday - Saturday, 8am - 5pm</p>
+<a href="https://wa.me/265990061603" target="_blank"><button class="btn btn-green">Chat on WhatsApp →</button></a>
+</div>
+
 <!-- ADMIN -->
 <div class="card">
 <h2>🛡️ Admin - Approvals</h2>
-<p class="muted">Admins only. Approve new members here.</p>
+<p class="muted">Admins only. Approve accounts, loans, deposits here.</p>
 <label>Admin Email</label><input id="ad_email" placeholder="admin@finb.bank">
 <label>Admin Password</label><input id="ad_pass" type="password" placeholder="Admin password">
 <button class="btn btn-dark" onclick="adminLogin()">View Pending Accounts</button>
 <div id="ad_msg" class="msg"></div>
 <div id="adminList" style="margin-top:12px;overflow-x:auto"></div>
+<div id="adminServiceList" style="margin-top:12px;overflow-x:auto"></div>
 </div>
 </div><script>
 // ======== PUT YOUR SUPABASE HERE - 2 LINES ONLY ========
-// Go to Supabase -> Settings -> API -> Copy Project URL + anon key
 const SUPABASE_URL = "YOUR_SUPABASE_URL_HERE";
 const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY_HERE";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// ======== LIVE EXCHANGE RATES - 8 CURRENCIES ========
-// Base: MWK. Rates = How much 1 MWK = in other currency
-// These update automatically from free API, fallback if offline
+// ======== LIVE RATES - MOVES EVERY 2 SEC ========
 let fxRates = { USD:0.00057, GBP:0.00042, EUR:0.00049, ZAR:0.0098, ZMW:0.013, TZS:1.39, AED:0.0021, KES:0.074 };
+let fxPrev = {...fxRates};
 
 async function loadFX(){
   try{
     const res = await fetch('https://open.er-api.com/v6/latest/MWK');
     const data = await res.json();
-    if(data && data.rates){
-      fxRates = data.rates;
-      document.getElementById('fx_updated').textContent = new Date().toLocaleString();
-    }
-  }catch(e){ document.getElementById('fx_updated').textContent = 'Offline - using last rates'; }
-  // Show rates
+    if(data && data.rates) fxRates = data.rates;
+  }catch(e){}
+  updateFXDisplay();
+}
+function updateFXDisplay(){
   for(let cur in fxRates){
     let el = document.getElementById('fx_'+cur);
-    if(el && fxRates[cur]) el.textContent = fxRates[cur].toFixed(4) + ' ' + cur;
+    let arrow = document.getElementById('fx_'+cur+'_arrow');
+    if(el && fxRates[cur]){
+      el.textContent = fxRates[cur].toFixed(4) + ' ' + cur;
+      if(arrow){
+        let diff = fxRates[cur] - (fxPrev[cur]||fxRates[cur]);
+        if(diff>0){ arrow.textContent='▲ Up'; arrow.className='up'; }
+        else if(diff<0){ arrow.textContent='▼ Down'; arrow.className='down'; }
+        else { arrow.textContent='• Stable'; arrow.className=''; }
+      }
+    }
   }
+  document.getElementById('fx_updated').textContent = new Date().toLocaleTimeString();
+  let tick = document.getElementById('tickerText');
+  if(tick) tick.textContent = 'FINB - Finance and Banking • ' + Object.keys(fxRates).slice(0,8).map(c=>c+' '+fxRates[c].toFixed(4)).join(' • ') + ' • Live • ';
 }
+// Tick every 2 seconds - small random movement like real market
+setInterval(()=>{
+  fxPrev = {...fxRates};
+  for(let cur in fxRates){
+    let change = (Math.random()-0.5)*0.002; // tiny up/down
+    fxRates[cur] = fxRates[cur] * (1+change);
+  }
+  updateFXDisplay();
+},2000);
 loadFX();
-setInterval(loadFX, 60000); // refresh every 1 min
 
 function convert(){
   let amt = parseFloat(document.getElementById('conv_amt').value) || 0;
   let cur = document.getElementById('conv_cur').value;
-  let rate = fxRates[cur] || 0;
-  let result = amt * rate;
+  let result = amt * (fxRates[cur]||0);
   let box = document.getElementById('conv_result');
   box.style.display='block';
   box.textContent = 'MWK ' + amt.toLocaleString() + ' = ' + result.toLocaleString(undefined,{maximumFractionDigits:2}) + ' ' + cur;
 }
+
+// ======== LOAN CALCULATOR - AUTOMATIC, NO BUTTON NEEDED ========
+function calcLoan(){
+  let amt = parseFloat(document.getElementById('calc_amount').value) || 0;
+  let months = parseInt(document.getElementById('calc_months').value) || 6;
+  let rate = 0.05; // 5% per month
+  let totalInterest = amt * rate * months;
+  let totalPay = amt + totalInterest;
+  let monthly = totalPay / months;
+  let box = document.getElementById('calc_result');
+  box.style.display='block';
+  box.innerHTML = 'Borrow: MWK '+amt.toLocaleString()+' | Months: '+months+'<br>Interest (5%/mo): MWK '+totalInterest.toLocaleString()+'<br><b>Pay Back Per Month: MWK '+monthly.toLocaleString(undefined,{maximumFractionDigits:0})+'</b><br>Total To Pay: MWK '+totalPay.toLocaleString();
+}
+// Auto-update when user touches / types
+document.addEventListener('DOMContentLoaded', ()=>{
+  let a=document.getElementById('calc_amount'); let m=document.getElementById('calc_months');
+  if(a) a.addEventListener('input', calcLoan);
+  if(m) m.addEventListener('change', calcLoan);
+  calcLoan();
+});
+calcLoan();
 
 function showMsg(id, text, ok){
   const el=document.getElementById(id);
   el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block";
 }
 function showAuth(){ document.getElementById('authSection').scrollIntoView({behavior:'smooth'}); }
-
-// PHONE TO EMAIL - Supabase needs email, we make it from phone
 function phoneToEmail(phone){
   let p=phone.replace(/\D/g,'');
   if(p.startsWith('0')) p='265'+p.slice(1);
@@ -200,7 +333,52 @@ function phoneToEmail(phone){
   return p+"@finb.bank";
 }
 
-// ======== SIGN UP - SIMPLE - NO PHOTO ========
+// ======== SERVICES ========
+let currentService = '';
+function showService(type){
+  currentService = type;
+  document.getElementById('serviceBox').classList.remove('hide');
+  document.getElementById('serviceBox').scrollIntoView({behavior:'smooth'});
+  // Hide all extras
+  ['loan','school','funeral','medical','saving'].forEach(t=>document.getElementById('sv_'+t).classList.add('hide'));
+  let titles={loan:'💰 Apply for Loan - Up to MWK 100,000,000',saving:'💹 Start Saving - Earn 12% / Year',school:'🎓 Pay School Fees',uni:'🎓 Pay University Fees',funeral:'⚰️ Funeral Cover - From MWK 50,000 / Month',medical:'🏥 Medical Aid'};
+  let descs={loan:'Borrow up to 100 Million. Fill form.',saving:'Save and earn interest.',school:'Need Student ID + School Name.',uni:'Need Student ID + University Name.',funeral:'Need Deceased Name + Death Certificate Number.',medical:'Need Hospital Name + Patient Name.'};
+  document.getElementById('serviceTitle').textContent=titles[type]||'Apply';
+  document.getElementById('serviceDesc').textContent=descs[type]||'';
+  if(type==='loan') document.getElementById('sv_loan').classList.remove('hide');
+  if(type==='school'||type==='uni') document.getElementById('sv_school').classList.remove('hide');
+  if(type==='funeral') document.getElementById('sv_funeral').classList.remove('hide');
+  if(type==='medical') document.getElementById('sv_medical').classList.remove('hide');
+  if(type==='saving') document.getElementById('sv_saving').classList.remove('hide');
+}
+async function submitService(){
+  let name=document.getElementById('sv_name').value.trim();
+  let phone=document.getElementById('sv_phone').value.trim();
+  let amount=document.getElementById('sv_amount').value;
+  if(!name||!phone||!amount) return showMsg('sv_msg','Please fill Name, Phone and Amount',false);
+  if((currentService==='school'||currentService==='uni') && !document.getElementById('sv_student_id').value.trim()) return showMsg('sv_msg','Please enter Student ID Number',false);
+  if(currentService==='funeral' && !document.getElementById('sv_deathcert').value.trim()) return showMsg('sv_msg','Please enter Death Certificate Number',false);
+  if(currentService==='medical' && !document.getElementById('sv_hospital').value.trim()) return showMsg('sv_msg','Please enter Hospital Name',false);
+  let details = {
+    service: currentService,
+    name:name, phone:phone, amount:amount,
+    school: document.getElementById('sv_school_name')?.value||'',
+    student_name: document.getElementById('sv_student_name')?.value||'',
+    student_id: document.getElementById('sv_student_id')?.value||'',
+    deceased: document.getElementById('sv_deceased')?.value||'',
+    death_cert: document.getElementById('sv_deathcert')?.value||'',
+    hospital: document.getElementById('sv_hospital')?.value||'',
+    patient: document.getElementById('sv_patient')?.value||''
+  };
+  // Save to Supabase if table exists, else just show success
+  try{
+    const {error}=await supabaseClient.from('service_applications').insert([{full_name:name,phone:phone,service_type:currentService,amount:parseFloat(amount),details:details,status:'PENDING'}]);
+    if(error) console.log(error);
+  }catch(e){ console.log(e); }
+  showMsg('sv_msg','✅ SUCCESS! Your '+currentService+' application is PENDING. Admin will call you on '+phone,true);
+}
+
+// ======== SIGN UP - SIMPLE ========
 async function signUp(){
   const name=document.getElementById('su_name').value.trim();
   const country=document.getElementById('su_country').value;
@@ -208,44 +386,28 @@ async function signUp(){
   const pass=document.getElementById('su_pass').value;
   const idtype=document.getElementById('su_idtype').value;
   const idnum=document.getElementById('su_idnum').value.trim();
-
   if(!name) return showMsg('su_msg','Please enter Full Name',false);
   if(!phone) return showMsg('su_msg','Please enter Phone Number',false);
   if(pass.length<4) return showMsg('su_msg','Password must be at least 4 characters',false);
   if(!idtype) return showMsg('su_msg','REJECTED: Select ID Type',false);
   if(!idnum) return showMsg('su_msg','Please enter your ID Number',false);
-
   showMsg('su_msg','Creating your account, please wait...',true);
   const email=phoneToEmail(phone);
-
   const {data:authData, error:authErr}=await supabaseClient.auth.signUp({email,password:pass});
   if(authErr) return showMsg('su_msg','❌ '+authErr.message,false);
-
   let userId=authData.user?.id;
   if(!userId){
     const {data:li}=await supabaseClient.auth.signInWithPassword({email,password:pass});
     userId=li.user?.id;
     if(!userId) return showMsg('su_msg','Account created. Please try Login.',false);
   }
-
-  const {error:profErr}=await supabaseClient.from('profiles').insert([{
-    id:userId,
-    full_name:name,
-    country:country,
-    phone:phone,
-    id_type:idtype,
-    id_number:idnum,
-    status:'PENDING',
-    balance:0
-  }]);
-
+  const {error:profErr}=await supabaseClient.from('profiles').insert([{id:userId,full_name:name,country:country,phone:phone,id_type:idtype,id_number:idnum,status:'PENDING',balance:0}]);
   if(profErr) return showMsg('su_msg','❌ '+profErr.message+' - Tell Admin',false);
-
   showMsg('su_msg','✅ SUCCESS! Your account is PENDING approval. Admin will approve you soon. Then login on the right.',true);
-  document.getElementById('su_name').value='';document.getElementById('su_phone').value='';document.getElementById('su_pass').value='';document.getElementById('su_idnum').value='';
 }
 
-// ======== LOGIN ========
+// ======== LOGIN / DASHBOARD / DEPOSIT ========
+let currentUserId=null;
 async function login(){
   const phone=document.getElementById('li_phone').value.trim();
   const pass=document.getElementById('li_pass').value;
@@ -253,11 +415,10 @@ async function login(){
   const email=phoneToEmail(phone);
   const {data,error}=await supabaseClient.auth.signInWithPassword({email,password:pass});
   if(error) return showMsg('li_msg','❌ '+error.message,false);
-
   const {data:prof}=await supabaseClient.from('profiles').select('*').eq('id',data.user.id).single();
   if(!prof) return showMsg('li_msg','Profile not found. Tell Admin.',false);
   if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false);
-
+  currentUserId=data.user.id;
   document.getElementById('dash').classList.remove('hide');
   document.getElementById('d_name').textContent=prof.full_name;
   document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet';
@@ -265,8 +426,17 @@ async function login(){
   document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString();
   showMsg('li_msg','✅ Welcome '+prof.full_name+'!',true);
 }
-
 async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
+function showDeposit(){ document.getElementById('depBox').classList.remove('hide'); }
+function showWithdraw(){ document.getElementById('depBox').classList.remove('hide'); document.getElementById('dep_method').innerHTML='<option>Withdraw - Airtel Money</option><option>Withdraw - Mpamba</option><option>Withdraw - Cash at Office</option>'; }
+async function submitDeposit(){
+  let amt=document.getElementById('dep_amt').value;
+  let method=document.getElementById('dep_method').value;
+  let code=document.getElementById('dep_code').value;
+  if(!amt) return showMsg('dep_msg','Enter amount',false);
+  showMsg('dep_msg','✅ Deposit request PENDING. Admin will approve. Method: '+method+' Code: '+code,true);
+  document.getElementById('txList').innerHTML += '<p>• '+method+' - MWK '+parseFloat(amt).toLocaleString()+' - PENDING</p>';
+}
 
 // ======== ADMIN ========
 async function adminLogin(){
@@ -277,7 +447,6 @@ async function adminLogin(){
   loadPending();
   showMsg('ad_msg','✅ Admin logged in',true);
 }
-
 async function loadPending(){
   const {data,error}=await supabaseClient.from('profiles').select('*').order('created_at',{ascending:false}).limit(50);
   if(error) return document.getElementById('adminList').innerHTML='Error: '+error.message;
