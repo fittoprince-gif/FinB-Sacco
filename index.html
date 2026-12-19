@@ -8,7 +8,8 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f4f7;color:#111;overflow-x:hidden}
-.top{background:#0a1e3c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.stickyWrap{position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.top{background:#0a1e3c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
 .logoBox{display:flex;align-items:center;gap:8px;animation:popLogo .8s ease}
 @keyframes popLogo{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
 .logoText{font-size:22px;font-weight:900;letter-spacing:1px;background:linear-gradient(110deg,#f5c518 20%,#fff 40%,#f5c518 60%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.5s linear infinite}
@@ -17,13 +18,16 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 @keyframes spinStar{from{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.2)}to{transform:rotate(360deg) scale(1)}}
 .logoSub{font-size:9px;color:#fff;opacity:.8;letter-spacing:1px}
 .top button{background:#f5c518;border:0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px}
-.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;color:rgba(10,30,60,.04);z-index:0;pointer-events:none;white-space:nowrap;animation:waterFade 6s ease-in-out infinite}
-@keyframes waterFade{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-.hny{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:14px;padding:8px 16px;border-radius:25px;z-index:40;box-shadow:0 4px 15px rgba(0,0,0,.2);animation:floatHNY 4s ease-in-out infinite;white-space:nowrap}
-@keyframes floatHNY{0%,100%{opacity:0;transform:translateX(-50%) translateY(10px)}50%{opacity:1;transform:translateX(-50%) translateY(-5px)}}
 .ticker{background:#f5c518;color:#0a1e3c;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:12px;font-weight:800}
 .ticker span{display:inline-block;padding-left:100%;animation:tick 30s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;color:rgba(10,30,60,.04);z-index:0;pointer-events:none;white-space:nowrap;animation:waterFade 6s ease-in-out infinite}
+@keyframes waterFade{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.celebrate{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:40;pointer-events:none;text-align:center;width:100%}
+.celebrate .hnyWords{display:inline-block;background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:15px;padding:9px 18px;border-radius:25px;box-shadow:0 4px 20px rgba(245,197,24,.6);animation:hnyDance 6s ease-in-out infinite}
+.celebrate .finbBurst{display:inline-block;background:#0a1e3c;color:#f5c518;font-weight:900;font-size:18px;letter-spacing:3px;padding:9px 20px;border-radius:25px;box-shadow:0 4px 20px rgba(10,30,60,.5);animation:finbBurst 6s ease-in-out infinite}
+@keyframes hnyDance{0%{opacity:0;transform:scale(.5) rotate(-5deg)}8%{opacity:1;transform:scale(1.15) rotate(2deg)}14%{transform:scale(1) rotate(-2deg) translateY(-4px)}20%{transform:scale(1.08) rotate(2deg) translateY(3px)}26%{transform:scale(1) rotate(0deg)}40%{opacity:1;transform:scale(1)}45%,100%{opacity:0;transform:scale(.6) translateY(10px)}}
+@keyframes finbBurst{0%,48%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.3)}62%{transform:scale(1) rotate(-2deg)}68%{transform:scale(1.1) rotate(2deg)}74%{transform:scale(1)}88%{opacity:1}95%,100%{opacity:0;transform:scale(.5)}}
 .hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:36px 16px;text-align:center;position:relative;z-index:1}
 .hero h1{font-size:30px;margin-bottom:8px;animation:slideL .7s ease}
 @keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
@@ -33,7 +37,8 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 .hero button{padding:12px 20px;border-radius:25px;border:0;font-weight:700;cursor:pointer}
 .btn-gold{background:#f5c518}.btn-white{background:#fff}
 .wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:1}
-.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px;animation:fadeUp .7s ease}
+.card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px;opacity:0;transform:translateY(30px) scale(.98);transition:opacity .6s ease,transform .6s ease}
+.card.visible{opacity:1;transform:translateY(0) scale(1)}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 @media(max-width:700px){.grid{grid-template-columns:1fr}}
@@ -89,13 +94,12 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 </head>
 <body>
 <div class="watermark">FINB</div>
-<div class="hny">✨ Happy New Year 2027 ✨</div>
+<div class="celebrate"><span class="hnyWords">🎆 Happy New Year 2027 🎇</span><br><span class="finbBurst">✨ FINB ✨</span></div>
 <div id="splash"><h1>FINB <span>★</span></h1><p>Finance and Banking</p><p style="font-size:12px;margin-top:10px">For Malawi. For The World.</p><div id="splashBar"><div id="splashFill"></div></div></div>
 <div id="promoPopup"><div class="promoCard"><div style="font-size:36px">🎉</div><h2>NEW YEAR PROMO 2027 — FIRST 100</h2><p><b>January is coming. We got you.</b><br><br>Open account + Deposit <b>MK 200,000</b>, don't withdraw for 30 days<br>→ Win <b>500k / 300k / 200k</b> Voucher<br>→ Plus unlock Fast Pay Day Loan up to <b>MK 500,000</b></p><button class="btn btn-green" onclick="openSecretWithBurst()">Claim My Promo →</button><button class="btn btn-dark" onclick="closePromo()" style="background:#eee;color:#111">Close ✕</button></div></div>
 <div id="burstOverlay"><div class="burstEmoji">🎁✨🎉</div><h2>Opening Your Secret Promo...</h2><p>Good things inside...</p><div style="font-size:28px;margin-top:12px">🎊 🎉 ✨ 💛 🎊</div></div>
 <div id="secretPromo"><div class="secretInner"><div style="text-align:center;font-size:36px">🎁</div><h2 style="text-align:center">🎉 SECRET PROMO — NEW YEAR 2027 — FIRST 100</h2><p style="font-size:14px;line-height:1.7;color:#444;margin:12px 0"><b>January is coming. We got you.</b><br><br><b>How to enter:</b><br>1. Open your FINB account below<br>2. Deposit <b>MK 200,000</b><br>3. Don't withdraw for <b>30 days</b><br><br><b>What you win:</b><br>🥇 1st — <b>MK 500,000</b> Voucher<br>🥈 2nd — <b>MK 300,000</b> Voucher<br>🥉 3rd — <b>MK 200,000</b> Voucher<br><br><b>Plus:</b> Unlock Fast Pay Day Loan up to MK 500,000<br><br><b>How loans work:</b> Open account → Save for 30 days → Unlock bigger loans. The more you save, the more you can borrow.</p><div class="winnersBox"><h2 style="font-size:16px">🏆 Winners Board — Published on finb.co.mw</h2><p>Winners will be published here on the official FINB website — finb.co.mw<br>Draw will be done live and recorded.<br><br>🥇 1st Winner: <b>To be announced in January</b><br>🥈 2nd Winner: <b>To be announced in January</b><br>🥉 3rd Winner: <b>To be announced in January</b><br><small>Name + District + Prize will be listed here.</small></p></div><button class="btn btn-green" onclick="closeSecretAndOpen()">Open Account Now → Join Promo</button><button class="btn btn-dark" onclick="closeSecret()" style="background:#eee;color:#111">Back to Main Site ✕</button></div></div>
-<div class="top"><div class="logoBox"><span class="logoStar">★</span><div><div class="logoText">FINB</div><div class="logoSub">Finance and Banking</div></div></div><div><button onclick="showPromo()">🎁 Promo</button> <button onclick="showAuth()">Open an Account</button></div></div>
-<div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD Buying 1,740 / Selling 1,765 • GBP 2,350 / 2,385 • EUR 1,985 / 2,015 • ZAR 95 / 102 • ZMW 72 / 78 • TZS 0.68 / 0.72 • AED 474 / 482 • KES 13.5 / 14.2 • Live •</span></div>
+<div class="stickyWrap"><div class="top"><div class="logoBox"><span class="logoStar">★</span><div><div class="logoText">FINB</div><div class="logoSub">Finance and Banking</div></div></div><div><button onclick="showPromo()">🎁 Promo</button> <button onclick="showAuth()">Open an Account</button></div></div><div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD Buying 1,740 / Selling 1,765 • GBP 2,350 / 2,385 • EUR 1,985 / 2,015 • ZAR 95 / 102 • ZMW 72 / 78 • TZS 0.68 / 0.72 • AED 474 / 482 • KES 13.5 / 14.2 • Live •</span></div></div>
 <div class="hero"><h1>FINB <span>Finance and Banking</span></h1><p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p><div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div><p style="margin-top:12px;font-size:12px;opacity:.7">✓ Student MK 5,000 &nbsp; ✓ Personal MK 10,000 &nbsp; ✓ Business Premium MK 20,000 &nbsp; ✓ Loans MK 200,000 to 20,000,000</p></div>
 <div class="wrap">
 <div class="card"><h2>💱 Live Exchange Rates <span style="font-size:11px;background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px">● LIVE</span></h2><p class="muted">How much is your money worth today? <span id="fx_updated">Live</span> | Base: Malawi Kwacha (MWK)</p>
@@ -360,7 +364,7 @@ async function logout(){ isLoggedIn=false; await supabaseClient.auth.signOut(); 
 function showDeposit(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Deposit / Save.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
 function showWithdraw(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Withdraw.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
 async function submitDeposit(){ let amt=document.getElementById('dep_amt').value; let method=document.getElementById('dep_method').value; let code=document.getElementById('dep_code').value; if(!amt) return showMsg('dep_msg','Enter amount',false); showMsg('dep_msg','✅ Request PENDING. Admin will approve. Method: '+method+' Code: '+code,true); document.getElementById('txList').innerHTML+='<p>• '+method+' - MWK '+parseFloat(amt).toLocaleString()+' - PENDING</p>'; }
-let observer = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.animation='fadeUp .7s ease'; } }); },{threshold:0.1});
+let observer = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); } }); },{threshold:0.1});
 document.querySelectorAll('.card').forEach(function(c){ observer.observe(c); });
 </script>
 </body>
