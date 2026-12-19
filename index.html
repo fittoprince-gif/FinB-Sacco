@@ -55,10 +55,25 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .tabBtn.active{background:#0a1e3c;color:#fff;border-color:#0a1e3c}
 .tabBtn small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:2px}
 .lockBox{background:#fef3c7;border:2px solid #f5c518;border-radius:12px;padding:14px;margin-top:12px}
-.payBox{background:#eff6ff;border:2px solid #0a1e3c;border-radius:12px;padding:14px;margin-top:10px}
+/* SPLASH */
+#splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a1e3c;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;transition:opacity .6s ease}
+#splash h1{font-size:48px;letter-spacing:2px}#splash h1 span{color:#f5c518}
+#splash p{opacity:.8;font-size:14px;margin-top:6px}
+#splashBar{width:180px;height:4px;background:rgba(255,255,255,.2);border-radius:10px;margin-top:20px;overflow:hidden}
+#splashBar div{height:100%;width:0%;background:#f5c518;transition:width .3s}
+/* PROMO POPUP */
+#promoPopup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:999;justify-content:center;align-items:center;padding:16px}
+.promoCard{background:#fff;border-radius:18px;padding:22px;max-width:380px;width:100%;text-align:center;animation:popIn .3s ease;position:relative}
+.promoCard h2{font-size:22px}.promoCard p{font-size:14px;color:#555;line-height:1.6;margin:10px 0}
 </style>
 </head>
 <body>
+<!-- SPLASH OPENING -->
+<div id="splash"><h1>FINB <span>★</span></h1><p>Finance and Banking</p><p style="font-size:12px;margin-top:10px">For Malawi. For The World.</p><div id="splashBar"><div id="splashFill"></div></div></div>
+
+<!-- NEW YEAR PROMO POPUP -->
+<div id="promoPopup"><div class="promoCard"><div style="font-size:36px">🎉</div><h2>NEW YEAR PROMO 2027</h2><p><b>January is coming. We got you.</b><br><br>Open your account today → Get Fast Pay Day Loan up to <b>MK 500,000</b> in 24hrs.</p><button class="btn btn-green" onclick="closePromoAndOpen()">Claim My Promo →</button><button class="btn btn-dark" onclick="closePromo()" style="background:#eee;color:#111">Close ✕</button></div></div>
+
 <div class="top"><b>FINB <span>★</span></b><div><button onclick="showAuth()">Open an Account</button></div></div>
 <div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD Buying 1,740 / Selling 1,765 • GBP 2,350 / 2,385 • EUR 1,985 / 2,015 • ZAR 95 / 102 • ZMW 72 / 78 • TZS 0.68 / 0.72 • AED 474 / 482 • KES 13.5 / 14.2 • Live •</span></div>
 <div class="hero"><h1>FINB <span>Finance and Banking</span></h1><p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p><div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div><p style="margin-top:12px;font-size:12px;opacity:.7">✓ Student MK 5,000 &nbsp; ✓ Personal MK 10,000 &nbsp; ✓ Business Premium MK 20,000 &nbsp; ✓ Loans MK 200,000 to 20,000,000</p></div>
@@ -107,8 +122,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <button type="button" class="tabBtn" id="tab_business" onclick="selectAccType('business')">💼 Business Premium<small>MK 20,000</small></button>
 </div>
 <input type="hidden" id="su_acctype" value="personal">
-<p class="muted" id="acctype_desc">Personal Account — MK 10,000 Opening Fee. For everyday savings and personal use. Min Deposit MK 10,000.</p>
-<div class="payBox"><b>💳 Make Deposit To Open Account</b><p style="font-size:13px;line-height:1.6;margin:6px 0">Send Opening Fee to:<br><b>Airtel Money / Mpamba: 0990 061 603</b><br>Name: FINB<br>Your account will NOT open until you pay. Admin will check your code manually.</p></div>
+<p style="font-size:12px;color:#666;margin:6px 0">💳 Send Opening Fee to Airtel / Mpamba: <b>0990 061 603</b> — Admin will check your code manually.</p>
 <label>Full Name *</label><input id="su_name" placeholder="e.g. Lechester Banda">
 <label>Country *</label><select id="su_country"><option value="Malawi">Malawi</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="South Africa">South Africa</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Other">Other</option></select>
 <label>Phone Number *</label><input id="su_phone" placeholder="e.g. 990061603" type="tel">
@@ -141,6 +155,17 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 const SUPABASE_URL = "https://erleqtwgpocoptqzamrq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dXZabDZSJ20JHWn1qAdqHQ_PcKMSJs0";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// SPLASH + PROMO
+let promoClosedByUser=false;
+window.addEventListener('load',function(){
+  let fill=document.getElementById('splashFill'); let w=0;
+  let iv=setInterval(function(){ w+=20; if(fill) fill.style.width=w+'%'; if(w>=100){ clearInterval(iv); setTimeout(function(){ let s=document.getElementById('splash'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; showPromo(); },600); } },200); } },200);
+  // Show promo again every 60 sec if user hasn't opened account
+  setInterval(function(){ if(!promoClosedByUser) showPromo(); else { promoClosedByUser=false; showPromo(); } },60000);
+});
+function showPromo(){ document.getElementById('promoPopup').style.display='flex'; }
+function closePromo(){ document.getElementById('promoPopup').style.display='none'; promoClosedByUser=true; }
+function closePromoAndOpen(){ document.getElementById('promoPopup').style.display='none'; showAuth(); }
 let baseRates={USD:{buy:1740,sell:1765},GBP:{buy:2350,sell:2385},EUR:{buy:1985,sell:2015},ZAR:{buy:95,sell:102},ZMW:{buy:72,sell:78},TZS:{buy:0.68,sell:0.72},AED:{buy:474,sell:482},KES:{buy:13.5,sell:14.2}};
 let dayShift=(new Date().getDate()%10)-5;
 for(let cur in baseRates){baseRates[cur].buy+=dayShift*0.5;baseRates[cur].sell+=dayShift*0.5;}
@@ -154,7 +179,7 @@ document.addEventListener('DOMContentLoaded',function(){ let a=document.getEleme
 function showMsg(id,text,ok){ const el=document.getElementById(id); el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showNotify(text,ok){ const el=document.getElementById('vf_notify'); if(!el) return; el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showAuth(){ document.getElementById('authSection').scrollIntoView({behavior:'smooth'}); }
-function selectAccType(t){ document.getElementById('su_acctype').value=t; ['student','personal','business'].forEach(function(x){ document.getElementById('tab_'+x).classList.toggle('active', x===t); }); let d={student:'Student Account — MK 5,000 Opening Fee. For college / university students. Min Deposit MK 5,000. Needs Student ID.',personal:'Personal Account — MK 10,000 Opening Fee. For everyday savings and personal use. Min Deposit MK 10,000.',business:'Business Premium Account — MK 20,000 Opening Fee. For business, civil servants, higher loan limits and faster approval. Min Deposit MK 20,000.'}; document.getElementById('acctype_desc').textContent=d[t]; }
+function selectAccType(t){ document.getElementById('su_acctype').value=t; ['student','personal','business'].forEach(function(x){ document.getElementById('tab_'+x).classList.toggle('active', x===t); }); }
 function phoneToEmail(p){ p=p.replace(/\D/g,''); if(p.startsWith('0')) p='265'+p.slice(1); if(!p.startsWith('265')&&p.length<=9) p='265'+p; return p+"@finb.bank"; }
 function checkIDFormat(type,num){ num=num.trim().toUpperCase().replace(/\s/g,''); if(type==='National ID'){ if(!/^[A-Z0-9]{7,12}$/.test(num)) return false; if(!/[A-Z]/.test(num)||!/[0-9]/.test(num)) return false; return true; } if(type==='Passport'){ if(!/^[A-Z0-9]{7,9}$/.test(num)) return false; return true; } if(type==='Driving Licence'){ if(num.length<6) return false; return true; } return false; }
 function openPopup(title,text){ document.getElementById('popupTitle').textContent=title; document.getElementById('popupText').textContent=text; document.getElementById('popup').style.display='flex'; }
@@ -178,7 +203,6 @@ async function payOpeningFee(){
   let method=document.getElementById('fee_method').value;
   if(!code) return showMsg('fee_msg','Please enter Transaction Code',false);
   if(!lockedUserId) return showMsg('fee_msg','Please login again',false);
-  // MANUAL ONLY - Do NOT auto unlock. Save code for admin to check.
   try{ await supabaseClient.from('profiles').update({account_type:'business',opening_fee:20000,fee_paid:false,payment_code:code,payment_method:method,payment_status:'PENDING_PAYMENT'}).eq('id',lockedUserId); }catch(e){}
   showMsg('fee_msg','⏳ PENDING PAYMENT - Waiting for Admin. Your code '+code+' has been sent. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval.',true);
   openPopup('PENDING PAYMENT - Waiting for Admin','Thank you '+lockedUserName+'. Your code '+code+' has been sent. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval. Do NOT send fake codes.');
@@ -245,7 +269,6 @@ async function signUp(){
   document.getElementById('verifyCard').scrollIntoView({behavior:'smooth'});
 }
 async function login(){ const phone=document.getElementById('li_phone').value.trim(); const pass=document.getElementById('li_pass').value; if(!phone||!pass) return showMsg('li_msg','Enter phone and password',false); const email=phoneToEmail(phone); const res = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); if(res.error) return showMsg('li_msg','❌ '+res.error.message,false); const profRes = await supabaseClient.from('profiles').select('*').eq('id',res.data.user.id).single(); const prof=profRes.data; if(!prof) return showMsg('li_msg','Profile not found. Tell Admin.',false);
-  // MANUAL CHECK: If payment_status is PENDING_PAYMENT, still locked
   if(prof.payment_status==='PENDING_PAYMENT'){ showMsg('li_msg','⏳ PENDING PAYMENT - Waiting for Admin. Your code is being checked manually. Please wait.',false); openPopup('PENDING PAYMENT - Waiting for Admin','Your payment code is being checked manually by Admin. Your account will NOT open automatically. Please wait for approval.'); return; }
   if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false);
   let feePaid = prof.fee_paid;
