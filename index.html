@@ -50,12 +50,18 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .footer{background:#0a1e3c;color:#fff;text-align:center;padding:24px 16px}
 .footer b{color:#f5c518;font-size:20px}.footer p{font-size:12px;opacity:.85;margin-top:6px;line-height:1.6}
 @keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.tabRow{display:flex;gap:8px;margin:10px 0}
+.tabBtn{flex:1;padding:12px 6px;border:2px solid #ddd;border-radius:12px;background:#f8fafc;cursor:pointer;font-weight:800;font-size:13px;text-align:center}
+.tabBtn.active{background:#0a1e3c;color:#fff;border-color:#0a1e3c}
+.tabBtn small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:2px}
+.lockBox{background:#fef3c7;border:2px solid #f5c518;border-radius:12px;padding:14px;margin-top:12px}
+.payBox{background:#eff6ff;border:2px solid #0a1e3c;border-radius:12px;padding:14px;margin-top:10px}
 </style>
 </head>
 <body>
 <div class="top"><b>FINB <span>★</span></b><div><button onclick="showAuth()">Open an Account</button></div></div>
 <div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD Buying 1,740 / Selling 1,765 • GBP 2,350 / 2,385 • EUR 1,985 / 2,015 • ZAR 95 / 102 • ZMW 72 / 78 • TZS 0.68 / 0.72 • AED 474 / 482 • KES 13.5 / 14.2 • Live •</span></div>
-<div class="hero"><h1>FINB <span>Finance and Banking</span></h1><p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p><div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div><p style="margin-top:12px;font-size:12px;opacity:.7">✓ FINB Basic MK 5,000 / Premium MK 20,000 &nbsp; ✓ Loans MK 200,000 to 20,000,000 &nbsp; ✓ Savings from 100,000</p></div>
+<div class="hero"><h1>FINB <span>Finance and Banking</span></h1><p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p><div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div><p style="margin-top:12px;font-size:12px;opacity:.7">✓ Student MK 5,000 &nbsp; ✓ Personal MK 10,000 &nbsp; ✓ Business Premium MK 20,000 &nbsp; ✓ Loans MK 200,000 to 20,000,000</p></div>
 <div class="wrap">
 <div class="card"><h2>💱 Live Exchange Rates <span style="font-size:11px;background:#dcfce7;color:#166534;padding:3px 8px;border-radius:20px">● LIVE</span></h2><p class="muted">How much is your money worth today? <span id="fx_updated">Live</span> | Base: Malawi Kwacha (MWK)</p>
 <div class="fx-grid">
@@ -93,8 +99,16 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div class="card"><h2>Why FINB - Finance and Banking?</h2><p class="muted">Simple finance for everyone.</p><div class="features"><div class="feat">🌍<b>Global Transfers</b><p>Send to Malawi, USA, UK, UAE & more</p></div><div class="feat">⚡<b>Instant Account</b><p>Open in 2 minutes with ID Scan + Face Check</p></div><div class="feat">🔒<b>Safe & Secure</b><p>Fake IDs rejected. Admin checks every ID photo + Face.</p></div></div></div>
 <div class="card"><h2>🧮 Loan Calculator</h2><p class="muted">Touch it and it changes automatically. Interest: 5% per month. Loan from 200,000 to 20,000,000.</p><label>How much do you want to borrow? (MWK)</label><input id="calc_amount" type="number" value="200000"><label>Pay back in how many months?</label><select id="calc_months"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select><div id="calc_result" class="msg ok" style="display:none"></div></div>
 <div class="grid" id="authSection">
-<div class="card"><h2>📝 1. Open an Account</h2><p class="muted">New here? ID Photo + Face Check REQUIRED to stop fake people.</p>
-<label>Account Type *</label><select id="su_acctype"><option value="basic">FINB Basic - MK 5,000 Opening Fee - Min Deposit MK 10,000</option><option value="premium">FINB Premium - MK 20,000 Opening Fee - Min Deposit MK 20,000 - Higher Loan Limits</option></select>
+<div class="card"><h2>📝 1. Open an Account</h2><p class="muted">Choose your account type, then pay Opening Fee to open.</p>
+<label>Choose Account Type *</label>
+<div class="tabRow">
+<button type="button" class="tabBtn" id="tab_student" onclick="selectAccType('student')">🎓 Student<small>MK 5,000</small></button>
+<button type="button" class="tabBtn active" id="tab_personal" onclick="selectAccType('personal')">👤 Personal<small>MK 10,000</small></button>
+<button type="button" class="tabBtn" id="tab_business" onclick="selectAccType('business')">💼 Business Premium<small>MK 20,000</small></button>
+</div>
+<input type="hidden" id="su_acctype" value="personal">
+<p class="muted" id="acctype_desc">Personal Account — MK 10,000 Opening Fee. For everyday savings and personal use. Min Deposit MK 10,000.</p>
+<div class="payBox"><b>💳 Make Deposit To Open Account</b><p style="font-size:13px;line-height:1.6;margin:6px 0">Send Opening Fee to:<br><b>Airtel Money / Mpamba: 0990 061 603</b><br>Name: FINB<br>Your account will NOT open until you pay. Admin will check your code manually.</p></div>
 <label>Full Name *</label><input id="su_name" placeholder="e.g. Lechester Banda">
 <label>Country *</label><select id="su_country"><option value="Malawi">Malawi</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="South Africa">South Africa</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Other">Other</option></select>
 <label>Phone Number *</label><input id="su_phone" placeholder="e.g. 990061603" type="tel">
@@ -103,12 +117,16 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <label>ID Number *</label><input id="su_idnum" placeholder="National ID e.g. K4LMH1234 / Passport e.g. MW123456">
 <small style="color:#666;font-size:11px">Must match number on ID photo. Fake format = Auto Rejected.</small>
 <label>Upload ID Photo *</label><div class="uploadBox" onclick="document.getElementById('su_idphoto').click()">📷 <b>Tap to Upload ID Photo</b><br><small id="su_idphoto_name">No file chosen - Required</small></div><input id="su_idphoto" type="file" accept="image/*" style="display:none" onchange="document.getElementById('su_idphoto_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
+<label>Payment Method *</label><select id="su_paymethod"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select>
+<label>Transaction Code / Reference Number *</label><input id="su_paycode" placeholder="e.g. MP240... / AM123... - From Airtel / Mpamba SMS">
+<small style="color:#666;font-size:11px">This code does NOT open automatically. Admin will check it manually.</small>
 <button class="btn btn-green" onclick="signUp()">Open an Account →</button><div id="su_msg" class="msg"></div></div>
 <div class="card"><h2>🔐 2. Login After Approval</h2><p class="muted">Already approved? Login here.</p>
 <label>Phone Number</label><input id="li_phone" placeholder="990061603" type="tel"><label>Password</label><input id="li_pass" type="password" placeholder="Your password"><button class="btn btn-dark" onclick="login()">Login →</button><div id="li_msg" class="msg"></div>
-<div id="dash" class="hide"><hr style="margin:16px 0"><h2>Welcome, <span id="d_name"></span> 👋</h2><p>Account: <b id="d_acc"></b> | Status: <b id="d_status"></b></p><p>Balance: <b id="d_bal" style="font-size:20px">MWK 0</b></p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="margin:0" onclick="showDeposit()">+ Deposit</button><button class="btn btn-dark" style="margin:0" onclick="showWithdraw()">- Withdraw</button></div><div id="depBox" class="hide" style="margin-top:12px"><label>Amount (MWK)</label><input id="dep_amt" type="number" placeholder="e.g. 50000"><label>Method</label><select id="dep_method"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select><label>Transaction Code</label><input id="dep_code" placeholder="e.g. Airtel Money Code"><button class="btn btn-green" onclick="submitDeposit()">Submit →</button><div id="dep_msg" class="msg"></div></div><div id="txList" style="margin-top:12px;font-size:13px"></div><button class="btn btn-gold2" onclick="logout()">Logout</button></div>
+<div id="feeLockBox" class="hide"><div class="lockBox"><h2>⛔ Your Account Is Locked</h2><p style="font-size:13px;line-height:1.6;margin:8px 0">Hi <b id="lock_name"></b>, you opened your account when FINB was FREE.<br>Your account is now <b>Business Premium</b>.<br><br>To activate your account, please pay your <b>Account Opening Fee: MK 20,000</b><br><br>Make a deposit of MK 20,000 to Airtel Money / Mpamba: <b>0990 061 603</b>, then enter your Transaction Code below.<br><br>Until you pay, you cannot login, check balance, or apply for loans.</p><label>Payment Method</label><select id="fee_method"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select><label>Transaction Code / Reference Number *</label><input id="fee_code" placeholder="e.g. MP240... / AM123..."><button class="btn btn-green" onclick="payOpeningFee()">Submit Payment For Checking →</button><div id="fee_msg" class="msg"></div></div></div>
+<div id="dash" class="hide"><hr style="margin:16px 0"><h2>Welcome, <span id="d_name"></span> 👋</h2><p>Account: <b id="d_acc"></b> | Status: <b id="d_status"></b> | Type: <b id="d_type"></b></p><p>Balance: <b id="d_bal" style="font-size:20px">MWK 0</b></p><div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn-green" style="margin:0" onclick="showDeposit()">+ Deposit</button><button class="btn btn-dark" style="margin:0" onclick="showWithdraw()">- Withdraw</button></div><div id="depBox" class="hide" style="margin-top:12px"><label>Amount (MWK)</label><input id="dep_amt" type="number" placeholder="e.g. 50000"><label>Method</label><select id="dep_method"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select><label>Transaction Code</label><input id="dep_code" placeholder="e.g. Airtel Money Code"><button class="btn btn-green" onclick="submitDeposit()">Submit →</button><div id="dep_msg" class="msg"></div></div><div id="txList" style="margin-top:12px;font-size:13px"></div><button class="btn btn-gold2" onclick="logout()">Logout</button></div>
 </div></div>
-<div class="card"><h2>🪪 3. Verify Your ID - ID Scan + Face Detection</h2><p class="muted">To keep FINB safe, we need to confirm it is really you. Takes less than 2 minutes. Works on iPhone & Android.</p>
+<div class="card hide" id="verifyCard"><h2>🪪 3. Verify Your ID - ID Scan + Face Detection</h2><p class="muted">Step 3 — To keep FINB safe, we need to confirm it is really you. Takes less than 2 minutes. Works on iPhone & Android.</p>
 <label>Step 1: Scan National ID - FRONT *</label><div class="uploadBox" onclick="document.getElementById('vf_front').click()">📷 <b>Tap to Scan ID FRONT</b><br><small id="vf_front_name">No file chosen - Put ID on flat table, good light</small></div><input id="vf_front" type="file" accept="image/*" style="display:none" onchange="document.getElementById('vf_front_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
 <label>Step 1: Scan National ID - BACK *</label><div class="uploadBox" onclick="document.getElementById('vf_back').click()">📷 <b>Tap to Scan ID BACK</b><br><small id="vf_back_name">No file chosen - Make sure all numbers can be seen</small></div><input id="vf_back" type="file" accept="image/*" style="display:none" onchange="document.getElementById('vf_back_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
 <label>Step 2: Face Detection / Selfie *</label><div class="uploadBox" onclick="document.getElementById('vf_selfie').click()">🤳 <b>Tap to Take Selfie</b><br><small id="vf_selfie_name">No file chosen - Remove sunglasses, hat, mask. Look straight, blink slowly.</small></div><input id="vf_selfie" type="file" accept="image/*" style="display:none" onchange="document.getElementById('vf_selfie_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
@@ -136,11 +154,14 @@ document.addEventListener('DOMContentLoaded',function(){ let a=document.getEleme
 function showMsg(id,text,ok){ const el=document.getElementById(id); el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showNotify(text,ok){ const el=document.getElementById('vf_notify'); if(!el) return; el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showAuth(){ document.getElementById('authSection').scrollIntoView({behavior:'smooth'}); }
+function selectAccType(t){ document.getElementById('su_acctype').value=t; ['student','personal','business'].forEach(function(x){ document.getElementById('tab_'+x).classList.toggle('active', x===t); }); let d={student:'Student Account — MK 5,000 Opening Fee. For college / university students. Min Deposit MK 5,000. Needs Student ID.',personal:'Personal Account — MK 10,000 Opening Fee. For everyday savings and personal use. Min Deposit MK 10,000.',business:'Business Premium Account — MK 20,000 Opening Fee. For business, civil servants, higher loan limits and faster approval. Min Deposit MK 20,000.'}; document.getElementById('acctype_desc').textContent=d[t]; }
 function phoneToEmail(p){ p=p.replace(/\D/g,''); if(p.startsWith('0')) p='265'+p.slice(1); if(!p.startsWith('265')&&p.length<=9) p='265'+p; return p+"@finb.bank"; }
 function checkIDFormat(type,num){ num=num.trim().toUpperCase().replace(/\s/g,''); if(type==='National ID'){ if(!/^[A-Z0-9]{7,12}$/.test(num)) return false; if(!/[A-Z]/.test(num)||!/[0-9]/.test(num)) return false; return true; } if(type==='Passport'){ if(!/^[A-Z0-9]{7,9}$/.test(num)) return false; return true; } if(type==='Driving Licence'){ if(num.length<6) return false; return true; } return false; }
 function openPopup(title,text){ document.getElementById('popupTitle').textContent=title; document.getElementById('popupText').textContent=text; document.getElementById('popup').style.display='flex'; }
 function closePopup(){ document.getElementById('popup').style.display='none'; }
 let verifyFails=0;
+let lockedUserId=null;
+let lockedUserName='';
 function verifyID(){
   let f=document.getElementById('vf_front').files[0];
   let b=document.getElementById('vf_back').files[0];
@@ -151,6 +172,16 @@ function verifyID(){
   showMsg('vf_msg','✅ Verified! Welcome to FINB. Your ID and face matched. Your account is now active.',true);
   showNotify('🔔 Notification: Verified! Welcome to FINB. Your ID and face matched.',true);
   openPopup('Verified! Welcome to FINB','Your ID and face matched. Your account is now active. Go to Dashboard.');
+}
+async function payOpeningFee(){
+  let code=document.getElementById('fee_code').value.trim();
+  let method=document.getElementById('fee_method').value;
+  if(!code) return showMsg('fee_msg','Please enter Transaction Code',false);
+  if(!lockedUserId) return showMsg('fee_msg','Please login again',false);
+  // MANUAL ONLY - Do NOT auto unlock. Save code for admin to check.
+  try{ await supabaseClient.from('profiles').update({account_type:'business',opening_fee:20000,fee_paid:false,payment_code:code,payment_method:method,payment_status:'PENDING_PAYMENT'}).eq('id',lockedUserId); }catch(e){}
+  showMsg('fee_msg','⏳ PENDING PAYMENT - Waiting for Admin. Your code '+code+' has been sent. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval.',true);
+  openPopup('PENDING PAYMENT - Waiting for Admin','Thank you '+lockedUserName+'. Your code '+code+' has been sent. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval. Do NOT send fake codes.');
 }
 let currentService='';
 function showService(type){
@@ -187,7 +218,9 @@ async function submitService(){
   showMsg('sv_msg','✅ SUCCESS! Your '+currentService+' application is PENDING. Admin will call you on '+phone,true);
 }
 async function signUp(){
-  const name=document.getElementById('su_name').value.trim(); const country=document.getElementById('su_country').value; const phone=document.getElementById('su_phone').value.trim(); const pass=document.getElementById('su_pass').value; const idtype=document.getElementById('su_idtype').value; const idnum=document.getElementById('su_idnum').value.trim(); const idFile=document.getElementById('su_idphoto').files[0];
+  const accType=document.getElementById('su_acctype').value;
+  const feeMap={student:5000,personal:10000,business:20000};
+  const name=document.getElementById('su_name').value.trim(); const country=document.getElementById('su_country').value; const phone=document.getElementById('su_phone').value.trim(); const pass=document.getElementById('su_pass').value; const idtype=document.getElementById('su_idtype').value; const idnum=document.getElementById('su_idnum').value.trim(); const idFile=document.getElementById('su_idphoto').files[0]; const payCode=document.getElementById('su_paycode').value.trim(); const payMethod=document.getElementById('su_paymethod').value;
   if(!name) return showMsg('su_msg','Please enter Full Name',false);
   if(!phone) return showMsg('su_msg','Please enter Phone Number',false);
   if(pass.length<4) return showMsg('su_msg','Password must be at least 4 characters',false);
@@ -195,6 +228,7 @@ async function signUp(){
   if(!idnum) return showMsg('su_msg','Please enter your ID Number',false);
   if(!checkIDFormat(idtype,idnum)) return showMsg('su_msg','❌ REJECTED: This ID Number looks fake. Type it exactly as on ID.',false);
   if(!idFile) return showMsg('su_msg','❌ REJECTED: Please Upload ID Photo.',false);
+  if(!payCode) return showMsg('su_msg','❌ Please enter Transaction Code / Reference Number. Your account will NOT open until you pay Opening Fee MK '+feeMap[accType].toLocaleString()+'.',false);
   showMsg('su_msg','Uploading ID photo & creating account, please wait...',true);
   const email=phoneToEmail(phone);
   const authRes = await supabaseClient.auth.signUp({email:email,password:pass});
@@ -203,11 +237,29 @@ async function signUp(){
   if(!userId){ const liRes = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); userId = liRes.data.user ? liRes.data.user.id : null; if(!userId) return showMsg('su_msg','Account created. Please try Login.',false); }
   let idPhotoUrl='';
   try{ let fn=userId+'_'+Date.now()+'_'+idFile.name; const upRes = await supabaseClient.storage.from('finb-ids').upload(fn,idFile); if(!upRes.error){ const urlRes = supabaseClient.storage.from('finb-ids').getPublicUrl(fn); idPhotoUrl=urlRes.data.publicUrl; } }catch(e){}
-  const profRes = await supabaseClient.from('profiles').insert([{id:userId,full_name:name,country:country,phone:phone,id_type:idtype,id_number:idnum.toUpperCase(),id_photo_url:idPhotoUrl,status:'PENDING',balance:0}]);
+  const profRes = await supabaseClient.from('profiles').insert([{id:userId,full_name:name,country:country,phone:phone,id_type:idtype,id_number:idnum.toUpperCase(),id_photo_url:idPhotoUrl,status:'PENDING',balance:0,account_type:accType,opening_fee:feeMap[accType],fee_paid:false,payment_code:payCode,payment_method:payMethod,payment_status:'PENDING_PAYMENT'}]);
   if(profRes.error) return showMsg('su_msg','❌ '+profRes.error.message+' - Tell Admin',false);
-  showMsg('su_msg','✅ SUCCESS! PENDING. Admin will check ID Photo vs ID Number. Now go to Verify Your ID below.',true);
+  showMsg('su_msg','⏳ PENDING PAYMENT - Waiting for Admin. Code '+payCode+' received. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Now go to Step 3 below to Verify Your ID.',true);
+  openPopup('PENDING PAYMENT - Waiting for Admin','Code '+payCode+' received. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval.');
+  document.getElementById('verifyCard').classList.remove('hide');
+  document.getElementById('verifyCard').scrollIntoView({behavior:'smooth'});
 }
-async function login(){ const phone=document.getElementById('li_phone').value.trim(); const pass=document.getElementById('li_pass').value; if(!phone||!pass) return showMsg('li_msg','Enter phone and password',false); const email=phoneToEmail(phone); const res = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); if(res.error) return showMsg('li_msg','❌ '+res.error.message,false); const profRes = await supabaseClient.from('profiles').select('*').eq('id',res.data.user.id).single(); const prof=profRes.data; if(!prof) return showMsg('li_msg','Profile not found. Tell Admin.',false); if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false); document.getElementById('dash').classList.remove('hide'); document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); showMsg('li_msg','✅ Welcome '+prof.full_name+'!',true); }
+async function login(){ const phone=document.getElementById('li_phone').value.trim(); const pass=document.getElementById('li_pass').value; if(!phone||!pass) return showMsg('li_msg','Enter phone and password',false); const email=phoneToEmail(phone); const res = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); if(res.error) return showMsg('li_msg','❌ '+res.error.message,false); const profRes = await supabaseClient.from('profiles').select('*').eq('id',res.data.user.id).single(); const prof=profRes.data; if(!prof) return showMsg('li_msg','Profile not found. Tell Admin.',false);
+  // MANUAL CHECK: If payment_status is PENDING_PAYMENT, still locked
+  if(prof.payment_status==='PENDING_PAYMENT'){ showMsg('li_msg','⏳ PENDING PAYMENT - Waiting for Admin. Your code is being checked manually. Please wait.',false); openPopup('PENDING PAYMENT - Waiting for Admin','Your payment code is being checked manually by Admin. Your account will NOT open automatically. Please wait for approval.'); return; }
+  if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false);
+  let feePaid = prof.fee_paid;
+  if(!feePaid){
+    lockedUserId=prof.id; lockedUserName=prof.full_name;
+    document.getElementById('dash').classList.add('hide');
+    document.getElementById('feeLockBox').classList.remove('hide');
+    document.getElementById('lock_name').textContent=prof.full_name;
+    showMsg('li_msg','⛔ Account Locked. You opened when it was FREE. You are now Business Premium. Pay Opening Fee MK 20,000 to activate.',false);
+    openPopup('Account Locked - Pay Opening Fee MK 20,000','Hi '+prof.full_name+', you opened your account when it was FREE. Your account is now Business Premium. To activate it, pay Account Opening Fee MK 20,000 to 0990 061 603, then enter your Transaction Code. Until you pay, you cannot login, check balance, or apply for loans.');
+    return;
+  }
+  document.getElementById('feeLockBox').classList.add('hide');
+  document.getElementById('dash').classList.remove('hide'); document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_type').textContent=prof.account_type||'Business Premium'; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); showMsg('li_msg','✅ Welcome '+prof.full_name+'!',true); }
 async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
 function showDeposit(){ document.getElementById('depBox').classList.remove('hide'); }
 function showWithdraw(){ document.getElementById('depBox').classList.remove('hide'); }
