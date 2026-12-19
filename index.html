@@ -51,10 +51,12 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .footer b{color:#f5c518;font-size:20px}.footer p{font-size:12px;opacity:.85;margin-top:6px;line-height:1.6}
 @keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .tabRow{display:flex;gap:8px;margin:10px 0}
-.tabBtn{flex:1;padding:12px 6px;border:2px solid #ddd;border-radius:12px;background:#f8fafc;cursor:pointer;font-weight:800;font-size:13px;text-align:center}
-.tabBtn.active{background:#0a1e3c;color:#fff;border-color:#0a1e3c}
+.tabBtn{flex:1;padding:12px 6px;border:2px solid #ddd;border-radius:12px;background:#f8fafc;cursor:pointer;font-weight:800;font-size:13px;text-align:center;transition:all .25s ease}
+.tabBtn:active{transform:scale(.95)}
+.tabBtn.active{background:#0a1e3c;color:#fff;border-color:#f5c518;transform:translateY(-3px) scale(1.03);box-shadow:0 6px 14px rgba(10,30,60,.25)}
 .tabBtn small{display:block;font-weight:400;font-size:11px;opacity:.8;margin-top:2px}
 .lockBox{background:#fef3c7;border:2px solid #f5c518;border-radius:12px;padding:14px;margin-top:12px}
+.reqBox{background:#eff6ff;border:1px solid #0a1e3c;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px}
 #splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a1e3c;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;transition:opacity .6s ease}
 #splash h1{font-size:48px;letter-spacing:2px}#splash h1 span{color:#f5c518}
 #splash p{opacity:.8;font-size:14px;margin-top:6px}
@@ -98,15 +100,28 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div class="card hide" id="serviceBox"><h2 id="serviceTitle">Apply</h2><p class="muted">Fill this simple form.</p>
 <label>Your Full Name *</label><input id="sv_name" placeholder="Your full name">
 <label>Your Phone *</label><input id="sv_phone" placeholder="e.g. 990061603" type="tel">
-<label>Amount (MWK) *</label><input id="sv_amount" type="number" placeholder="Loan: Civil 200,000-5M | Business 500,000-20M | Student 100,000-1.5M | Pay Day 20,000-500,000">
-<div id="sv_loan" class="hide"><label>Loan Type *</label><select id="sv_loan_type"><option value="civil">Civil Servants Loan - MK 200,000 to 5,000,000</option><option value="business">Business Loan - MK 500,000 to 20,000,000</option><option value="student">Student Loan - MK 100,000 to 1,500,000</option><option value="payday">Pay Day Loan - MK 20,000 to 500,000</option></select><label>Loan Purpose</label><select><option>Business</option><option>School Fees</option><option>House / Rent</option><option>Farming</option><option>Other</option></select><label>Pay Back In</label><select><option>14 - 30 Days (Pay Day)</option><option>3 Months</option><option>6 Months</option><option>12 Months</option><option>24 Months</option><option>36 Months (Civil Servants)</option></select><p class="muted">Civil: Need Payslip + Employment Letter | Business: Need Business Registration | Student: Need Student ID + Admission Letter | Pay Day: Need Payslip</p></div>
+<label>Amount (MWK) *</label><input id="sv_amount" type="number" placeholder="Enter amount you want">
+<div id="sv_loan" class="hide"><label>Loan Type *</label><select id="sv_loan_type" onchange="updateLoanRequirements()"><option value="civil">Civil Servants Loan - MK 200,000 to 5,000,000</option><option value="business">Business Loan - MK 500,000 to 20,000,000</option><option value="student">Student Loan - MK 100,000 to 1,500,000</option><option value="payday">Pay Day Loan - MK 20,000 to 500,000 - Pay back in 14-30 days, once on payday</option></select>
+<div id="loan_req_box" class="reqBox">📋 <b>Requirements for Civil Servants:</b><br>• National ID<br>• Payslip — last 3 months<br>• Employment Letter from Government<br>• Staff ID</div>
+<div id="loan_uploads"><label>Upload Payslip *</label><div class="uploadBox" onclick="document.getElementById('sv_payslip').click()">📄 <b>Tap to Upload Payslip</b><br><small id="sv_payslip_name">No file chosen - Must match your salary</small></div><input id="sv_payslip" type="file" accept="image/*,.pdf" style="display:none" onchange="document.getElementById('sv_payslip_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
+<label>Upload Employment Letter / Staff ID</label><div class="uploadBox" onclick="document.getElementById('sv_employ').click()">📄 <b>Tap to Upload Employment Letter</b><br><small id="sv_employ_name">No file chosen</small></div><input id="sv_employ" type="file" accept="image/*,.pdf" style="display:none" onchange="document.getElementById('sv_employ_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
+<label id="sv_extra_label" class="hide">Upload Extra Document</label><div id="sv_extra_box" class="uploadBox hide" onclick="document.getElementById('sv_extra').click()">📄 <b>Tap to Upload Extra Document</b><br><small id="sv_extra_name">No file chosen</small></div><input id="sv_extra" type="file" accept="image/*,.pdf" style="display:none" onchange="document.getElementById('sv_extra_name').textContent=this.files[0]?this.files[0].name:'No file chosen'"></div>
+<label>Your Monthly Salary / Payslip Amount (MWK) *</label><input id="sv_salary" type="number" placeholder="e.g. 400000 - Must be equal to your payslip" oninput="updateLoanRequirements()">
+<label>Loan Purpose</label><select id="sv_purpose"><option>Business</option><option>School Fees</option><option>House / Rent</option><option>Farming</option><option>Medical</option><option>Women / Farming Support</option><option>Family Support</option></select>
+<label>Pay Back In</label><select id="sv_repay"><option>14 Days (Pay Day)</option><option>30 Days (Pay Day - One Payment on Payday)</option><option>3 Months</option><option>6 Months</option><option>12 Months</option><option>24 Months</option><option>36 Months (Civil Servants Only)</option></select>
+<p class="muted" id="payday_note" style="display:none;color:#991b1b;font-weight:700">⚠️ Pay Day Loan: Pay back ONCE on your payday in 14-30 days. No 6 months, no 36 months.</p></div>
 <div id="sv_school" class="hide"><label>School / University Name *</label><input id="sv_school_name" placeholder="e.g. Chichiri Secondary / UNIMA"><label>Student Name *</label><input id="sv_student_name" placeholder="Student full name"><label>Student ID Number *</label><input id="sv_student_id" placeholder="e.g. STU-2024-1234"><label>Class / Course</label><input id="sv_class" placeholder="e.g. Form 3"></div>
 <div id="sv_funeral" class="hide"><label>Deceased Full Name *</label><input id="sv_deceased" placeholder="Name of deceased"><label>Death Certificate Number *</label><input id="sv_deathcert" placeholder="e.g. DC-2026-XXXX"><label>Funeral Plan</label><select><option>MWK 50,000 / Month - Standard</option><option>MWK 100,000 / Month - Premium</option><option>MWK 200,000 / Month - Family Plus</option></select></div>
 <div id="sv_medical" class="hide"><label>Patient Full Name *</label><input id="sv_patient" placeholder="Patient name"><label>Hospital Name *</label><input id="sv_hospital" placeholder="e.g. Kamuzu Central Hospital"><label>Hospital File Number</label><input id="sv_hospital_id" placeholder="File No. if you have"><label>Medical Plan</label><select><option>Individual - MWK 30,000 / Month</option><option>Family - MWK 60,000 / Month</option><option>Premium - MWK 120,000 / Month</option></select></div>
 <div id="sv_saving" class="hide"><label>How Often?</label><select><option>Daily</option><option>Weekly</option><option>Monthly</option></select><p class="muted">Saving starts from MWK 100,000 going up.</p></div>
 <button class="btn btn-green" onclick="submitService()">Submit Application →</button><div id="sv_msg" class="msg"></div></div>
 <div class="card"><h2>Why FINB - Finance and Banking?</h2><p class="muted">Simple finance for everyone.</p><div class="features"><div class="feat">🌍<b>Global Transfers</b><p>Send to Malawi, USA, UK, UAE & more</p></div><div class="feat">⚡<b>Instant Account</b><p>Open in 2 minutes with ID Scan + Face Check</p></div><div class="feat">🔒<b>Safe & Secure</b><p>Fake IDs rejected. Admin checks every ID photo + Face.</p></div></div></div>
-<div class="card"><h2>🧮 Loan Calculator</h2><p class="muted">Touch it and it changes automatically. Interest: 5% per month. Loan from 200,000 to 20,000,000.</p><label>How much do you want to borrow? (MWK)</label><input id="calc_amount" type="number" value="200000"><label>Pay back in how many months?</label><select id="calc_months"><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option></select><div id="calc_result" class="msg ok" style="display:none"></div></div>
+<div class="card"><h2>🧮 Loan Calculator — How Much Can You Get From Your Salary?</h2><p class="muted">Enter your salary from your payslip. Salary must be equal to your payslip. Calculator tells you max loan.</p>
+<label>Loan Type *</label><select id="calc_type" onchange="calcLoan()"><option value="payday">Pay Day Loan — Max 50% of Salary, Pay in 14-30 Days</option><option value="civil" selected>Civil Servants Loan — Max 3x Salary, up to 5M</option><option value="business">Business Loan — Based on Monthly Sales, up to 20M</option><option value="student">Student Loan — Based on School Fees, up to 1.5M</option></select>
+<label>Your Monthly Salary / Payslip OR Monthly Sales (MWK) *</label><input id="calc_salary" type="number" value="400000" oninput="calcLoan()">
+<label>How much do you want? (MWK)</label><input id="calc_amount" type="number" value="200000" oninput="calcLoan()">
+<label>Pay back in how many months?</label><select id="calc_months" onchange="calcLoan()"><option value="1">1 Month / Payday (14-30 Days)</option><option value="3">3 Months</option><option value="6" selected>6 Months</option><option value="12">12 Months</option><option value="24">24 Months</option><option value="36">36 Months</option></select>
+<div id="calc_result" class="msg ok" style="display:none"></div></div>
 <div class="grid" id="authSection">
 <div class="card"><h2>📝 1. Open an Account</h2><p class="muted">Choose your account type, then pay Opening Fee to open.</p>
 <label>Choose Account Type *</label>
@@ -121,8 +136,9 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <label>Country *</label><select id="su_country"><option value="Malawi">Malawi</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="South Africa">South Africa</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Other">Other</option></select>
 <label>Phone Number *</label><input id="su_phone" placeholder="e.g. 990061603" type="tel">
 <label>Password *</label><input id="su_pass" type="password" placeholder="Create password">
-<label>ID Type *</label><select id="su_idtype"><option value="">-- Select ID Type --</option><option>National ID</option><option>Passport</option><option>Driving Licence</option></select>
-<label>ID Number *</label><input id="su_idnum" placeholder="National ID e.g. K4LMH1234 / Passport e.g. MW123456">
+<label>ID Type *</label><select id="su_idtype" onchange="updateIDHint()"><option value="">-- Select ID Type --</option><option>National ID</option><option>Passport</option><option>Driving Licence</option><option>Student ID</option></select>
+<p id="id_hint" style="font-size:12px;color:#0a1e3c;font-weight:700;margin-top:4px">👆 Select ID Type above — box will show what you selected.</p>
+<label>ID Number *</label><input id="su_idnum" placeholder="Type ID Number exactly as on ID">
 <small style="color:#666;font-size:11px">Must match number on ID photo. Fake format = Auto Rejected.</small>
 <label>Upload ID Photo *</label><div class="uploadBox" onclick="document.getElementById('su_idphoto').click()">📷 <b>Tap to Upload ID Photo</b><br><small id="su_idphoto_name">No file chosen - Required</small></div><input id="su_idphoto" type="file" accept="image/*" style="display:none" onchange="document.getElementById('su_idphoto_name').textContent=this.files[0]?this.files[0].name:'No file chosen'">
 <label>Payment Method *</label><select id="su_paymethod"><option>Airtel Money</option><option>Mpamba</option><option>Bank Transfer</option><option>Cash at Office</option></select>
@@ -166,14 +182,74 @@ function updateFX(){ for(let cur in fxRates){ let b=document.getElementById('fx_
 setInterval(function(){ fxPrev=JSON.parse(JSON.stringify(fxRates)); for(let cur in fxRates){ let ch=(Math.random()-0.5)*1.5; fxRates[cur].buy=Math.max(0.1,fxRates[cur].buy+ch); fxRates[cur].sell=Math.max(0.1,fxRates[cur].sell+ch); } updateFX(); },2000);
 updateFX();
 function convert(){ let amt=parseFloat(document.getElementById('conv_amt').value)||0; let cur=document.getElementById('conv_cur').value; let r=fxRates[cur].buy||0; let box=document.getElementById('conv_result'); box.style.display='block'; box.textContent=amt.toLocaleString()+' '+cur+' = MWK '+(amt*r).toLocaleString(undefined,{maximumFractionDigits:0})+' (Buying Rate)'; }
-function calcLoan(){ let amt=parseFloat(document.getElementById('calc_amount').value)||0; let months=parseInt(document.getElementById('calc_months').value)||6; let ti=amt*0.05*months; let tp=amt+ti; let m=tp/months; let box=document.getElementById('calc_result'); box.style.display='block'; box.innerHTML='Borrow: MWK '+amt.toLocaleString()+' | Months: '+months+'<br>Interest (5%/mo): MWK '+ti.toLocaleString()+'<br><b>Pay Back Per Month: MWK '+m.toLocaleString(undefined,{maximumFractionDigits:0})+'</b><br>Total To Pay: MWK '+tp.toLocaleString(); }
-document.addEventListener('DOMContentLoaded',function(){ let a=document.getElementById('calc_amount'); let m=document.getElementById('calc_months'); if(a) a.addEventListener('input',calcLoan); if(m) m.addEventListener('change',calcLoan); calcLoan(); }); calcLoan();
+function calcLoan(){
+  let type=document.getElementById('calc_type').value;
+  let salary=parseFloat(document.getElementById('calc_salary').value)||0;
+  let amt=parseFloat(document.getElementById('calc_amount').value)||0;
+  let months=parseInt(document.getElementById('calc_months').value)||1;
+  let max=0, rule='';
+  if(type==='payday'){ max=Math.floor(salary*0.5); if(max>500000) max=500000; rule='Pay Day: Max 50% of salary, Min salary MK 100,000, Pay once on payday in 14-30 days'; months=1; }
+  if(type==='civil'){ max=Math.floor(salary*3); if(max>5000000) max=5000000; rule='Civil: Max 3x salary, up to MK 5,000,000'; }
+  if(type==='business'){ max=Math.floor(salary*3); if(max>20000000) max=20000000; rule='Business: Based on monthly sales, Max 3x sales, up to MK 20,000,000'; }
+  if(type==='student'){ max=1500000; rule='Student: Max MK 1,500,000 based on school fees, no salary needed'; }
+  let box=document.getElementById('calc_result'); box.style.display='block';
+  if(type==='payday' && salary<100000){ box.innerHTML='❌ Your salary MK '+salary.toLocaleString()+' is too low for Pay Day. Minimum salary MK 100,000.<br>'+rule; return; }
+  let ti=amt*0.05*months; if(type==='payday') ti=amt*0.10;
+  let tp=amt+ti; let m=tp/months;
+  let ok = amt<=max ? '✅ You QUALIFY' : '❌ You do NOT qualify — Max for you is MK '+max.toLocaleString();
+  box.innerHTML=rule+'<br>Your salary/sales: MK '+salary.toLocaleString()+' | <b>Max you can borrow: MK '+max.toLocaleString()+'</b><br>'+ok+'<br>Borrow: MWK '+amt.toLocaleString()+' | Interest: MWK '+ti.toLocaleString()+'<br><b>'+(type==='payday'?'Pay ONCE on payday: MWK '+tp.toLocaleString():'Pay Back Per Month: MWK '+m.toLocaleString(undefined,{maximumFractionDigits:0}))+'</b><br>Total To Pay: MWK '+tp.toLocaleString();
+}
+function updateIDHint(){
+  let v=document.getElementById('su_idtype').value;
+  let h=document.getElementById('id_hint');
+  let inp=document.getElementById('su_idnum');
+  if(!v){ h.textContent='👆 Select ID Type above'; inp.placeholder='Type ID Number exactly as on ID'; return; }
+  h.textContent='✅ You selected: '+v+' — Now type your '+v+' Number below.';
+  if(v==='National ID') inp.placeholder='National ID e.g. K4LMH1234';
+  if(v==='Passport') inp.placeholder='Passport e.g. MW123456';
+  if(v==='Driving Licence') inp.placeholder='Driving Licence Number e.g. DL123456';
+  if(v==='Student ID') inp.placeholder='Student ID e.g. STU-2024-1234';
+}
+function updateLoanRequirements(){
+  let lt=document.getElementById('sv_loan_type').value;
+  let salary=parseFloat(document.getElementById('sv_salary').value)||0;
+  let box=document.getElementById('loan_req_box');
+  let extraLabel=document.getElementById('sv_extra_label');
+  let extraBox=document.getElementById('sv_extra_box');
+  let repay=document.getElementById('sv_repay');
+  let note=document.getElementById('payday_note');
+  let payBox=document.getElementById('sv_payslip');
+  if(lt==='payday'){
+    box.innerHTML='📋 <b>Requirements for Pay Day Loan:</b><br>• National ID<br>• <b>Payslip — last 1 month (MUST match salary)</b><br>• Employment Letter / Staff ID<br>• Minimum salary MK 100,000<br>• Max borrow: 50% of salary'+(salary?(' — Your max: MK '+Math.min(Math.floor(salary*0.5),500000).toLocaleString()):'');
+    repay.innerHTML='<option>14 Days (Pay Day)</option><option>30 Days (Pay Day - One Payment on Payday)</option>';
+    note.style.display='block';
+    extraLabel.classList.add('hide'); extraBox.classList.add('hide');
+  }
+  if(lt==='civil'){
+    box.innerHTML='📋 <b>Requirements for Civil Servants Loan:</b><br>• National ID<br>• <b>Payslip — last 3 months</b><br>• <b>Employment Letter from Government</b><br>• Staff ID<br>• Max: 3x salary, up to MK 5,000,000'+(salary?(' — Your max: MK '+Math.min(salary*3,5000000).toLocaleString()):'');
+    repay.innerHTML='<option>6 Months</option><option>12 Months</option><option>24 Months</option><option>36 Months (Civil Servants)</option>';
+    note.style.display='none'; extraLabel.classList.add('hide'); extraBox.classList.add('hide');
+  }
+  if(lt==='student'){
+    box.innerHTML='📋 <b>Requirements for Student Loan:</b><br>• <b>Student ID</b><br>• <b>Admission Letter</b><br>• National ID or Passport<br>• Guardian / Parent phone<br>• Max: MK 1,500,000 based on fees';
+    repay.innerHTML='<option>3 Months</option><option>6 Months</option><option>12 Months</option>';
+    note.style.display='none';
+    extraLabel.classList.remove('hide'); extraLabel.textContent='Upload Admission Letter *'; extraBox.classList.remove('hide');
+  }
+  if(lt==='business'){
+    box.innerHTML='📋 <b>Requirements for Business Loan:</b><br>• National ID<br>• <b>Business Registration Certificate</b><br>• Proof of business — shop photo / location<br>• Sales record — last 3 months<br>• 1 Guarantor<br>• Max: 3x monthly sales, up to MK 20,000,000';
+    repay.innerHTML='<option>3 Months</option><option>6 Months</option><option>12 Months</option><option>24 Months</option>';
+    note.style.display='none';
+    extraLabel.classList.remove('hide'); extraLabel.textContent='Upload Business Registration *'; extraBox.classList.remove('hide');
+  }
+}
+document.addEventListener('DOMContentLoaded',function(){ calcLoan(); updateLoanRequirements(); });
 function showMsg(id,text,ok){ const el=document.getElementById(id); el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showNotify(text,ok){ const el=document.getElementById('vf_notify'); if(!el) return; el.textContent=text; el.className="msg "+(ok?"ok":"err"); el.style.display="block"; }
 function showAuth(){ document.getElementById('authSection').scrollIntoView({behavior:'smooth'}); }
 function selectAccType(t){ document.getElementById('su_acctype').value=t; ['student','personal','business'].forEach(function(x){ document.getElementById('tab_'+x).classList.toggle('active', x===t); }); }
 function phoneToEmail(p){ p=p.replace(/\D/g,''); if(p.startsWith('0')) p='265'+p.slice(1); if(!p.startsWith('265')&&p.length<=9) p='265'+p; return p+"@finb.co.mw"; }
-function checkIDFormat(type,num){ num=num.trim().toUpperCase().replace(/\s/g,''); if(type==='National ID'){ if(!/^[A-Z0-9]{7,12}$/.test(num)) return false; if(!/[A-Z]/.test(num)||!/[0-9]/.test(num)) return false; return true; } if(type==='Passport'){ if(!/^[A-Z0-9]{7,9}$/.test(num)) return false; return true; } if(type==='Driving Licence'){ if(num.length<6) return false; return true; } return false; }
+function checkIDFormat(type,num){ num=num.trim().toUpperCase().replace(/\s/g,''); if(type==='National ID'){ if(!/^[A-Z0-9]{7,12}$/.test(num)) return false; if(!/[A-Z]/.test(num)||!/[0-9]/.test(num)) return false; return true; } if(type==='Passport'){ if(!/^[A-Z0-9]{7,9}$/.test(num)) return false; return true; } if(type==='Driving Licence'){ if(num.length<6) return false; return true; } if(type==='Student ID'){ if(num.length<6) return false; return true; } return false; }
 function openPopup(title,text){ document.getElementById('popupTitle').textContent=title; document.getElementById('popupText').textContent=text; document.getElementById('popup').style.display='flex'; }
 function closePopup(){ document.getElementById('popup').style.display='none'; }
 let verifyFails=0;
@@ -208,12 +284,12 @@ function showService(type){
   for(let i=0;i<ids.length;i++){ document.getElementById('sv_'+ids[i]).classList.add('hide'); }
   let titles={loan:'💰 Apply for Loan - MK 200,000 to 20,000,000',saving:'💹 Start Saving - From MWK 100,000 - Earn 12% / Year',school:'🎓 Pay School Fees',uni:'🎓 Pay University Fees',funeral:'⚰️ Funeral Cover - From MWK 50,000 / Month',medical:'🏥 Medical Aid'};
   document.getElementById('serviceTitle').textContent=titles[type]||'Apply';
-  if(type==='loan') document.getElementById('sv_loan').classList.remove('hide');
+  if(type==='loan'){ document.getElementById('sv_loan').classList.remove('hide'); updateLoanRequirements(); }
   if(type==='school'||type==='uni') document.getElementById('sv_school').classList.remove('hide');
   if(type==='funeral') document.getElementById('sv_funeral').classList.remove('hide');
   if(type==='medical') document.getElementById('sv_medical').classList.remove('hide');
   if(type==='saving') document.getElementById('sv_saving').classList.remove('hide');
-  let msgs={loan:'Loans from MK 200,000 to 20,000,000. Civil Servants 200k-5M, Business 500k-20M, Student 100k-1.5M, Pay Day 20k-500k. Fill form below.',saving:'Savings from MWK 100,000 going up. Fill form below to start saving.',school:'School Fees - Enter Student ID + School Name below.',uni:'University Fees - Enter Student ID + University Name below.',funeral:'Funeral Cover from MWK 50,000/month. Enter Deceased + Death Certificate below.',medical:'Medical Aid - Enter Hospital Name + Patient Name below.'};
+  let msgs={loan:'Loans: Pay Day 20k-500k (14-30 days), Civil 200k-5M, Business 500k-20M, Student 100k-1.5M. Choose loan type to see requirements.',saving:'Savings from MWK 100,000 going up. Fill form below to start saving.',school:'School Fees - Enter Student ID + School Name below.',uni:'University Fees - Enter Student ID + University Name below.',funeral:'Funeral Cover from MWK 50,000/month. Enter Deceased + Death Certificate below.',medical:'Medical Aid - Enter Hospital Name + Patient Name below.'};
   openPopup('FINB - '+type.toUpperCase(), msgs[type]||'Fill form below.');
 }
 async function submitService(){
@@ -221,16 +297,22 @@ async function submitService(){
   if(!name||!phone||!amount) return showMsg('sv_msg','Please fill Name, Phone and Amount',false);
   if(currentService==='loan'){
     let lt=document.getElementById('sv_loan_type')?document.getElementById('sv_loan_type').value:'civil';
-    let limits={civil:[200000,5000000],business:[500000,20000000],student:[100000,1500000],payday:[20000,500000]};
-    let lim=limits[lt]||[200000,20000000];
-    if(amount<lim[0]) return showMsg('sv_msg','❌ REJECTED: This loan starts from MWK '+lim[0].toLocaleString()+'. Please enter '+lim[0].toLocaleString()+' or more.',false);
-    if(amount>lim[1]) return showMsg('sv_msg','❌ REJECTED: This loan max is MWK '+lim[1].toLocaleString()+'.',false);
+    let salary=parseFloat(document.getElementById('sv_salary').value)||0;
+    if(lt==='payday'){
+      if(salary<100000) return showMsg('sv_msg','❌ REJECTED: Pay Day needs minimum salary MK 100,000. Your salary is MK '+salary.toLocaleString(),false);
+      if(amount>Math.min(Math.floor(salary*0.5),500000)) return showMsg('sv_msg','❌ REJECTED: Pay Day max is 50% of your salary = MK '+Math.min(Math.floor(salary*0.5),500000).toLocaleString()+'. You asked '+amount.toLocaleString(),false);
+      if(amount<20000||amount>500000) return showMsg('sv_msg','❌ REJECTED: Pay Day is MK 20,000 to 500,000 only.',false);
+    }
+    if(lt==='civil' && (amount<200000||amount>5000000)) return showMsg('sv_msg','❌ REJECTED: Civil is MK 200,000 to 5,000,000.',false);
+    if(lt==='business' && (amount<500000||amount>20000000)) return showMsg('sv_msg','❌ REJECTED: Business is MK 500,000 to 20,000,000.',false);
+    if(lt==='student' && (amount<100000||amount>1500000)) return showMsg('sv_msg','❌ REJECTED: Student is MK 100,000 to 1,500,000.',false);
+    if(lt==='civil' && amount>salary*3) return showMsg('sv_msg','❌ REJECTED: Civil max is 3x your salary = MK '+(salary*3).toLocaleString(),false);
   }
   if(currentService==='saving' && amount<100000) return showMsg('sv_msg','❌ REJECTED: Saving starts from MWK 100,000. Please enter 100,000 or more.',false);
   if((currentService==='school'||currentService==='uni') && !document.getElementById('sv_student_id').value.trim()) return showMsg('sv_msg','Please enter Student ID Number',false);
   if(currentService==='funeral' && !document.getElementById('sv_deathcert').value.trim()) return showMsg('sv_msg','Please enter Death Certificate Number',false);
   if(currentService==='medical' && !document.getElementById('sv_hospital').value.trim()) return showMsg('sv_msg','Please enter Hospital Name',false);
-  try{ await supabaseClient.from('service_applications').insert([{full_name:name,phone:phone,service_type:currentService,amount:amount,details:{school:document.getElementById('sv_school_name') ? document.getElementById('sv_school_name').value : '',student_id:document.getElementById('sv_student_id') ? document.getElementById('sv_student_id').value : '',deceased:document.getElementById('sv_deceased') ? document.getElementById('sv_deceased').value : '',death_cert:document.getElementById('sv_deathcert') ? document.getElementById('sv_deathcert').value : '',hospital:document.getElementById('sv_hospital') ? document.getElementById('sv_hospital').value : '',patient:document.getElementById('sv_patient') ? document.getElementById('sv_patient').value : ''},status:'PENDING'}]); }catch(e){}
+  try{ await supabaseClient.from('service_applications').insert([{full_name:name,phone:phone,service_type:currentService,amount:amount,details:{school:document.getElementById('sv_school_name') ? document.getElementById('sv_school_name').value : '',student_id:document.getElementById('sv_student_id') ? document.getElementById('sv_student_id').value : '',deceased:document.getElementById('sv_deceased') ? document.getElementById('sv_deceased').value : '',death_cert:document.getElementById('sv_deathcert') ? document.getElementById('sv_deathcert').value : '',hospital:document.getElementById('sv_hospital') ? document.getElementById('sv_hospital').value : '',patient:document.getElementById('sv_patient') ? document.getElementById('sv_patient').value : '',salary:document.getElementById('sv_salary') ? document.getElementById('sv_salary').value : '',loan_type:document.getElementById('sv_loan_type') ? document.getElementById('sv_loan_type').value : ''},status:'PENDING'}]); }catch(e){}
   showMsg('sv_msg','✅ SUCCESS! Your '+currentService+' application is PENDING. Admin will call you on '+phone,true);
 }
 async function signUp(){
@@ -241,8 +323,8 @@ async function signUp(){
   if(!phone) return showMsg('su_msg','Please enter Phone Number',false);
   if(pass.length<4) return showMsg('su_msg','Password must be at least 4 characters',false);
   if(!idtype) return showMsg('su_msg','❌ REJECTED: Select ID Type',false);
-  if(!idnum) return showMsg('su_msg','Please enter your ID Number',false);
-  if(!checkIDFormat(idtype,idnum)) return showMsg('su_msg','❌ REJECTED: This ID Number looks fake. Type it exactly as on ID.',false);
+  if(!idnum) return showMsg('su_msg','Please enter your '+idtype+' Number',false);
+  if(!checkIDFormat(idtype,idnum)) return showMsg('su_msg','❌ REJECTED: This '+idtype+' Number looks fake. Type it exactly as on ID.',false);
   if(!idFile) return showMsg('su_msg','❌ REJECTED: Please Upload ID Photo.',false);
   if(!payCode) return showMsg('su_msg','❌ Please enter Transaction Code / Reference Number. Your account will NOT open until you pay Opening Fee MK '+feeMap[accType].toLocaleString()+'.',false);
   showMsg('su_msg','Uploading ID photo & creating account, please wait...',true);
