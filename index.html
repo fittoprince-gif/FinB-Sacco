@@ -8,13 +8,23 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f2f4f7;color:#111;overflow-x:hidden}
-.top{background:#0a1e3c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.top b{font-size:20px;letter-spacing:1px}.top b span{color:#f5c518}
-.top button{background:#f5c518;border:0;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.top{background:#0a1e3c;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.logoBox{display:flex;align-items:center;gap:8px;animation:popLogo .8s ease}
+@keyframes popLogo{0%{transform:scale(.5);opacity:0}60%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+.logoText{font-size:22px;font-weight:900;letter-spacing:1px;background:linear-gradient(110deg,#f5c518 20%,#fff 40%,#f5c518 60%);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shine 2.5s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.logoStar{color:#f5c518;font-size:22px;display:inline-block;animation:spinStar 4s linear infinite}
+@keyframes spinStar{from{transform:rotate(0deg) scale(1)}50%{transform:rotate(180deg) scale(1.2)}to{transform:rotate(360deg) scale(1)}}
+.logoSub{font-size:9px;color:#fff;opacity:.8;letter-spacing:1px}
+.top button{background:#f5c518;border:0;padding:8px 12px;border-radius:20px;font-weight:700;cursor:pointer;font-size:12px}
+.watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;color:rgba(10,30,60,.04);z-index:0;pointer-events:none;white-space:nowrap;animation:waterFade 6s ease-in-out infinite}
+@keyframes waterFade{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+.hny{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:14px;padding:8px 16px;border-radius:25px;z-index:40;box-shadow:0 4px 15px rgba(0,0,0,.2);animation:floatHNY 4s ease-in-out infinite;white-space:nowrap}
+@keyframes floatHNY{0%,100%{opacity:0;transform:translateX(-50%) translateY(10px)}50%{opacity:1;transform:translateX(-50%) translateY(-5px)}}
 .ticker{background:#f5c518;color:#0a1e3c;overflow:hidden;white-space:nowrap;padding:7px 0;font-size:12px;font-weight:800}
 .ticker span{display:inline-block;padding-left:100%;animation:tick 30s linear infinite}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
-.hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:36px 16px;text-align:center}
+.hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:36px 16px;text-align:center;position:relative;z-index:1}
 .hero h1{font-size:30px;margin-bottom:8px;animation:slideL .7s ease}
 @keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 .hero h1 span{color:#f5c518}
@@ -22,7 +32,7 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 .hero .btns{margin-top:16px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .hero button{padding:12px 20px;border-radius:25px;border:0;font-weight:700;cursor:pointer}
 .btn-gold{background:#f5c518}.btn-white{background:#fff}
-.wrap{max-width:1100px;margin:0 auto;padding:16px}
+.wrap{max-width:1100px;margin:0 auto;padding:16px;position:relative;z-index:1}
 .card{background:#fff;border-radius:14px;padding:18px;box-shadow:0 2px 10px rgba(0,0,0,.06);margin-bottom:16px;animation:fadeUp .7s ease}
 @keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -47,7 +57,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .up{color:#16a34a;font-size:11px;font-weight:800}.down{color:#dc2626;font-size:11px;font-weight:800}
 .hide{display:none}
 .uploadBox{border:2px dashed #0a1e3c;border-radius:12px;padding:14px;text-align:center;background:#f8fafc;margin-top:6px;cursor:pointer}
-.footer{background:#0a1e3c;color:#fff;text-align:center;padding:24px 16px}
+.footer{background:#0a1e3c;color:#fff;text-align:center;padding:24px 16px;position:relative;z-index:1}
 .footer b{color:#f5c518;font-size:20px}.footer p{font-size:12px;opacity:.85;margin-top:6px;line-height:1.6}
 @keyframes popIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
 .tabRow{display:flex;gap:8px;margin:10px 0}
@@ -58,7 +68,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 .lockBox{background:#fef3c7;border:2px solid #f5c518;border-radius:12px;padding:14px;margin-top:12px}
 .reqBox{background:#eff6ff;border:1px solid #0a1e3c;border-radius:10px;padding:12px;font-size:13px;line-height:1.6;margin-top:10px}
 #splash{position:fixed;top:0;left:0;width:100%;height:100%;background:#0a1e3c;z-index:9999;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#fff;text-align:center;transition:opacity .6s ease}
-#splash h1{font-size:48px;letter-spacing:2px}#splash h1 span{color:#f5c518}
+#splash h1{font-size:48px;letter-spacing:2px}#splash h1 span{color:#f5c518;animation:spinStar 4s linear infinite;display:inline-block}
 #splash p{opacity:.8;font-size:14px;margin-top:6px}
 #splashBar{width:180px;height:4px;background:rgba(255,255,255,.2);border-radius:10px;margin-top:20px;overflow:hidden}
 #splashBar div{height:100%;width:0%;background:#f5c518;transition:width .3s}
@@ -78,11 +88,13 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 </style>
 </head>
 <body>
+<div class="watermark">FINB</div>
+<div class="hny">✨ Happy New Year 2027 ✨</div>
 <div id="splash"><h1>FINB <span>★</span></h1><p>Finance and Banking</p><p style="font-size:12px;margin-top:10px">For Malawi. For The World.</p><div id="splashBar"><div id="splashFill"></div></div></div>
 <div id="promoPopup"><div class="promoCard"><div style="font-size:36px">🎉</div><h2>NEW YEAR PROMO 2027 — FIRST 100</h2><p><b>January is coming. We got you.</b><br><br>Open account + Deposit <b>MK 200,000</b>, don't withdraw for 30 days<br>→ Win <b>500k / 300k / 200k</b> Voucher<br>→ Plus unlock Fast Pay Day Loan up to <b>MK 500,000</b></p><button class="btn btn-green" onclick="openSecretWithBurst()">Claim My Promo →</button><button class="btn btn-dark" onclick="closePromo()" style="background:#eee;color:#111">Close ✕</button></div></div>
 <div id="burstOverlay"><div class="burstEmoji">🎁✨🎉</div><h2>Opening Your Secret Promo...</h2><p>Good things inside...</p><div style="font-size:28px;margin-top:12px">🎊 🎉 ✨ 💛 🎊</div></div>
 <div id="secretPromo"><div class="secretInner"><div style="text-align:center;font-size:36px">🎁</div><h2 style="text-align:center">🎉 SECRET PROMO — NEW YEAR 2027 — FIRST 100</h2><p style="font-size:14px;line-height:1.7;color:#444;margin:12px 0"><b>January is coming. We got you.</b><br><br><b>How to enter:</b><br>1. Open your FINB account below<br>2. Deposit <b>MK 200,000</b><br>3. Don't withdraw for <b>30 days</b><br><br><b>What you win:</b><br>🥇 1st — <b>MK 500,000</b> Voucher<br>🥈 2nd — <b>MK 300,000</b> Voucher<br>🥉 3rd — <b>MK 200,000</b> Voucher<br><br><b>Plus:</b> Unlock Fast Pay Day Loan up to MK 500,000<br><br><b>How loans work:</b> Open account → Save for 30 days → Unlock bigger loans. The more you save, the more you can borrow.</p><div class="winnersBox"><h2 style="font-size:16px">🏆 Winners Board — Published on finb.co.mw</h2><p>Winners will be published here on the official FINB website — finb.co.mw<br>Draw will be done live and recorded.<br><br>🥇 1st Winner: <b>To be announced in January</b><br>🥈 2nd Winner: <b>To be announced in January</b><br>🥉 3rd Winner: <b>To be announced in January</b><br><small>Name + District + Prize will be listed here.</small></p></div><button class="btn btn-green" onclick="closeSecretAndOpen()">Open Account Now → Join Promo</button><button class="btn btn-dark" onclick="closeSecret()" style="background:#eee;color:#111">Back to Main Site ✕</button></div></div>
-<div class="top"><b>FINB <span>★</span></b><div><button onclick="showAuth()">Open an Account</button></div></div>
+<div class="top"><div class="logoBox"><span class="logoStar">★</span><div><div class="logoText">FINB</div><div class="logoSub">Finance and Banking</div></div></div><div><button onclick="showPromo()">🎁 Promo</button> <button onclick="showAuth()">Open an Account</button></div></div>
 <div class="ticker"><span id="tickerText">FINB - Finance and Banking • USD Buying 1,740 / Selling 1,765 • GBP 2,350 / 2,385 • EUR 1,985 / 2,015 • ZAR 95 / 102 • ZMW 72 / 78 • TZS 0.68 / 0.72 • AED 474 / 482 • KES 13.5 / 14.2 • Live •</span></div>
 <div class="hero"><h1>FINB <span>Finance and Banking</span></h1><p>Finance and Banking for Malawi. For the World. Simple, Fast, Trusted.</p><div class="btns"><button class="btn-gold" onclick="showAuth()">Open an Account →</button><button class="btn-white" onclick="showAuth()">Login →</button></div><p style="margin-top:12px;font-size:12px;opacity:.7">✓ Student MK 5,000 &nbsp; ✓ Personal MK 10,000 &nbsp; ✓ Business Premium MK 20,000 &nbsp; ✓ Loans MK 200,000 to 20,000,000</p></div>
 <div class="wrap">
@@ -100,7 +112,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <label style="margin-top:14px">💱 Quick Converter - How much Kwacha will you get?</label>
 <div style="display:flex;gap:8px"><input id="conv_amt" type="number" value="100"><select id="conv_cur"><option value="USD">USD</option><option value="GBP">GBP</option><option value="EUR">EUR</option><option value="ZAR">ZAR</option><option value="ZMW">ZMW</option><option value="TZS">TZS</option><option value="AED">AED</option><option value="KES">KES</option></select></div>
 <button class="btn btn-dark" onclick="convert()">Convert →</button><div id="conv_result" class="msg ok" style="display:none"></div></div>
-<div class="card"><h2>🏦 Our Services</h2><p class="muted">Finance and Banking for everyday life in Malawi.</p>
+<div class="card"><h2>🏦 Our Services</h2><p class="muted">Finance and Banking for everyday life in Malawi. <b>Please open an account and login first to use services.</b></p>
 <div class="features">
 <div class="feat">💰<b>Loans MK 200,000 to 20,000,000</b><p>Civil Servants, Business, Student & Pay Day. Pay back 14 days - 36 months.</p><button class="btn btn-dark" onclick="showService('loan')">Apply for Loan →</button></div>
 <div class="feat">💹<b>Savings from MWK 100,000 - Earn 12% / Year</b><p>Save from 100,000 going up. Money grows.</p><button class="btn btn-dark" onclick="showService('saving')">Start Saving →</button></div>
@@ -109,8 +121,8 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div class="feat">⚰️<b>Funeral Cover - From MWK 50,000 / Month</b><p>Cover family. Payout in 24hrs.</p><button class="btn btn-dark" onclick="showService('funeral')">Get Cover →</button></div>
 <div class="feat">🏥<b>Medical Aid</b><p>Cover hospital, clinic, medicine.</p><button class="btn btn-dark" onclick="showService('medical')">Get Medical Aid →</button></div>
 </div></div>
-<div class="card hide" id="serviceBox"><h2 id="serviceTitle">Apply</h2><p class="muted">Fill this simple form.</p>
-<label>Your Full Name *</label><input id="sv_name" placeholder="Your full name">
+<div class="card hide" id="serviceBox"><h2 id="serviceTitle">Apply</h2><p class="muted">Fill this simple form. You must be logged in.</p>
+<label>Your Full Name *</label><input id="sv_name" placeholder="Your full name as on ID - First + Surname">
 <label>Your Phone *</label><input id="sv_phone" placeholder="e.g. 990061603" type="tel">
 <label>Amount (MWK) *</label><input id="sv_amount" type="number" placeholder="Enter amount you want">
 <div id="sv_loan" class="hide"><label>Loan Type *</label><select id="sv_loan_type" onchange="updateLoanRequirements()"><option value="civil">Civil Servants Loan - MK 200,000 to 5,000,000</option><option value="business">Business Loan - MK 500,000 to 20,000,000</option><option value="student">Student Loan - MK 100,000 to 1,500,000</option><option value="payday">Pay Day Loan - MK 20,000 to 500,000 - Pay back in 14-30 days, once on payday</option></select>
@@ -125,7 +137,7 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div id="sv_school" class="hide"><label>School / University Name *</label><input id="sv_school_name" placeholder="e.g. Chichiri Secondary / UNIMA"><label>Student Name *</label><input id="sv_student_name" placeholder="Student full name"><label>Student ID Number *</label><input id="sv_student_id" placeholder="e.g. STU-2024-1234"><label>Class / Course</label><input id="sv_class" placeholder="e.g. Form 3"></div>
 <div id="sv_funeral" class="hide"><label>Deceased Full Name *</label><input id="sv_deceased" placeholder="Name of deceased"><label>Death Certificate Number *</label><input id="sv_deathcert" placeholder="e.g. DC-2026-XXXX"><label>Funeral Plan</label><select><option>MWK 50,000 / Month - Standard</option><option>MWK 100,000 / Month - Premium</option><option>MWK 200,000 / Month - Family Plus</option></select></div>
 <div id="sv_medical" class="hide"><label>Patient Full Name *</label><input id="sv_patient" placeholder="Patient name"><label>Hospital Name *</label><input id="sv_hospital" placeholder="e.g. Kamuzu Central Hospital"><label>Hospital File Number</label><input id="sv_hospital_id" placeholder="File No. if you have"><label>Medical Plan</label><select><option>Individual - MWK 30,000 / Month</option><option>Family - MWK 60,000 / Month</option><option>Premium - MWK 120,000 / Month</option></select></div>
-<div id="sv_saving" class="hide"><label>How Often?</label><select><option>Daily</option><option>Weekly</option><option>Monthly</option></select><p class="muted">Saving starts from MWK 100,000 going up.</p></div>
+<div id="sv_saving" class="hide"><label>How Often?</label><select><option>Daily</option><option>Weekly</option><option>Monthly</option></select><p class="muted">Saving starts from MWK 100,000 going up. Saving goes INTO your FINB account after login.</p></div>
 <button class="btn btn-green" onclick="submitService()">Submit Application →</button><div id="sv_msg" class="msg"></div></div>
 <div class="card"><h2>Why FINB - Finance and Banking?</h2><p class="muted">Simple finance for everyone.</p><div class="features"><div class="feat">🌍<b>Global Transfers</b><p>Send to Malawi, USA, UK, UAE & more</p></div><div class="feat">⚡<b>Instant Account</b><p>Open in 2 minutes with ID Scan + Face Check</p></div><div class="feat">🔒<b>Safe & Secure</b><p>Fake IDs rejected. Admin checks every ID photo + Face.</p></div></div></div>
 <div class="card"><h2>🧮 Loan Calculator — How Much Can You Get From Your Salary?</h2><p class="muted">Enter your salary from your payslip. Salary must be equal to your payslip. Calculator tells you max loan.</p>
@@ -145,7 +157,8 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <input type="hidden" id="su_acctype" value="personal">
 <div id="acc_req_box" class="reqBox">📋 <b>Personal Account — MK 10,000:</b><br>• National ID / Passport / Driving Licence<br>• Phone + Photo</div>
 <p style="font-size:12px;color:#666;margin:6px 0">💳 Send Opening Fee to Airtel / Mpamba: <b>0990 061 603</b> — Admin will check your code manually.</p>
-<label>Full Name *</label><input id="su_name" placeholder="e.g. Lechester Banda">
+<label>Full Name * — Exactly As On ID</label><input id="su_name" placeholder="e.g. Blessing Banda Phiri - First + Surname + Other Names">
+<small style="color:#991b1b;font-size:11px;font-weight:700">⚠️ Must be FULL NAME as on ID. Single name like "Blessing" alone will be REJECTED. Must be at least First Name + Surname.</small>
 <label>Gender (Optional)</label><select id="su_gender"><option value="">Prefer not to say</option><option>Male</option><option>Female</option><option>Prefer not to say</option></select>
 <label>Country *</label><select id="su_country"><option value="Malawi">Malawi</option><option value="United Arab Emirates">United Arab Emirates</option><option value="United States">United States</option><option value="United Kingdom">United Kingdom</option><option value="South Africa">South Africa</option><option value="Zambia">Zambia</option><option value="Zimbabwe">Zimbabwe</option><option value="Mozambique">Mozambique</option><option value="Tanzania">Tanzania</option><option value="Kenya">Kenya</option><option value="Other">Other</option></select>
 <label>District *</label><select id="su_district"><option value="">-- Select District --</option><option>Blantyre</option><option>Lilongwe</option><option>Mzuzu</option><option>Zomba</option><option>Mangochi</option><option>Salima</option><option>Kasungu</option><option>Mchinji</option><option>Dedza</option><option>Ntcheu</option><option>Balaka</option><option>Machinga</option><option>Thyolo</option><option>Mulanje</option><option>Chiradzulu</option><option>Phalombe</option><option>Nsanje</option><option>Chikwawa</option><option>Neno</option><option>Mwanza</option><option>Karonga</option><option>Rumphi</option><option>Nkhata Bay</option><option>Likoma</option><option>Chitipa</option><option>Nkhotakota</option><option>Dowa</option><option>Other</option></select>
@@ -178,20 +191,25 @@ input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radiu
 <div class="card"><h2>ℹ️ About Us - FINB Finance and Banking</h2><p style="font-size:14px;line-height:1.6"><b>FINB - Finance and Banking is a SACCO — FINB Digital SACCO.</b><br>Trusted. Tested. Built for Malawi. For the World.<br><br>We help you save, borrow, pay school & university fees, cover funeral and medical, and send money worldwide. Simple, fast, secure — and growing every day.</p></div>
 <div class="card"><h2>📞 Contact Us</h2><p style="font-size:14px;line-height:1.8">📍 Head Office: Blantyre, Malawi<br>🌐 Website: finb.co.mw<br>📞 Phone / WhatsApp: +265 990 061 603<br>📧 Email: info@finb.co.mw<br>🕒 Monday - Saturday, 8am - 5pm</p><a href="https://wa.me/265990061603" target="_blank"><button class="btn btn-green">Chat on WhatsApp →</button></a></div>
 </div>
-<div class="footer"><b>FINB ★ Finance and Banking</b><p>FINB © 2026 — All Rights Reserved<br>FINB Digital SACCO — Trusted. Tested. Built for Malawi. For the World.</p><p style="margin-top:10px">📍 Head Office: Blantyre, Malawi | 🌐 finb.co.mw | 📞 +265 990 061 603 | 📧 info@finb.co.mw</p></div>
+<div class="footer"><b>FINB ★ Finance and Banking</b><p style="margin-top:10px"><a href="#" onclick="openPrivacy();return false;" style="color:#f5c518">Privacy Policy</a> | <a href="#" onclick="openTerms();return false;" style="color:#f5c518">Terms & Conditions</a></p><p>FINB © 2026 — All Rights Reserved<br>FINB Digital SACCO — Trusted. Tested. Built for Malawi. For the World.</p><p style="margin-top:10px">📍 Head Office: Blantyre, Malawi | 🌐 finb.co.mw | 📞 +265 990 061 603 | 📧 info@finb.co.mw</p></div>
 <div id="popup" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);z-index:99;justify-content:center;align-items:center;padding:16px"><div style="background:#fff;border-radius:16px;padding:20px;max-width:420px;width:100%;animation:popIn .3s ease"><h2 id="popupTitle">FINB</h2><p id="popupText" style="font-size:14px;color:#555;margin:10px 0;line-height:1.6"></p><button class="btn btn-dark" onclick="closePopup()">Close ✕</button></div></div>
+<div id="privacyBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:10001;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto"><div style="background:#fff;border-radius:16px;padding:20px;max-width:600px;width:100%;margin:20px auto;color:#111"><h2>🔒 FINB Privacy Policy</h2><p style="font-size:13px;line-height:1.7;margin-top:10px"><b>Last Updated: December 2026</b><br><br><b>1. Who We Are:</b> FINB - Finance and Banking, FINB Digital SACCO, Blantyre, Malawi. Contact: info@finb.co.mw | +265 990 061 603<br><br><b>2. What We Collect:</b> Full Name, Phone, District, Area, ID Type & Number, ID Photo, Selfie, Payment Code.<br><br><b>3. Why We Collect It:</b> To verify your identity, prevent fraud, open your account, and process loans, savings and payments. We do NOT use your ID for any other purpose.<br><br><b>4. How We Protect It:</b> Your ID photo and selfie are stored securely and only checked by FINB Admin. We do NOT share, sell, or post your ID, selfie, or password to anyone, WhatsApp, or Facebook.<br><br><b>5. Your Rights:</b> You can ask us to show, correct or delete your data by contacting us on WhatsApp +265 990 061 603.<br><br><b>6. Cookies:</b> This site uses basic cookies to keep you logged in and improve experience.</p><button class="btn btn-dark" onclick="closePrivacy()">Close ✕</button></div></div>
+<div id="termsBox" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.7);z-index:10001;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto"><div style="background:#fff;border-radius:16px;padding:20px;max-width:600px;width:100%;margin:20px auto;color:#111"><h2>📜 FINB Terms & Conditions</h2><p style="font-size:13px;line-height:1.7;margin-top:10px"><b>1. Membership:</b> FINB is a SACCO. By opening an account you agree to follow FINB rules.<br><br><b>2. Opening Fee:</b> Student MK 5,000 | Personal MK 10,000 | Business Premium MK 20,000. Fee is paid via Airtel Money / Mpamba to 0990 061 603. Admin checks payment manually.<br><br><b>3. ID Verification:</b> You must provide a real ID and selfie. Fake IDs will be rejected and account closed. Full Name must match ID exactly.<br><br><b>4. Loans:</b> Loans from MK 20,000 to MK 20,000,000. Pay Day loans must be paid once on payday in 14-30 days. Other loans pay back in 3-36 months. Late payment may attract fees.<br><br><b>5. Promo:</b> New Year Promo 2027 - First 100. Deposit MK 200,000 and don't withdraw for 30 days to enter. Winners published on finb.co.mw website.<br><br><b>6. Fraud:</b> Any fake payment code, fake ID, or fraud will lead to account closure and report to authorities.</p><button class="btn btn-dark" onclick="closeTerms()">Close ✕</button></div></div>
 <script>
 const SUPABASE_URL = "https://erleqtwgpocoptqzamrq.supabase.co";
 const SUPABASE_KEY = "sb_publishable_dXZabDZSJ20JHWn1qAdqHQ_PcKMSJs0";
 const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-let promoClosedByUser=false;
+let isLoggedIn=false;
+function openPrivacy(){ document.getElementById('privacyBox').style.display='flex'; }
+function closePrivacy(){ document.getElementById('privacyBox').style.display='none'; }
+function openTerms(){ document.getElementById('termsBox').style.display='flex'; }
+function closeTerms(){ document.getElementById('termsBox').style.display='none'; }
 window.addEventListener('load',function(){
   let fill=document.getElementById('splashFill'); let w=0;
   let iv=setInterval(function(){ w+=20; if(fill) fill.style.width=w+'%'; if(w>=100){ clearInterval(iv); setTimeout(function(){ let s=document.getElementById('splash'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; showPromo(); },600); } },200); } },200);
-  setInterval(function(){ if(!promoClosedByUser) showPromo(); else { promoClosedByUser=false; showPromo(); } },60000);
 });
 function showPromo(){ document.getElementById('promoPopup').style.display='flex'; }
-function closePromo(){ document.getElementById('promoPopup').style.display='none'; promoClosedByUser=true; }
+function closePromo(){ document.getElementById('promoPopup').style.display='none'; }
 function closePromoAndOpen(){ document.getElementById('promoPopup').style.display='none'; showAuth(); }
 function openSecretWithBurst(){
   document.getElementById('promoPopup').style.display='none';
@@ -249,6 +267,7 @@ function selectAccType(t){
 }
 function phoneToEmail(p){ p=p.replace(/\D/g,''); if(p.startsWith('0')) p='265'+p.slice(1); if(!p.startsWith('265')&&p.length<=9) p='265'+p; return p+"@finb.co.mw"; }
 function checkIDFormat(type,num){ num=num.trim().toUpperCase().replace(/\s/g,''); if(type==='National ID'){ if(!/^[A-Z0-9]{7,12}$/.test(num)) return false; if(!/[A-Z]/.test(num)||!/[0-9]/.test(num)) return false; return true; } if(type==='Passport'){ if(!/^[A-Z0-9]{7,9}$/.test(num)) return false; return true; } if(type==='Driving Licence'){ if(num.length<6) return false; return true; } if(type==='Student ID'){ if(num.length<6) return false; return true; } return false; }
+function checkFullName(name){ let parts=name.trim().split(/\s+/); if(parts.length<2) return false; for(let i=0;i<parts.length;i++){ if(parts[i].length<2) return false; } if(name.trim().length<5) return false; return true; }
 function openPopup(title,text){ document.getElementById('popupTitle').textContent=title; document.getElementById('popupText').textContent=text; document.getElementById('popup').style.display='flex'; }
 function closePopup(){ document.getElementById('popup').style.display='none'; }
 let verifyFails=0; let lockedUserId=null; let lockedUserName='';
@@ -269,6 +288,7 @@ async function payOpeningFee(){
 }
 let currentService='';
 function showService(type){
+  if(!isLoggedIn){ openPopup('⛔ Open Account First','Please Open an Account First, get approved, then Login. You cannot Save or Apply for Loan without an account. How can you save without an account?'); showAuth(); return; }
   currentService=type; document.getElementById('serviceBox').classList.remove('hide'); document.getElementById('serviceBox').scrollIntoView({behavior:'smooth'});
   let ids=['loan','school','funeral','medical','saving']; for(let i=0;i<ids.length;i++){ document.getElementById('sv_'+ids[i]).classList.add('hide'); }
   let titles={loan:'💰 Apply for Loan - MK 200,000 to 20,000,000',saving:'💹 Start Saving - From MWK 100,000 - Earn 12% / Year',school:'🎓 Pay School Fees',uni:'🎓 Pay University Fees',funeral:'⚰️ Funeral Cover - From MWK 50,000 / Month',medical:'🏥 Medical Aid'};
@@ -278,12 +298,14 @@ function showService(type){
   if(type==='funeral') document.getElementById('sv_funeral').classList.remove('hide');
   if(type==='medical') document.getElementById('sv_medical').classList.remove('hide');
   if(type==='saving') document.getElementById('sv_saving').classList.remove('hide');
-  let msgs={loan:'Loans: Pay Day 20k-500k (14-30 days), Civil 200k-5M, Business 500k-20M, Student 100k-1.5M. Choose loan type to see requirements.',saving:'Savings from MWK 100,000 going up. Fill form below to start saving.',school:'School Fees - Enter Student ID + School Name below.',uni:'University Fees - Enter Student ID + University Name below.',funeral:'Funeral Cover from MWK 50,000/month. Enter Deceased + Death Certificate below.',medical:'Medical Aid - Enter Hospital Name + Patient Name below.'};
+  let msgs={loan:'Loans: Pay Day 20k-500k (14-30 days), Civil 200k-5M, Business 500k-20M, Student 100k-1.5M. Choose loan type to see requirements.',saving:'Savings from MWK 100,000 going up. Saving goes INTO your FINB account.',school:'School Fees - Enter Student ID + School Name below.',uni:'University Fees - Enter Student ID + University Name below.',funeral:'Funeral Cover from MWK 50,000/month. Enter Deceased + Death Certificate below.',medical:'Medical Aid - Enter Hospital Name + Patient Name below.'};
   openPopup('FINB - '+type.toUpperCase(), msgs[type]||'Fill form below.');
 }
 async function submitService(){
+  if(!isLoggedIn) return showMsg('sv_msg','⛔ Please Open an Account and Login first. You cannot apply without an account.',false);
   let name=document.getElementById('sv_name').value.trim(); let phone=document.getElementById('sv_phone').value.trim(); let amount=parseFloat(document.getElementById('sv_amount').value)||0;
   if(!name||!phone||!amount) return showMsg('sv_msg','Please fill Name, Phone and Amount',false);
+  if(!checkFullName(name)) return showMsg('sv_msg','❌ REJECTED: Enter FULL NAME as on ID - First Name + Surname. Single name like "Blessing" alone is NOT allowed.',false);
   if(currentService==='loan'){
     let lt=document.getElementById('sv_loan_type')?document.getElementById('sv_loan_type').value:'civil'; let salary=parseFloat(document.getElementById('sv_salary').value)||0;
     if(lt==='payday'){ if(salary<100000) return showMsg('sv_msg','❌ REJECTED: Pay Day needs minimum salary MK 100,000. Your salary is MK '+salary.toLocaleString(),false); if(amount>Math.min(Math.floor(salary*0.5),500000)) return showMsg('sv_msg','❌ REJECTED: Pay Day max is 50% of your salary = MK '+Math.min(Math.floor(salary*0.5),500000).toLocaleString()+'. You asked '+amount.toLocaleString(),false); if(amount<20000||amount>500000) return showMsg('sv_msg','❌ REJECTED: Pay Day is MK 20,000 to 500,000 only.',false); }
@@ -304,6 +326,7 @@ async function signUp(){
   const name=document.getElementById('su_name').value.trim(); const country=document.getElementById('su_country').value; const phone=document.getElementById('su_phone').value.trim(); const pass=document.getElementById('su_pass').value; const idtype=document.getElementById('su_idtype').value; const idnum=document.getElementById('su_idnum').value.trim(); const idFile=document.getElementById('su_idphoto').files[0]; const payCode=document.getElementById('su_paycode').value.trim(); const payMethod=document.getElementById('su_paymethod').value;
   const district=document.getElementById('su_district').value; const area=document.getElementById('su_area').value.trim();
   if(!name) return showMsg('su_msg','Please enter Full Name',false);
+  if(!checkFullName(name)) return showMsg('su_msg','❌ REJECTED: Enter FULL NAME as on ID - First Name + Surname + Other Names. Example: Blessing Banda Phiri. Single name like "Blessing" alone is NOT allowed.',false);
   if(!district) return showMsg('su_msg','Please select District — e.g. Blantyre, Lilongwe',false);
   if(!area) return showMsg('su_msg','Please enter Area / Township — e.g. Limbe, Area 25',false);
   if(!phone) return showMsg('su_msg','Please enter Phone Number',false);
@@ -332,10 +355,10 @@ async function login(){ const phone=document.getElementById('li_phone').value.tr
   if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false);
   let feePaid = prof.fee_paid;
   if(!feePaid){ lockedUserId=prof.id; lockedUserName=prof.full_name; document.getElementById('dash').classList.add('hide'); document.getElementById('feeLockBox').classList.remove('hide'); document.getElementById('lock_name').textContent=prof.full_name; showMsg('li_msg','⛔ Account Locked. You opened when it was FREE. You are now Business Premium. Pay Opening Fee MK 20,000 to activate.',false); openPopup('Account Locked - Pay Opening Fee MK 20,000','Hi '+prof.full_name+', you opened your account when it was FREE. Your account is now Business Premium. To activate it, pay Account Opening Fee MK 20,000 to 0990 061 603, then enter your Transaction Code. Until you pay, you cannot login, check balance, or apply for loans.'); return; }
-  document.getElementById('feeLockBox').classList.add('hide'); document.getElementById('dash').classList.remove('hide'); document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_type').textContent=prof.account_type||'Business Premium'; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); showMsg('li_msg','✅ Welcome '+prof.full_name+'!',true); }
-async function logout(){ await supabaseClient.auth.signOut(); location.reload(); }
-function showDeposit(){ document.getElementById('depBox').classList.remove('hide'); }
-function showWithdraw(){ document.getElementById('depBox').classList.remove('hide'); }
+  isLoggedIn=true; document.getElementById('feeLockBox').classList.add('hide'); document.getElementById('dash').classList.remove('hide'); document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_type').textContent=prof.account_type||'Business Premium'; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); showMsg('li_msg','✅ Welcome '+prof.full_name+'! You can now Save and Apply for services.',true); }
+async function logout(){ isLoggedIn=false; await supabaseClient.auth.signOut(); location.reload(); }
+function showDeposit(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Deposit / Save.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
+function showWithdraw(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Withdraw.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
 async function submitDeposit(){ let amt=document.getElementById('dep_amt').value; let method=document.getElementById('dep_method').value; let code=document.getElementById('dep_code').value; if(!amt) return showMsg('dep_msg','Enter amount',false); showMsg('dep_msg','✅ Request PENDING. Admin will approve. Method: '+method+' Code: '+code,true); document.getElementById('txList').innerHTML+='<p>• '+method+' - MWK '+parseFloat(amt).toLocaleString()+' - PENDING</p>'; }
 let observer = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.style.animation='fadeUp .7s ease'; } }); },{threshold:0.1});
 document.querySelectorAll('.card').forEach(function(c){ observer.observe(c); });
