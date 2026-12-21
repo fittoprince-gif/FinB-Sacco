@@ -23,11 +23,15 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;color:rgba(10,30,60,.04);z-index:0;pointer-events:none;white-space:nowrap;animation:waterFade 6s ease-in-out infinite}
 @keyframes waterFade{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-.celebrate{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:40;pointer-events:none;text-align:center;width:100%}
-.celebrate .hnyWords{display:inline-block;background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:15px;padding:9px 18px;border-radius:25px;box-shadow:0 4px 20px rgba(245,197,24,.6);animation:hnyDance 6s ease-in-out infinite}
-.celebrate .finbBurst{display:inline-block;background:#0a1e3c;color:#f5c518;font-weight:900;font-size:18px;letter-spacing:3px;padding:9px 20px;border-radius:25px;box-shadow:0 4px 20px rgba(10,30,60,.5);animation:finbBurst 6s ease-in-out infinite}
-@keyframes hnyDance{0%{opacity:0;transform:scale(.5) rotate(-5deg)}8%{opacity:1;transform:scale(1.15) rotate(2deg)}14%{transform:scale(1) rotate(-2deg) translateY(-4px)}20%{transform:scale(1.08) rotate(2deg) translateY(3px)}26%{transform:scale(1) rotate(0deg)}40%{opacity:1;transform:scale(1)}45%,100%{opacity:0;transform:scale(.6) translateY(10px)}}
-@keyframes finbBurst{0%,48%{opacity:0;transform:scale(.4)}55%{opacity:1;transform:scale(1.3)}62%{transform:scale(1) rotate(-2deg)}68%{transform:scale(1.1) rotate(2deg)}74%{transform:scale(1)}88%{opacity:1}95%,100%{opacity:0;transform:scale(.5)}}
+/* --- FIXED: SKY-WRITING CELEBRATE - 6s show, 60s hide, repeat, watermark soft --- */
+.celebrate{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:40;pointer-events:none;text-align:center;width:100%;opacity:0;transition:opacity .8s ease}
+.celebrate.show{opacity:1}
+.celebrate .hnyWords{display:inline-block;background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:15px;padding:9px 18px;border-radius:25px;box-shadow:0 4px 20px rgba(245,197,24,.6)}
+.celebrate.show .hnyWords{animation:skyWriteHNY 6s ease-in-out forwards}
+.celebrate .finbBurst{display:inline-block;background:#0a1e3c;color:#f5c518;font-weight:900;font-size:18px;letter-spacing:3px;padding:9px 20px;border-radius:25px;box-shadow:0 4px 20px rgba(10,30,60,.5)}
+.celebrate.show .finbBurst{animation:skyWriteFINB 6s ease-in-out forwards}
+@keyframes skyWriteHNY{0%{opacity:0;transform:scale(.6) translateY(10px);filter:blur(6px);letter-spacing:8px}15%{opacity:1;transform:scale(1.05) translateY(0);filter:blur(0);letter-spacing:1px}25%{transform:scale(1)}80%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(.95) translateY(-8px);filter:blur(4px)}}
+@keyframes skyWriteFINB{0%,20%{opacity:0;transform:scale(.6);filter:blur(8px);letter-spacing:12px}35%{opacity:1;transform:scale(1.1);filter:blur(0);letter-spacing:3px}45%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9) translateY(-8px);filter:blur(5px)}}
 .hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:36px 16px;text-align:center;position:relative;z-index:1}
 .hero h1{font-size:30px;margin-bottom:8px;animation:slideL .7s ease}
 @keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
@@ -208,9 +212,26 @@ function openPrivacy(){ document.getElementById('privacyBox').style.display='fle
 function closePrivacy(){ document.getElementById('privacyBox').style.display='none'; }
 function openTerms(){ document.getElementById('termsBox').style.display='flex'; }
 function closeTerms(){ document.getElementById('termsBox').style.display='none'; }
+// --- SKY-WRITING CELEBRATE LOGIC: 6s show, 60s hide, repeat, stops in background ---
+let celebrateTimer=null; let celebrateRunning=false; let promoShownOnce=false;
+function runCelebrateCycle(){
+  if(celebrateRunning) return; celebrateRunning=true;
+  function oneCycle(){
+    if(document.visibilityState!=='visible'){ celebrateRunning=false; return; }
+    let c=document.querySelector('.celebrate'); if(!c){ celebrateRunning=false; return; }
+    c.classList.remove('show'); void c.offsetWidth; c.classList.add('show');
+    celebrateTimer=setTimeout(()=>{
+      c.classList.remove('show');
+      celebrateTimer=setTimeout(()=>{ if(document.visibilityState==='visible'){ oneCycle(); } else { celebrateRunning=false; } }, 60000);
+    }, 6000);
+  }
+  oneCycle();
+}
+function stopCelebrate(){ if(celebrateTimer) clearTimeout(celebrateTimer); celebrateRunning=false; let c=document.querySelector('.celebrate'); if(c) c.classList.remove('show'); }
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden'){ stopCelebrate(); } else { runCelebrateCycle(); } });
 window.addEventListener('load',function(){
   let fill=document.getElementById('splashFill'); let w=0;
-  let iv=setInterval(function(){ w+=20; if(fill) fill.style.width=w+'%'; if(w>=100){ clearInterval(iv); setTimeout(function(){ let s=document.getElementById('splash'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; showPromo(); },600); } },200); } },200);
+  let iv=setInterval(function(){ w+=20; if(fill) fill.style.width=w+'%'; if(w>=100){ clearInterval(iv); setTimeout(function(){ let s=document.getElementById('splash'); if(s){ s.style.opacity='0'; setTimeout(function(){ s.style.display='none'; if(!promoShownOnce){ promoShownOnce=true; showPromo(); } runCelebrateCycle(); },600); } },200); } },200);
 });
 function showPromo(){ document.getElementById('promoPopup').style.display='flex'; }
 function closePromo(){ document.getElementById('promoPopup').style.display='none'; }
@@ -349,23 +370,37 @@ async function signUp(){
   if(!userId){ const liRes = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); userId = liRes.data.user ? liRes.data.user.id : null; if(!userId) return showMsg('su_msg','Account created. Please try Login.',false); }
   let idPhotoUrl=''; try{ let fn=userId+'_'+Date.now()+'_'+idFile.name; const upRes = await supabaseClient.storage.from('finb-ids').upload(fn,idFile); if(!upRes.error){ const urlRes = supabaseClient.storage.from('finb-ids').getPublicUrl(fn); idPhotoUrl=urlRes.data.publicUrl; } }catch(e){}
   const profRes = await supabaseClient.from('profiles').insert([{id:userId,full_name:name,country:country,phone:phone,gender:document.getElementById('su_gender').value,district:district,area:area,latitude:document.getElementById('su_lat').value||null,longitude:document.getElementById('su_lng').value||null,id_type:idtype,id_number:idnum.toUpperCase(),id_photo_url:idPhotoUrl,status:'PENDING',balance:0,account_type:accType,opening_fee:feeMap[accType],fee_paid:false,payment_code:payCode,payment_method:payMethod,payment_status:'PENDING_PAYMENT',student_id:document.getElementById('su_student_id')?document.getElementById('su_student_id').value:'',school_name:document.getElementById('su_school')?document.getElementById('su_school').value:'',guardian_phone:document.getElementById('su_guardian')?document.getElementById('su_guardian').value:'',business_name:document.getElementById('su_business_name')?document.getElementById('su_business_name').value:'',business_location:document.getElementById('su_business_loc')?document.getElementById('su_business_loc').value:''}]);
-  if(profRes.error) return showMsg('su_msg','❌ '+profRes.error.message+' - Tell Admin',false);
-  showMsg('su_msg','⏳ PENDING PAYMENT - Waiting for Admin. Code '+payCode+' received. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Now go to Step 3 below to Verify Your ID.',true);
-  openPopup('PENDING PAYMENT - Waiting for Admin','Code '+payCode+' received. Admin will check Airtel / Mpamba manually. Your account will NOT open automatically. Please wait for approval.');
-  document.getElementById('verifyCard').classList.remove('hide'); document.getElementById('verifyCard').scrollIntoView({behavior:'smooth'});
+  if(profRes.error) return showMsg('su_msg','❌ '+profRes.error.message,false);
+  showMsg('su_msg','✅ Account request sent! Please wait for Admin to check your payment code '+payCode+'. You will be approved after Admin checks. Do NOT send fake codes.',true);
+  openPopup('Account Request Sent','Thank you '+name+'. Your account request is PENDING. Admin will check your payment code '+payCode+' manually. Please wait for approval. Do NOT send fake codes.');
 }
-async function login(){ const phone=document.getElementById('li_phone').value.trim(); const pass=document.getElementById('li_pass').value; if(!phone||!pass) return showMsg('li_msg','Enter phone and password',false); const email=phoneToEmail(phone); const res = await supabaseClient.auth.signInWithPassword({email:email,password:pass}); if(res.error) return showMsg('li_msg','❌ '+res.error.message,false); const profRes = await supabaseClient.from('profiles').select('*').eq('id',res.data.user.id).single(); const prof=profRes.data; if(!prof) return showMsg('li_msg','Profile not found. Tell Admin.',false);
-  if(prof.payment_status==='PENDING_PAYMENT'){ showMsg('li_msg','⏳ PENDING PAYMENT - Waiting for Admin. Your code is being checked manually. Please wait.',false); openPopup('PENDING PAYMENT - Waiting for Admin','Your payment code is being checked manually by Admin. Your account will NOT open automatically. Please wait for approval.'); return; }
-  if(prof.status!=='APPROVED') return showMsg('li_msg','⏳ Your account is still '+prof.status+'. Wait for Admin approval.',false);
-  let feePaid = prof.fee_paid;
-  if(!feePaid){ lockedUserId=prof.id; lockedUserName=prof.full_name; document.getElementById('dash').classList.add('hide'); document.getElementById('feeLockBox').classList.remove('hide'); document.getElementById('lock_name').textContent=prof.full_name; showMsg('li_msg','⛔ Account Locked. You opened when it was FREE. You are now Business Premium. Pay Opening Fee MK 20,000 to activate.',false); openPopup('Account Locked - Pay Opening Fee MK 20,000','Hi '+prof.full_name+', you opened your account when it was FREE. Your account is now Business Premium. To activate it, pay Account Opening Fee MK 20,000 to 0990 061 603, then enter your Transaction Code. Until you pay, you cannot login, check balance, or apply for loans.'); return; }
-  isLoggedIn=true; document.getElementById('feeLockBox').classList.add('hide'); document.getElementById('dash').classList.remove('hide'); document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.account_number||'Not assigned yet'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_type').textContent=prof.account_type||'Business Premium'; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); showMsg('li_msg','✅ Welcome '+prof.full_name+'! You can now Save and Apply for services.',true); }
-async function logout(){ isLoggedIn=false; await supabaseClient.auth.signOut(); location.reload(); }
-function showDeposit(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Deposit / Save.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
-function showWithdraw(){ if(!isLoggedIn){ openPopup('⛔ Login First','Please Login first to Withdraw.'); showAuth(); return; } document.getElementById('depBox').classList.remove('hide'); }
-async function submitDeposit(){ let amt=document.getElementById('dep_amt').value; let method=document.getElementById('dep_method').value; let code=document.getElementById('dep_code').value; if(!amt) return showMsg('dep_msg','Enter amount',false); showMsg('dep_msg','✅ Request PENDING. Admin will approve. Method: '+method+' Code: '+code,true); document.getElementById('txList').innerHTML+='<p>• '+method+' - MWK '+parseFloat(amt).toLocaleString()+' - PENDING</p>'; }
-let observer = new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('visible'); } }); },{threshold:0.1});
-document.querySelectorAll('.card').forEach(function(c){ observer.observe(c); });
+async function login(){
+  let phone=document.getElementById('li_phone').value.trim(); let pass=document.getElementById('li_pass').value;
+  if(!phone||!pass) return showMsg('li_msg','Please enter Phone and Password',false);
+  let email=phoneToEmail(phone);
+  let res=await supabaseClient.auth.signInWithPassword({email:email,password:pass});
+  if(res.error) return showMsg('li_msg','❌ '+res.error.message,false);
+  let userId=res.data.user.id;
+  let profRes=await supabaseClient.from('profiles').select('*').eq('id',userId).single();
+  if(profRes.error||!profRes.data) return showMsg('li_msg','Profile not found. Please open account first.',false);
+  let prof=profRes.data;
+  if(prof.status==='PENDING'){ return showMsg('li_msg','⏳ Your account is PENDING. Admin is still checking your payment code '+prof.payment_code+'. Please wait. Your account will NOT open automatically.',false); }
+  if(prof.status==='REJECTED'){ return showMsg('li_msg','❌ Your account was REJECTED. Reason: Fake ID / Fake payment / Wrong name. Please contact Admin on WhatsApp +265 990 061 603.',false); }
+  if(prof.status==='LOCKED_FEE'){ lockedUserId=userId; lockedUserName=prof.full_name; document.getElementById('lock_name').textContent=prof.full_name; document.getElementById('feeLockBox').classList.remove('hide'); return showMsg('li_msg','⛔ Account Locked. Please pay MK 20,000 Opening Fee below.',false); }
+  isLoggedIn=true; document.getElementById('d_name').textContent=prof.full_name; document.getElementById('d_acc').textContent=prof.id.slice(0,8).toUpperCase()+'-FINB'; document.getElementById('d_status').textContent=prof.status; document.getElementById('d_type').textContent=prof.account_type; document.getElementById('d_bal').textContent='MWK '+(prof.balance||0).toLocaleString(); document.getElementById('dash').classList.remove('hide'); document.getElementById('verifyCard').classList.remove('hide'); showMsg('li_msg','✅ Welcome '+prof.full_name+'! Login successful.',true); loadTransactions();
+}
+async function loadTransactions(){
+  try{ let userId=(await supabaseClient.auth.getUser()).data.user.id; let res=await supabaseClient.from('transactions').select('*').eq('user_id',userId).order('created_at',{ascending:false}).limit(10); if(res.data){ document.getElementById('txList').innerHTML='<h3>Recent Transactions</h3>'+res.data.map(function(t){return '<p>'+t.type+' - MWK '+(t.amount||0).toLocaleString()+' - '+t.status+'</p>'}).join(''); } }catch(e){}
+}
+function showDeposit(){ document.getElementById('depBox').classList.remove('hide'); }
+function showWithdraw(){ openPopup('Withdraw','To withdraw, send WhatsApp to +265 990 061 603 with your Account Number and Amount. Admin will process.'); }
+async function submitDeposit(){
+  let amt=parseFloat(document.getElementById('dep_amt').value)||0; let method=document.getElementById('dep_method').value; let code=document.getElementById('dep_code').value.trim();
+  if(!amt||!code) return showMsg('dep_msg','Please enter Amount and Transaction Code',false);
+  try{ let userId=(await supabaseClient.auth.getUser()).data.user.id; await supabaseClient.from('transactions').insert([{user_id:userId,type:'DEPOSIT',amount:amt,payment_method:method,payment_code:code,status:'PENDING'}]); }catch(e){}
+  showMsg('dep_msg','✅ Deposit request sent. Admin will check code '+code+'.',true);
+}
+async function logout(){ await supabaseClient.auth.signOut(); isLoggedIn=false; document.getElementById('dash').classList.add('hide'); showMsg('li_msg','Logged out.',true); }
 </script>
 </body>
 </html>
