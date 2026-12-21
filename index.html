@@ -23,7 +23,6 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 .watermark{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-size:110px;font-weight:900;color:rgba(10,30,60,.04);z-index:0;pointer-events:none;white-space:nowrap;animation:waterFade 6s ease-in-out infinite}
 @keyframes waterFade{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.95)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
-/* --- FIXED: SKY-WRITING CELEBRATE - 6s show, 60s hide, repeat, watermark soft --- */
 .celebrate{position:fixed;bottom:85px;left:50%;transform:translateX(-50%);z-index:40;pointer-events:none;text-align:center;width:100%;opacity:0;transition:opacity .8s ease}
 .celebrate.show{opacity:1}
 .celebrate .hnyWords{display:inline-block;background:linear-gradient(90deg,#f5c518,#fff3a0,#f5c518);color:#0a1e3c;font-weight:900;font-size:15px;padding:9px 18px;border-radius:25px;box-shadow:0 4px 20px rgba(245,197,24,.6)}
@@ -32,7 +31,8 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 .celebrate.show .finbBurst{animation:skyWriteFINB 6s ease-in-out forwards}
 @keyframes skyWriteHNY{0%{opacity:0;transform:scale(.6) translateY(10px);filter:blur(6px);letter-spacing:8px}15%{opacity:1;transform:scale(1.05) translateY(0);filter:blur(0);letter-spacing:1px}25%{transform:scale(1)}80%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(.95) translateY(-8px);filter:blur(4px)}}
 @keyframes skyWriteFINB{0%,20%{opacity:0;transform:scale(.6);filter:blur(8px);letter-spacing:12px}35%{opacity:1;transform:scale(1.1);filter:blur(0);letter-spacing:3px}45%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9) translateY(-8px);filter:blur(5px)}}
-.hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:36px 16px;text-align:center;position:relative;z-index:1}
+/* FIX 2 ONLY: hero pushed down so title is not cut */
+.hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:50px 16px 36px 16px;text-align:center;position:relative;z-index:1}
 .hero h1{font-size:30px;margin-bottom:8px;animation:slideL .7s ease}
 @keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
 .hero h1 span{color:#f5c518}
@@ -212,7 +212,6 @@ function openPrivacy(){ document.getElementById('privacyBox').style.display='fle
 function closePrivacy(){ document.getElementById('privacyBox').style.display='none'; }
 function openTerms(){ document.getElementById('termsBox').style.display='flex'; }
 function closeTerms(){ document.getElementById('termsBox').style.display='none'; }
-// --- SKY-WRITING CELEBRATE LOGIC: 6s show, 60s hide, repeat, stops in background ---
 let celebrateTimer=null; let celebrateRunning=false; let promoShownOnce=false;
 function runCelebrateCycle(){
   if(celebrateRunning) return; celebrateRunning=true;
@@ -401,6 +400,11 @@ async function submitDeposit(){
   showMsg('dep_msg','✅ Deposit request sent. Admin will check code '+code+'.',true);
 }
 async function logout(){ await supabaseClient.auth.signOut(); isLoggedIn=false; document.getElementById('dash').classList.add('hide'); showMsg('li_msg','Logged out.',true); }
+// --- FIX 1 ONLY: Make cards appear when you scroll ---
+function showCards(){ document.querySelectorAll('.card').forEach(function(card){ let r=card.getBoundingClientRect(); if(r.top < window.innerHeight - 20){ card.classList.add('visible'); } }); }
+window.addEventListener('scroll', showCards);
+window.addEventListener('load', showCards);
+showCards();
 </script>
 </body>
 </html>
