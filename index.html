@@ -31,7 +31,6 @@ body{background:#f2f4f7;color:#111;overflow-x:hidden}
 .celebrate.show .finbBurst{animation:skyWriteFINB 6s ease-in-out forwards}
 @keyframes skyWriteHNY{0%{opacity:0;transform:scale(.6) translateY(10px);filter:blur(6px);letter-spacing:8px}15%{opacity:1;transform:scale(1.05) translateY(0);filter:blur(0);letter-spacing:1px}25%{transform:scale(1)}80%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(.95) translateY(-8px);filter:blur(4px)}}
 @keyframes skyWriteFINB{0%,20%{opacity:0;transform:scale(.6);filter:blur(8px);letter-spacing:12px}35%{opacity:1;transform:scale(1.1);filter:blur(0);letter-spacing:3px}45%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:scale(.9) translateY(-8px);filter:blur(5px)}}
-/* FIX 2 ONLY: hero pushed down so title is not cut */
 .hero{background:linear-gradient(135deg,#0a1e3c,#123a6b);color:#fff;padding:50px 16px 36px 16px;text-align:center;position:relative;z-index:1}
 .hero h1{font-size:30px;margin-bottom:8px;animation:slideL .7s ease}
 @keyframes slideL{from{opacity:0;transform:translateX(-30px)}to{opacity:1;transform:translateX(0)}}
@@ -400,7 +399,6 @@ async function submitDeposit(){
   showMsg('dep_msg','✅ Deposit request sent. Admin will check code '+code+'.',true);
 }
 async function logout(){ await supabaseClient.auth.signOut(); isLoggedIn=false; document.getElementById('dash').classList.add('hide'); showMsg('li_msg','Logged out.',true); }
-// --- FIX 1 ONLY: Make cards appear when you scroll ---
 function showCards(){ document.querySelectorAll('.card').forEach(function(card){ let r=card.getBoundingClientRect(); if(r.top < window.innerHeight - 20){ card.classList.add('visible'); } }); }
 window.addEventListener('scroll', showCards);
 window.addEventListener('load', showCards);
